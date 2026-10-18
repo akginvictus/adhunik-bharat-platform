@@ -342,13 +342,13 @@ const SEED_POSTS = [
 ];
 
 const TRENDS_IN_BHARAT = [
-  { topic: "#LokSabha2026", category: "Governance · Trending", volume: "142.5K Posts" },
-  { topic: "#HomegrownAI", category: "Technology · Trending", volume: "89.2K Posts" },
-  { topic: "#FarmersMeetFamilies", category: "Agriculture · Trending", volume: "64.1K Posts" },
-  { topic: "#OlympicMission2036", category: "Sports Policy · Trending", volume: "47.3K Posts" },
-  { topic: "#RoadMaintenanceAudit", category: "Civic Infrastructure · Trending", volume: "32.8K Posts" },
-  { topic: "#SkillBharat", category: "Education · Trending", volume: "28.4K Posts" },
-  { topic: "#WomenWithAgency", category: "Economy · Trending", volume: "21.9K Posts" }
+  { topic: "#LokSabha2026", tag: "#LokSabha2026", category: "Governance · Trending", volume: "142.5K Posts", voicesCount: "142.5K Posts" },
+  { topic: "#HomegrownAI", tag: "#HomegrownAI", category: "Technology · Trending", volume: "89.2K Posts", voicesCount: "89.2K Posts" },
+  { topic: "#FarmersMeetFamilies", tag: "#FarmersMeetFamilies", category: "Agriculture · Trending", volume: "64.1K Posts", voicesCount: "64.1K Posts" },
+  { topic: "#OlympicMission2036", tag: "#OlympicMission2036", category: "Sports Policy · Trending", volume: "47.3K Posts", voicesCount: "47.3K Posts" },
+  { topic: "#RoadMaintenanceAudit", tag: "#RoadMaintenanceAudit", category: "Civic Infrastructure · Trending", volume: "32.8K Posts", voicesCount: "32.8K Posts" },
+  { topic: "#SkillBharat", tag: "#SkillBharat", category: "Education · Trending", volume: "28.4K Posts", voicesCount: "28.4K Posts" },
+  { topic: "#WomenWithAgency", tag: "#WomenWithAgency", category: "Economy · Trending", volume: "21.9K Posts", voicesCount: "21.9K Posts" }
 ];
 
 const WHO_TO_FOLLOW = [
@@ -450,6 +450,136 @@ const SEED_CHATS = [
 
 // --- Seed Mini-Apps Data (Seva / WeChat Component) ---
 const SEED_MINIAPPS = {
+  marketplace: [
+    {
+      id: "mk_1",
+      category: "vehicles",
+      categoryName: "🚗 Vehicles & Cars",
+      title: "2023 Tata Nexon EV Prime (Single Owner, Delhi RTO)",
+      description: "Pristine condition, 18,500 km driven, 30.2 kWh high-capacity battery with 98% health report, fast-charging enabled. Clean Delhi registration, zero accident record, comprehensive insurance.",
+      price: "₹9,40,000",
+      priceNum: 940000,
+      location: "Vasant Kunj, New Delhi (Ward 14)",
+      seller: "Rahul Verma",
+      sellerAadhaar: "Verified Citizen (DL-01) ✓",
+      upiId: "rahul.ev@okaxis",
+      tag: "EV Vehicle",
+      image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500&auto=format&fit=crop&q=80",
+      postedAt: "2 hours ago"
+    },
+    {
+      id: "mk_2",
+      category: "electronics",
+      categoryName: "📱 Electronics & Laptops",
+      title: "ThinkPad T14 Gen 3 (AMD Ryzen 7 PRO, 32GB RAM, 1TB SSD)",
+      description: "Official Lenovo enterprise laptop. 14-inch IPS matte display (400 nits low power), backlit keyboard, fingerprint reader + IR Windows Hello camera. 14 months premier on-site warranty remaining. Battery health 96%.",
+      price: "₹52,000",
+      priceNum: 52000,
+      location: "Indiranagar, Bengaluru (Ward 82)",
+      seller: "Ananya Rao",
+      sellerAadhaar: "Verified Citizen (KA-03) ✓",
+      upiId: "ananya.rao@icici",
+      tag: "Certified Tech",
+      image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500&auto=format&fit=crop&q=80",
+      postedAt: "4 hours ago"
+    },
+    {
+      id: "mk_3",
+      category: "property",
+      categoryName: "🏡 Rentals & Housing",
+      title: "Spacious 2BHK Sunlit Flat in Malviya Nagar (Zero Brokerage)",
+      description: "Direct owner listing. 1,150 sq.ft, 2 bedrooms with attached balconies, modular kitchen, piped gas connection, dedicated reserved car parking. 300m from Malviya Nagar Metro Station. Direct tenant agreement.",
+      price: "₹28,000 / mo",
+      priceNum: 28000,
+      location: "Malviya Nagar, South Delhi",
+      seller: "Vikram Malhotra",
+      sellerAadhaar: "Verified Landlord (DL-02) ✓",
+      upiId: "vikram.malhotra@okhdfcbank",
+      tag: "Direct Owner · No Broker",
+      image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500&auto=format&fit=crop&q=80",
+      postedAt: "6 hours ago"
+    },
+    {
+      id: "mk_4",
+      category: "ondc",
+      categoryName: "🧶 ONDC Handloom & Crafts",
+      title: "Authentic Bhagalpur Tussar Silk Saree (Direct Weaver Collective)",
+      description: "100% pure organic wild silk woven on traditional pit looms by Bhagalpur artisans. Certified Silk Mark India tag included. Supports rural weaver cooperative directly under ONDC Open Commerce protocol.",
+      price: "₹3,400",
+      priceNum: 3400,
+      location: "Bhagalpur Weaver Guild, Bihar",
+      seller: "Kisan & Bunkar Samiti",
+      sellerAadhaar: "ONDC Certified MSME ✓",
+      upiId: "bihar.bunkar@sbi",
+      tag: "ONDC Verified Protocol",
+      image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80",
+      postedAt: "1 day ago"
+    },
+    {
+      id: "mk_5",
+      category: "needs",
+      categoryName: "📢 'I Need This' / Wanted",
+      title: "URGENT: Need 5 KVA Silent Diesel Generator for 3-Day Community Wedding",
+      description: "Community welfare association requires a 5 KVA generator on rental basis from Friday to Sunday at Sector 9 Community Hall, Rohini. Fair fuel and daily rental paid upfront via UPI escrow.",
+      price: "₹4,500 / day budget",
+      priceNum: 4500,
+      location: "Rohini Sector 9, North West Delhi",
+      seller: "Sunita Sharma (RWA Secretary)",
+      sellerAadhaar: "Verified Ward Rep ✓",
+      upiId: "sunita.rwa@paytm",
+      tag: "Community Need / Wanted",
+      image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=500&auto=format&fit=crop&q=80",
+      postedAt: "3 hours ago"
+    },
+    {
+      id: "mk_6",
+      category: "needs",
+      categoryName: "📢 'I Need This' / Wanted",
+      title: "Wanted: 50 Bags Organic Vermicompost for Community Terrace Farm",
+      description: "Citizen rooftop urban gardening collective looking for 50 bags (25kg each) of certified neem-treated vermicompost or cow dung manure. Ready for same-day delivery and UPI payment.",
+      price: "₹250 / bag budget",
+      priceNum: 250,
+      location: "Kothrud, Pune, Maharashtra",
+      seller: "Pooja Sundaram (Eco-Hub)",
+      sellerAadhaar: "Verified Citizen (MH-12) ✓",
+      upiId: "pooja.ecofarm@upi",
+      tag: "Urban Agri Need",
+      image: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=500&auto=format&fit=crop&q=80",
+      postedAt: "5 hours ago"
+    },
+    {
+      id: "mk_7",
+      category: "vehicles",
+      categoryName: "🚗 Vehicles & Cars",
+      title: "Hero Electric Optima CX Scooter (2022, Dual Battery, 85km Range)",
+      description: "Zero emission green city commuter. Removable lithium-ion batteries with portable charger. Complete service records, single owner, Pune RTO registration. Helmet and rain cover free.",
+      price: "₹46,000",
+      priceNum: 46000,
+      location: "Kalyani Nagar, Pune, Maharashtra",
+      seller: "Amit Joshi",
+      sellerAadhaar: "Verified Citizen (MH-12) ✓",
+      upiId: "amit.joshi@ybl",
+      tag: "EV Commuter",
+      image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=500&auto=format&fit=crop&q=80",
+      postedAt: "1 day ago"
+    },
+    {
+      id: "mk_8",
+      category: "kisan",
+      categoryName: "🌾 Kisan Produce",
+      title: "Alphonso Hapus Mangoes (Direct Ratnagiri Devgad Export Grade)",
+      description: "Naturally ripened on tree without chemical carbide. GI-tagged Devgad Alphonso directly from cooperative cold-chain hub. Sweet aroma, rich saffron pulp.",
+      price: "₹480 / dozen",
+      priceNum: 480,
+      location: "Ratnagiri Farmers Collective, MH",
+      seller: "Ratnagiri Kisan FPO",
+      sellerAadhaar: "FPO Sovereign Certified ✓",
+      upiId: "ratnagiri.hapus@barodampay",
+      tag: "GI Tagged Produce",
+      image: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=500&auto=format&fit=crop&q=80",
+      postedAt: "Just now"
+    }
+  ],
   kisan_market: [
     { id: "km_1", name: "Farm-Fresh Tomatoes", origin: "Ludhiana Kisan FPO, Punjab", fpoPrice: "₹24 / kg", retailPrice: "₹45 / kg", savings: "46% Saved", availableKg: 1200, rating: "4.9 ★" },
     { id: "km_2", name: "Alphonso Hapus Mangoes", origin: "Ratnagiri Farmers Collective, Maharashtra", fpoPrice: "₹480 / dozen", retailPrice: "₹750 / dozen", savings: "36% Saved", availableKg: 450, rating: "5.0 ★" },
@@ -512,15 +642,24 @@ function saveChats(chats) {
 }
 
 function getMiniApps() {
+  let apps = null;
   if (fs.existsSync(MINIAPPS_FILE)) {
     try {
-      return JSON.parse(fs.readFileSync(MINIAPPS_FILE, 'utf-8'));
+      apps = JSON.parse(fs.readFileSync(MINIAPPS_FILE, 'utf-8'));
     } catch (e) {
       console.error("Error reading miniapps file:", e);
     }
   }
-  fs.writeFileSync(MINIAPPS_FILE, JSON.stringify(SEED_MINIAPPS, null, 2));
-  return SEED_MINIAPPS;
+  if (!apps) {
+    apps = JSON.parse(JSON.stringify(SEED_MINIAPPS));
+    fs.writeFileSync(MINIAPPS_FILE, JSON.stringify(apps, null, 2));
+    return apps;
+  }
+  if (!apps.marketplace || !Array.isArray(apps.marketplace) || apps.marketplace.length === 0) {
+    apps.marketplace = JSON.parse(JSON.stringify(SEED_MINIAPPS.marketplace));
+    fs.writeFileSync(MINIAPPS_FILE, JSON.stringify(apps, null, 2));
+  }
+  return apps;
 }
 
 function saveMiniApps(apps) {
@@ -1089,6 +1228,145 @@ const server = http.createServer((req, res) => {
       } catch (e) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: false, error: 'Invalid report' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: MARKETPLACE POST AD (OLX / GUMTREE / ONDC COMPONENT) ---
+  if (pathname === '/api/miniapps/marketplace' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        if (!data.title || !data.title.trim()) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Title is required' }));
+          return;
+        }
+
+        const apps = getMiniApps();
+        if (!apps.marketplace) apps.marketplace = [];
+
+        const categoryNames = {
+          vehicles: "🚗 Vehicles & Cars",
+          electronics: "📱 Electronics & Laptops",
+          property: "🏡 Rentals & Housing",
+          ondc: "🧶 ONDC Handloom & Crafts",
+          needs: "📢 'I Need This' / Wanted",
+          kisan: "🌾 Kisan Produce"
+        };
+
+        const categoryImages = {
+          vehicles: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500&auto=format&fit=crop&q=80",
+          electronics: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500&auto=format&fit=crop&q=80",
+          property: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500&auto=format&fit=crop&q=80",
+          ondc: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80",
+          needs: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=500&auto=format&fit=crop&q=80",
+          kisan: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=500&auto=format&fit=crop&q=80"
+        };
+
+        const cat = data.category || 'electronics';
+        const newItem = {
+          id: `mk_${Date.now()}`,
+          category: cat,
+          categoryName: categoryNames[cat] || "📦 Citizen Classified",
+          title: data.title.trim(),
+          description: data.description ? data.description.trim() : 'Direct citizen listing on JanVaani Sovereign Exchange.',
+          price: data.price ? (data.price.startsWith('₹') ? data.price : `₹${data.price}`) : '₹1,000',
+          priceNum: parseInt(String(data.price || '').replace(/[^0-9]/g, '')) || 1000,
+          location: data.location || 'New Delhi (Ward 14)',
+          seller: data.seller || 'Arvind Sen',
+          sellerAadhaar: 'Verified Citizen (DL-2026-X94821) ✓',
+          upiId: data.upiId || 'arvind.sen@okhdfcbank',
+          tag: cat === 'needs' ? 'Community Need' : 'Citizen Verified',
+          image: data.image || categoryImages[cat] || "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500&auto=format&fit=crop&q=80",
+          postedAt: 'Just now'
+        };
+
+        apps.marketplace.unshift(newItem);
+        saveMiniApps(apps);
+
+        res.writeHead(201, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, item: newItem }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid marketplace payload' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: UNIFIED UPI ESCROW PAYMENT CHECKOUT ---
+  if (pathname === '/api/miniapps/upi-payment' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        const txnId = `UPI-BHARAT-2026-${Math.floor(100000 + Math.random() * 900000)}`;
+        const escrowRef = `ESCROW-GOV-2026-${Math.floor(100000 + Math.random() * 900000)}`;
+        const npciRef = `NPCI-${Date.now()}`;
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          txnId,
+          escrowRef,
+          npciRef,
+          amount: data.amount || '₹0',
+          payeeUpi: data.payeeUpi || 'merchant@upi',
+          payerName: data.payerName || 'Arvind Sen',
+          itemTitle: data.itemTitle || 'Direct Marketplace Order',
+          paymentApp: data.paymentApp || 'UPI App',
+          status: 'ESCROW_HELD',
+          message: 'Payment verified via NPCI Bharat UPI Gateway. Escrow locked under DPDP Act 2023.',
+          timestamp: new Date().toISOString()
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid UPI payment request' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: AADHAAR & DIGILOCKER VERIFICATION ---
+  if (pathname === '/api/citizen/aadhaar-verify' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        const aadhaarRaw = (data.aadhaar || '5849 2019 9482').replace(/\s+/g, '');
+        const masked = `XXXX XXXX ${aadhaarRaw.slice(-4) || '9482'}`;
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          verified: true,
+          aadhaarMasked: masked,
+          virtualId: "9102-4820-1940-2918",
+          electorId: "DL-2026-X94821",
+          nameEn: "Arvind Sen",
+          nameHi: "अरविंद सेन",
+          dob: "14/08/1996",
+          gender: "Male / पुरुष",
+          address: "B-402, Ganga Heights, Malviya Nagar, New Delhi - 110017",
+          linkedMobile: "+91 98****7210",
+          verifiedAt: new Date().toISOString(),
+          digilockerCertified: true,
+          sovereignAdvantages: [
+            { icon: "🏛️", title: "100% Weighted Referendum Voting", desc: "Your votes in civic policy referendums hold full constitutionally verified weight with 1-person-1-vote cryptographic assurance." },
+            { icon: "⚡", title: "12-Hour Priority Ward SLA Escalation", desc: "Infra defect and pothole reports filed under your Aadhaar ID receive automatic priority escalation to municipal executive engineers." },
+            { icon: "🛍️", title: "ONDC & Marketplace Trusted Seller Badge", desc: "Post free ads on the Peer-to-Peer Citizen Marketplace with an official DigiLocker verified badge and zero deposit." },
+            { icon: "💸", title: "Instant Direct Escrow UPI Settlements", desc: "Escrow funds from citizen sales and cooperative farm orders settle directly into your Aadhaar-linked UPI VPA without merchant intermediary holdbacks." }
+          ]
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Aadhaar verification error' }));
       }
     });
     return;

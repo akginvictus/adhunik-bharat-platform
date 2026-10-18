@@ -552,16 +552,21 @@ function renderTrends(trends) {
   const container = document.querySelector('#trends-list');
   if (!container) return;
 
-  container.innerHTML = trends.map(t => `
-    <div class="trend-item" onclick="filterByTag('${t.tag}')">
+  container.innerHTML = trends.map(t => {
+    const tag = t.tag || t.topic || '#Bharat';
+    const voices = t.voicesCount || t.volume || 'Active Discussion';
+    const cat = t.category || 'Trending in Bharat';
+    return `
+    <div class="trend-item" onclick="filterByTag('${escapeHtml(tag)}')">
       <div class="trend-meta">
-        <span>${t.category}</span>
+        <span>${escapeHtml(cat)}</span>
         <button type="button" class="trend-dots" title="More">···</button>
       </div>
-      <div class="trend-tag">${t.tag}</div>
-      <div class="trend-voices-count">${t.voicesCount}</div>
+      <div class="trend-tag">${escapeHtml(tag)}</div>
+      <div class="trend-voices-count">${escapeHtml(voices)}</div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function renderWhoToFollow(list) {
@@ -992,6 +997,10 @@ window.playVoiceSimulation = function(btn) {
 // ==========================================================================
 // 5. SEVA (सेवा) — WECHAT CIVIC MINI-APP ECOSYSTEM
 // ==========================================================================
+let currentMarketCat = 'all';
+let marketSearchTerm = '';
+let selectedPaymentApp = 'Google Pay';
+
 function initMiniApps() {
   const pills = document.querySelectorAll('.miniapp-nav-pill');
   pills.forEach(pill => {
@@ -1001,6 +1010,7 @@ function initMiniApps() {
       activeMiniApp = pill.getAttribute('data-miniapp');
 
       const subviews = {
+        market: document.querySelector('#subapp-market'),
         kisan: document.querySelector('#subapp-kisan'),
         infra: document.querySelector('#subapp-infra'),
         scorecard: document.querySelector('#subapp-scorecard'),
@@ -1020,6 +1030,85 @@ function initMiniApps() {
       });
     });
   });
+
+  // Market Category Pills Filter
+  const catPills = document.querySelectorAll('.market-cat-pill');
+  catPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      catPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentMarketCat = pill.getAttribute('data-cat');
+      renderMarketplace(miniAppsData.marketplace || [], currentMarketCat, marketSearchTerm);
+    });
+  });
+
+  // Market Search Filter
+  const marketSearchInput = document.querySelector('#market-search-input');
+  if (marketSearchInput) {
+    marketSearchInput.addEventListener('input', (e) => {
+      marketSearchTerm = e.target.value;
+      renderMarketplace(miniAppsData.marketplace || [], currentMarketCat, marketSearchTerm);
+    });
+  }
+
+  // Market Post Ad Modal
+  const openPostAdBtn = document.querySelector('#open-post-ad-btn');
+  const postAdModal = document.querySelector('#marketplace-post-modal');
+  const closePostAdBtn = document.querySelector('#close-post-ad-modal');
+  const marketForm = document.querySelector('#marketplace-form');
+
+  if (openPostAdBtn && postAdModal) {
+    openPostAdBtn.addEventListener('click', () => postAdModal.showModal());
+  }
+  if (closePostAdBtn && postAdModal) {
+    closePostAdBtn.addEventListener('click', () => postAdModal.close());
+  }
+
+  if (marketForm) {
+    marketForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cat = document.querySelector('#ad-category-select').value;
+      const price = document.querySelector('#ad-price-input').value;
+      const title = document.querySelector('#ad-title-input').value;
+      const location = document.querySelector('#ad-location-input').value;
+      const upiId = document.querySelector('#ad-upi-input').value;
+      const desc = document.querySelector('#ad-desc-input').value;
+
+      try {
+        const res = await fetch('/api/miniapps/marketplace', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            category: cat,
+            price,
+            title,
+            location,
+            upiId,
+            description: desc,
+            seller: "Arvind Sen"
+          })
+        });
+        const data = await res.json();
+        if (data.success && data.item) {
+          if (!miniAppsData.marketplace) miniAppsData.marketplace = [];
+          miniAppsData.marketplace.unshift(data.item);
+          renderMarketplace(miniAppsData.marketplace, currentMarketCat, marketSearchTerm);
+          postAdModal.close();
+          marketForm.reset();
+          showToast('🛒 Ad published to Citizen Market with 0% Commission! 🚀');
+        }
+      } catch (err) {
+        showToast('Failed to post ad');
+      }
+    });
+  }
+
+  // UPI Checkout Modal Close
+  const closeUpiBtn = document.querySelector('#close-upi-modal');
+  const upiModal = document.querySelector('#upi-pay-modal');
+  if (closeUpiBtn && upiModal) {
+    closeUpiBtn.addEventListener('click', () => upiModal.close());
+  }
 
   // Infra Defect modal openers
   const openDefectBtn = document.querySelector('#open-defect-modal-btn');
@@ -1077,6 +1166,7 @@ async function fetchMiniApps() {
     const data = await res.json();
     if (data.success && data.apps) {
       miniAppsData = data.apps;
+      renderMarketplace(miniAppsData.marketplace || []);
       renderKisanProduce(miniAppsData.kisan_market || []);
       renderInfraAuditList(miniAppsData.infra_audit || []);
       renderMPScorecard(miniAppsData.mp_scorecard || []);
@@ -1086,6 +1176,252 @@ async function fetchMiniApps() {
     console.error('MiniApps fetch error:', err);
   }
 }
+
+// 5A. Citizen Marketplace Grid (OLX / Gumtree / ONDC / UPI)
+function renderMarketplace(items, filterCat = currentMarketCat, searchStr = marketSearchTerm) {
+  const container = document.querySelector('#marketplace-grid');
+  if (!container) return;
+
+  let filtered = items;
+  if (filterCat && filterCat !== 'all') {
+    filtered = filtered.filter(i => i.category === filterCat);
+  }
+  if (searchStr && searchStr.trim()) {
+    const q = searchStr.toLowerCase();
+    filtered = filtered.filter(i => 
+      (i.title && i.title.toLowerCase().includes(q)) ||
+      (i.description && i.description.toLowerCase().includes(q)) ||
+      (i.location && i.location.toLowerCase().includes(q)) ||
+      (i.seller && i.seller.toLowerCase().includes(q))
+    );
+  }
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div style="grid-column: 1 / -1; padding: 40px 20px; text-align: center; color: var(--muted); background: var(--card-bg); border: 1px dashed var(--line); border-radius: var(--radius-md);">
+        <p style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">No listings found in this category or search.</p>
+        <p style="font-size: 13px;">Be the first citizen to post a listing or community need!</p>
+        <button type="button" class="post-ad-btn" style="margin-top: 14px;" onclick="document.querySelector('#open-post-ad-btn').click()">+ Post Free Ad</button>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = filtered.map(item => `
+    <div class="market-card" data-category="${escapeHtml(item.category || '')}">
+      <div class="market-card-img-wrap">
+        <img src="${item.image || 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500&auto=format&fit=crop&q=80'}" alt="${escapeHtml(item.title)}" class="market-card-img" loading="lazy">
+        <span class="market-card-tag ${item.category === 'needs' ? 'needs-tag' : ''}">${escapeHtml(item.tag || item.categoryName || 'Citizen Verified')}</span>
+      </div>
+      <div class="market-card-body">
+        <div class="market-card-category">${escapeHtml(item.categoryName || item.category || '')}</div>
+        <h4 class="market-card-title">${escapeHtml(item.title)}</h4>
+        <p class="market-card-desc">${escapeHtml(item.description || '')}</p>
+        
+        <div class="market-card-price-row">
+          <span class="market-card-price">${escapeHtml(item.price)}</span>
+          <span class="market-card-loc">📍 ${escapeHtml(item.location || 'Bharat')}</span>
+        </div>
+
+        <div class="market-card-seller">
+          <span>By <strong>${escapeHtml(item.seller || 'Citizen')}</strong></span>
+          <span class="market-seller-badge">🛡️ ${escapeHtml(item.sellerAadhaar || 'Aadhaar Verified')}</span>
+        </div>
+
+        <div class="market-card-actions">
+          <button type="button" class="market-upi-btn" onclick="openUpiPayModal('${item.id}')">
+            <span>⚡ Pay via UPI</span>
+          </button>
+          <button type="button" class="market-chat-btn" onclick="connectSellerChat('${escapeHtml(item.seller || '')}')">
+            <span>💬 Chat</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Unified UPI Escrow Modal Functions
+window.openUpiPayModal = function(id) {
+  const item = (miniAppsData.marketplace || []).find(m => m.id === id) || 
+               (miniAppsData.kisan_market || []).find(m => m.id === id);
+  if (!item) return;
+
+  const modal = document.querySelector('#upi-pay-modal');
+  const content = document.querySelector('#upi-modal-content');
+  if (!modal || !content) return;
+
+  const title = item.title || item.name;
+  const price = item.price || item.fpoPrice || '₹1,000';
+  const payeeUpi = item.upiId || 'adhunik.kisan@okhdfcbank';
+  const seller = item.seller || item.origin || 'Verified Farmer / Citizen Collective';
+
+  content.innerHTML = `
+    <div class="upi-pay-card">
+      <div class="upi-amount-header">
+        <span class="upi-amount-title">Paying to Verified Sovereign Escrow for</span>
+        <div class="upi-amount-val">${escapeHtml(price)}</div>
+        <div class="upi-payee-info">🛒 ${escapeHtml(title)}</div>
+        <div style="font-size: 11px; color: var(--green); margin-top: 4px; font-weight: 700;">
+          Recipient: ${escapeHtml(seller)}
+        </div>
+      </div>
+
+      <!-- Live Dynamic SVG QR Code -->
+      <div class="upi-qr-wrap">
+        <div class="upi-qr-box">
+          <svg viewBox="0 0 140 140" width="130" height="130">
+            <rect width="140" height="140" fill="#ffffff" rx="6"/>
+            <!-- Position Detection Patterns -->
+            <rect x="10" y="10" width="36" height="36" fill="#102e3b"/>
+            <rect x="16" y="16" width="24" height="24" fill="#ffffff"/>
+            <rect x="22" y="22" width="12" height="12" fill="#102e3b"/>
+
+            <rect x="94" y="10" width="36" height="36" fill="#102e3b"/>
+            <rect x="100" y="16" width="24" height="24" fill="#ffffff"/>
+            <rect x="106" y="22" width="12" height="12" fill="#102e3b"/>
+
+            <rect x="10" y="94" width="36" height="36" fill="#102e3b"/>
+            <rect x="16" y="100" width="24" height="24" fill="#ffffff"/>
+            <rect x="22" y="106" width="12" height="12" fill="#102e3b"/>
+
+            <!-- QR Data Simulation -->
+            <rect x="56" y="16" width="8" height="8" fill="#102e3b"/>
+            <rect x="74" y="16" width="8" height="8" fill="#102e3b"/>
+            <rect x="56" y="34" width="12" height="8" fill="#102e3b"/>
+            <rect x="56" y="52" width="28" height="10" fill="#102e3b"/>
+            <rect x="94" y="52" width="10" height="10" fill="#102e3b"/>
+            <rect x="18" y="56" width="16" height="10" fill="#102e3b"/>
+            <rect x="56" y="70" width="10" height="18" fill="#102e3b"/>
+            <rect x="76" y="70" width="16" height="10" fill="#102e3b"/>
+            <rect x="102" y="72" width="14" height="10" fill="#102e3b"/>
+            <rect x="56" y="100" width="12" height="12" fill="#102e3b"/>
+            <rect x="78" y="100" width="18" height="8" fill="#102e3b"/>
+            <rect x="108" y="104" width="14" height="14" fill="#102e3b"/>
+            <!-- Center UPI symbol badge -->
+            <rect x="58" y="58" width="24" height="24" rx="4" fill="#138808"/>
+            <text x="70" y="75" font-family="sans-serif" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle">₹</text>
+          </svg>
+        </div>
+        <span class="upi-scan-hint">Scan with any UPI App or select 1-click checkout below</span>
+      </div>
+
+      <!-- 1-Click UPI Apps -->
+      <div class="upi-apps-grid">
+        <button type="button" class="upi-app-btn active" onclick="selectUpiApp(this, 'Google Pay')">
+          <div class="upi-app-icon gpay">G</div>
+          <span>Google Pay</span>
+        </button>
+        <button type="button" class="upi-app-btn" onclick="selectUpiApp(this, 'PhonePe')">
+          <div class="upi-app-icon phonepe">पे</div>
+          <span>PhonePe</span>
+        </button>
+        <button type="button" class="upi-app-btn" onclick="selectUpiApp(this, 'Paytm')">
+          <div class="upi-app-icon paytm">P</div>
+          <span>Paytm</span>
+        </button>
+        <button type="button" class="upi-app-btn" onclick="selectUpiApp(this, 'BHIM')">
+          <div class="upi-app-icon bhim">B</div>
+          <span>BHIM UPI</span>
+        </button>
+      </div>
+
+      <!-- VPA Copy Row -->
+      <div class="upi-vpa-copy-row">
+        <div class="upi-vpa-text">
+          <span>UPI ID: </span>
+          <strong id="upi-vpa-val">${escapeHtml(payeeUpi)}</strong>
+        </div>
+        <button type="button" class="copy-vpa-btn" onclick="copyUpiVpa('${escapeHtml(payeeUpi)}')">
+          📋 Copy VPA
+        </button>
+      </div>
+
+      <!-- Sovereign Escrow Notice -->
+      <div class="upi-escrow-badge-row">
+        <span>🛡️ <strong>JanVaani Sovereign Escrow:</strong> Payment is verified by NPCI and held in public escrow. Funds are automatically transferred upon verified delivery.</span>
+      </div>
+
+      <button type="button" class="confirm-upi-pay-btn" id="confirm-upi-btn" onclick="confirmUpiEscrowPayment('${escapeHtml(id)}', '${escapeHtml(title)}', '${escapeHtml(price)}', '${escapeHtml(payeeUpi)}')">
+        Confirm Payment & Lock Escrow ₹
+      </button>
+    </div>
+  `;
+
+  modal.showModal();
+};
+
+window.selectUpiApp = function(btn, appName) {
+  document.querySelectorAll('.upi-app-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedPaymentApp = appName;
+};
+
+window.copyUpiVpa = function(vpa) {
+  navigator.clipboard.writeText(vpa);
+  showToast(`UPI ID ${vpa} copied to clipboard! 📋`);
+};
+
+window.connectSellerChat = function(sellerName) {
+  switchAppView('samvaad');
+  showToast(`Opened Civic Chat with ${sellerName} 💬`);
+};
+
+window.confirmUpiEscrowPayment = async function(id, title, price, payeeUpi) {
+  const btn = document.querySelector('#confirm-upi-btn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Verifying with NPCI Bharat Gateway… ⏳';
+  }
+
+  try {
+    const res = await fetch('/api/miniapps/upi-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        itemId: id,
+        itemTitle: title,
+        amount: price,
+        payeeUpi: payeeUpi,
+        payerName: "Arvind Sen",
+        paymentApp: selectedPaymentApp || "Google Pay"
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      const content = document.querySelector('#upi-modal-content');
+      if (content) {
+        content.innerHTML = `
+          <div style="text-align: center; padding: 24px 10px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: #e8f5e9; color: #10b981; display: grid; place-items: center; font-size: 28px;">
+              ✓
+            </div>
+            <h3 style="font-size: 18px; font-weight: 800; color: #102e3b; margin: 0;">UPI Escrow Payment Confirmed!</h3>
+            <p style="font-size: 13px; color: var(--muted); margin: 0; max-width: 340px;">
+              ${escapeHtml(data.message || 'Payment held in JanVaani Sovereign Escrow.')}
+            </p>
+            <div style="background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; width: 100%; font-size: 12px; text-align: left; display: flex; flex-direction: column; gap: 4px;">
+              <div><strong>Txn Ref:</strong> <span class="monospace" style="color: var(--green);">${data.txnId}</span></div>
+              <div><strong>Escrow Token:</strong> <span class="monospace">${data.escrowRef}</span></div>
+              <div><strong>NPCI Gateway:</strong> <span class="monospace">${data.npciRef}</span></div>
+              <div><strong>Amount:</strong> <strong>${escapeHtml(price)}</strong></div>
+            </div>
+            <button type="button" class="confirm-upi-pay-btn" style="margin-top: 8px;" onclick="document.querySelector('#upi-pay-modal').close()">
+              Done / रसीद देखें ✓
+            </button>
+          </div>
+        `;
+      }
+      showToast(`⚡ UPI Payment of ${price} locked in Sovereign Escrow!`);
+    }
+  } catch (err) {
+    showToast('UPI checkout error');
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Retry Payment';
+    }
+  }
+};
 
 // 5A. Kisan Produce Grid
 function renderKisanProduce(items) {
@@ -1248,6 +1584,92 @@ function renderManifestoTracker(pillars) {
 function initCitizenPass() {
   const downloadBtn = document.querySelector('#download-pass-btn');
   const verifyBtn = document.querySelector('#verify-ledger-btn');
+  const viewEaadhaarBtn = document.querySelector('#view-eaadhaar-btn');
+  const openAadhaarOtpBtn = document.querySelector('#open-aadhaar-otp-btn');
+  const eaadhaarModal = document.querySelector('#eaadhaar-modal');
+  const closeEaadhaarBtn = document.querySelector('#close-eaadhaar-modal');
+  const aadhaarOtpModal = document.querySelector('#aadhaar-otp-modal');
+  const closeAadhaarOtpBtn = document.querySelector('#close-aadhaar-otp-modal');
+  const sendOtpBtn = document.querySelector('#send-otp-btn');
+  const aadhaarOtpForm = document.querySelector('#aadhaar-otp-form');
+  const downloadEaadhaarBtn = document.querySelector('#download-eaadhaar-btn');
+  const saveDigilockerBtn = document.querySelector('#save-digilocker-btn');
+  const lockBiometricsBtn = document.querySelector('#lock-biometrics-btn');
+
+  if (viewEaadhaarBtn && eaadhaarModal) {
+    viewEaadhaarBtn.addEventListener('click', () => eaadhaarModal.showModal());
+  }
+  if (closeEaadhaarBtn && eaadhaarModal) {
+    closeEaadhaarBtn.addEventListener('click', () => eaadhaarModal.close());
+  }
+
+  if (openAadhaarOtpBtn && aadhaarOtpModal) {
+    openAadhaarOtpBtn.addEventListener('click', () => aadhaarOtpModal.showModal());
+  }
+  if (closeAadhaarOtpBtn && aadhaarOtpModal) {
+    closeAadhaarOtpBtn.addEventListener('click', () => aadhaarOtpModal.close());
+  }
+
+  if (sendOtpBtn) {
+    sendOtpBtn.addEventListener('click', () => {
+      sendOtpBtn.disabled = true;
+      sendOtpBtn.textContent = 'OTP Dispatched ✓';
+      showToast('📲 Sovereign OTP 749210 sent to Aadhaar-linked mobile +91 98****7210');
+      setTimeout(() => {
+        sendOtpBtn.disabled = false;
+        sendOtpBtn.textContent = 'Resend OTP';
+      }, 15000);
+    });
+  }
+
+  if (aadhaarOtpForm) {
+    aadhaarOtpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const num = document.querySelector('#aadhaar-input-num').value;
+      const otp = document.querySelector('#aadhaar-otp-input').value;
+
+      try {
+        const res = await fetch('/api/citizen/aadhaar-verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ aadhaar: num, otp })
+        });
+        const data = await res.json();
+        if (data.success) {
+          if (aadhaarOtpModal) aadhaarOtpModal.close();
+          const title = document.querySelector('.aadhaar-status-title');
+          if (title) title.textContent = 'आधार सत्यापित नागरिक (Aadhaar Verified Citizen) ✓';
+          showToast('🇮🇳 Aadhaar Verified via UIDAI & DigiLocker Gateway! Sovereign privileges active.');
+        }
+      } catch (err) {
+        showToast('Aadhaar verification error');
+      }
+    });
+  }
+
+  if (downloadEaadhaarBtn) {
+    downloadEaadhaarBtn.addEventListener('click', () => {
+      showToast('⬇️ Generating Password-Protected Official e-Aadhaar PDF…');
+      setTimeout(() => {
+        showToast('Official e-Aadhaar PDF downloaded (Passcode: ARVI1996) 📄');
+      }, 1000);
+    });
+  }
+
+  if (saveDigilockerBtn) {
+    saveDigilockerBtn.addEventListener('click', () => {
+      showToast('📲 Cryptographically linked to citizen DigiLocker URI: in.gov.uidai-aadhaar-9482 ✓');
+    });
+  }
+
+  if (lockBiometricsBtn) {
+    let locked = false;
+    lockBiometricsBtn.addEventListener('click', () => {
+      locked = !locked;
+      lockBiometricsBtn.innerHTML = locked ? '<span>🔓 Unlock Biometrics</span>' : '<span>🔒 Lock Biometrics</span>';
+      showToast(locked ? '🔒 Biometrics Locked via UIDAI Sovereign Vault' : '🔓 Biometrics Unlocked for 10 minutes');
+    });
+  }
 
   if (downloadBtn) {
     downloadBtn.addEventListener('click', () => {

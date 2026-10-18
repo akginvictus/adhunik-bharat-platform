@@ -374,7 +374,11 @@
         
         <!-- Mini-Apps Top Switcher Bar -->
         <div class="miniapps-launcher-bar">
-          <button type="button" class="miniapp-nav-pill active" data-miniapp="kisan">
+          <button type="button" class="miniapp-nav-pill active" data-miniapp="market">
+            <span class="icon">🛒</span>
+            <span class="txt">नागरिक बाज़ार (Citizen Market · OLX & ONDC)</span>
+          </button>
+          <button type="button" class="miniapp-nav-pill" data-miniapp="kisan">
             <span class="icon">🌾</span>
             <span class="txt">Kisan Direct Market (किसान सीधा बाज़ार)</span>
           </button>
@@ -392,8 +396,51 @@
           </button>
         </div>
 
-        <!-- 3A. Kisan Direct Market Mini-App -->
-        <div id="subapp-kisan" class="miniapp-subview active">
+        <!-- 3A. Citizen Peer-to-Peer Marketplace (OLX + Gumtree + ONDC + Needs + UPI) -->
+        <div id="subapp-market" class="miniapp-subview active">
+          <div class="miniapp-banner market-hero">
+            <div class="hero-content">
+              <span class="hero-badge">0% Commission · DigiLocker Verified · Instant UPI Escrow · ONDC Protocol</span>
+              <h2>🛒 नागरिक बाज़ार (Peer-to-Peer Citizen Exchange)</h2>
+              <p>Buy, sell, or post community needs for cars, electronics, housing rentals, ONDC artisan crafts, and farm goods — with instant UPI payments and Aadhaar trust verification.</p>
+            </div>
+            <div class="hero-action-box">
+              <button type="button" class="post-ad-btn" id="open-post-ad-btn">
+                <span>+ Post Free Ad / मुफ़्त विज्ञापन डालें</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Controls & Search -->
+          <div class="market-controls-row">
+            <div class="market-search-box">
+              <svg viewBox="0 0 24 24" class="market-search-icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input type="text" id="market-search-input" placeholder="Search cars, electronics, rentals, ONDC crafts, community needs…">
+            </div>
+            <div class="market-trust-badge">
+              <span>🛡️ 100% Aadhaar Verified Sellers · Escrow Protected</span>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="market-category-pills" id="market-category-pills">
+            <button type="button" class="market-cat-pill active" data-cat="all">All Items (सभी)</button>
+            <button type="button" class="market-cat-pill" data-cat="vehicles">🚗 Cars & Vehicles</button>
+            <button type="button" class="market-cat-pill" data-cat="electronics">📱 Electronics & Laptops</button>
+            <button type="button" class="market-cat-pill" data-cat="property">🏡 Rentals & Housing</button>
+            <button type="button" class="market-cat-pill" data-cat="ondc">🧶 ONDC Handloom & Crafts</button>
+            <button type="button" class="market-cat-pill" data-cat="needs">📢 "I Need This" (Community Needs)</button>
+            <button type="button" class="market-cat-pill" data-cat="kisan">🌾 Kisan Produce</button>
+          </div>
+
+          <!-- Marketplace Listings Grid -->
+          <div class="marketplace-grid" id="marketplace-grid">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- 3B. Kisan Direct Market Mini-App -->
+        <div id="subapp-kisan" class="miniapp-subview" hidden>
           <div class="miniapp-banner kisan-hero">
             <div class="hero-content">
               <span class="hero-badge">Direct Farm-to-Urban Hubs · No Commission</span>
@@ -486,6 +533,36 @@
           <div class="pass-intro-header">
             <h2>डिजिटल नागरिक पहचान-पत्र</h2>
             <p>Your cryptographically signed civic identity for voting, local referendum verification, and escrow audits under DPDP Act 2023.</p>
+          </div>
+
+          <!-- Aadhaar & DigiLocker Sovereign Status Bar -->
+          <div class="aadhaar-status-card" id="aadhaar-status-card">
+            <div class="aadhaar-status-left">
+              <div class="aadhaar-shield-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="#10b981"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+              </div>
+              <div class="aadhaar-status-info">
+                <div class="aadhaar-status-badge">
+                  <span>🇮🇳 UIDAI Sovereign Gateway · DigiLocker Verified</span>
+                </div>
+                <h3 class="aadhaar-status-title">आधार सत्यापित नागरिक (Aadhaar Verified Citizen)</h3>
+                <div class="aadhaar-meta-row">
+                  <span>Aadhaar: <strong class="monospace">XXXX XXXX 9482</strong></span>
+                  <span class="sep">·</span>
+                  <span>VID: <strong class="monospace">9102-4820-1940-2918</strong></span>
+                  <span class="sep">·</span>
+                  <span>Mobile: <strong class="monospace">+91 98****7210</strong></span>
+                </div>
+              </div>
+            </div>
+            <div class="aadhaar-status-actions">
+              <button type="button" class="view-eaadhaar-btn" id="view-eaadhaar-btn">
+                <span>🪪 View Digital e-Aadhaar</span>
+              </button>
+              <button type="button" class="reverify-aadhaar-btn" id="open-aadhaar-otp-btn">
+                <span>🔄 Re-Verify / OTP</span>
+              </button>
+            </div>
           </div>
 
           <!-- Digital Card with Saffron / Forest Emerald Glow & Ashoka Emblem -->
@@ -606,6 +683,53 @@
               <button type="button" class="pass-secondary-btn" id="verify-ledger-btn">
                 <span>🔍 Verify on Sovereign Ledger</span>
               </button>
+            </div>
+          </div>
+
+          <!-- Sovereign Advantages of Aadhaar Verification Section -->
+          <div class="aadhaar-advantages-section">
+            <div class="advantages-header">
+              <span class="adv-badge">🇮🇳 UIDAI & DPDP ACT 2023 PRIVILEGES</span>
+              <h3>आधार सत्यापन के संप्रभु लाभ (Sovereign Privileges Unlocked)</h3>
+              <p>Under Adhunik Bharat governance, Aadhaar and DigiLocker verification is not just an ID — it empowers citizens with constitutional powers and economic protection.</p>
+            </div>
+
+            <div class="advantages-grid">
+              <div class="adv-card">
+                <div class="adv-icon">🏛️</div>
+                <div class="adv-content">
+                  <h4>100% Constitutionally Weighted Referendum Voting</h4>
+                  <p>Your votes in legislative policy polls and ward referendums carry full constitutional authority with 1-person-1-vote cryptographic assurance.</p>
+                  <span class="adv-status-tag active">✓ Active Sovereign Privilege</span>
+                </div>
+              </div>
+
+              <div class="adv-card">
+                <div class="adv-icon">⚡</div>
+                <div class="adv-content">
+                  <h4>12-Hour Priority Ward SLA Escalation</h4>
+                  <p>Infra defect, pothole, and municipal asset complaints filed under your verified Aadhaar skip automated triage and alert executive engineers directly.</p>
+                  <span class="adv-status-tag active">✓ Active Sovereign Privilege</span>
+                </div>
+              </div>
+
+              <div class="adv-card">
+                <div class="adv-icon">🛍️</div>
+                <div class="adv-content">
+                  <h4>ONDC & Citizen Marketplace Verified Seller Badge</h4>
+                  <p>Post classified ads on the Peer-to-Peer Citizen Marketplace with an authentic DigiLocker verified green badge, zero deposit, and buyer trust.</p>
+                  <span class="adv-status-tag active">✓ Active Sovereign Privilege</span>
+                </div>
+              </div>
+
+              <div class="adv-card">
+                <div class="adv-icon">💸</div>
+                <div class="adv-content">
+                  <h4>Instant Direct Escrow UPI Settlements</h4>
+                  <p>Sales payouts from citizen marketplace trades and cooperative orders settle directly into your Aadhaar-linked UPI VPA without middleman fees.</p>
+                  <span class="adv-status-tag active">✓ Active Sovereign Privilege</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -734,6 +858,235 @@
             <span>⚖️ <strong>Escrow Lock Notice:</strong> Filing this audit locks the contractor's 20% maintenance bond until local ward electors verify completion.</span>
           </div>
           <button type="submit" class="submit-audit-btn">Start 48-Hour SLA Clock & Lock Escrow</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. Post Free Ad Modal (Citizen Market: OLX / Gumtree / ONDC) -->
+  <dialog id="marketplace-post-modal" class="x-modal">
+    <div class="modal-box post-ad-modal-box">
+      <div class="modal-header">
+        <button type="button" id="close-post-ad-modal" class="modal-close">×</button>
+        <span class="modal-title">🛒 मुफ़्त नागरिक विज्ञापन (Post Citizen Ad)</span>
+      </div>
+      <div class="modal-body">
+        <form id="marketplace-form" class="market-form">
+          <div class="form-row">
+            <label>Item / Need Category:
+              <select id="ad-category-select" required>
+                <option value="vehicles">🚗 Cars & Vehicles</option>
+                <option value="electronics">📱 Electronics & Laptops</option>
+                <option value="property">🏡 Rentals & Housing</option>
+                <option value="ondc">🧶 ONDC Handloom & Crafts</option>
+                <option value="needs">📢 "I Need This" (Community Need / Wanted)</option>
+                <option value="kisan">🌾 Kisan Produce & FPO</option>
+              </select>
+            </label>
+            <label>Price or Budget (₹):
+              <input type="text" id="ad-price-input" placeholder="e.g. ₹45,000 or ₹2,500/day" required>
+            </label>
+          </div>
+
+          <label>Listing Title:
+            <input type="text" id="ad-title-input" placeholder="e.g. 2022 Hero Electric Scooter or Wanted: 5 KVA Generator" required>
+          </label>
+
+          <div class="form-row">
+            <label>City & Ward Location:
+              <input type="text" id="ad-location-input" placeholder="e.g. Malviya Nagar, New Delhi (Ward 14)" required>
+            </label>
+            <label>Receiving UPI ID (VPA):
+              <input type="text" id="ad-upi-input" placeholder="e.g. arvind.sen@okhdfcbank" required>
+            </label>
+          </div>
+
+          <label>Description & Condition:
+            <textarea id="ad-desc-input" rows="3" placeholder="Condition, battery/service history, reason for selling, delivery/pickup terms…" required></textarea>
+          </label>
+
+          <div class="escrow-notice">
+            <span>🛡️ <strong>Zero Brokerage & Escrow Protection:</strong> JanVaani takes 0% cut. All payments are verified via UPI and held in sovereign escrow until confirmed delivery.</span>
+          </div>
+
+          <button type="submit" class="submit-ad-btn">Publish Free Ad to Citizen Market 🚀</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 5. Unified UPI Escrow Payment Checkout Modal -->
+  <dialog id="upi-pay-modal" class="x-modal">
+    <div class="modal-box upi-modal-box">
+      <div class="modal-header">
+        <button type="button" id="close-upi-modal" class="modal-close">×</button>
+        <span class="modal-title">⚡ NPCI Bharat UPI · सुरक्षित एस्क्रो भुगतान</span>
+      </div>
+      <div class="modal-body" id="upi-modal-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 6. Digital e-Aadhaar Card (Government of India / DigiLocker Certified) -->
+  <dialog id="eaadhaar-modal" class="x-modal">
+    <div class="modal-box eaadhaar-modal-box">
+      <div class="modal-header">
+        <button type="button" id="close-eaadhaar-modal" class="modal-close">×</button>
+        <span class="modal-title">🇮🇳 डिजिटल ई-आधार (Government Digital e-Aadhaar)</span>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Authentic e-Aadhaar Visual Card Layout -->
+        <div class="eaadhaar-card" id="eaadhaar-card">
+          <!-- Top Indian Tricolor Strip -->
+          <div class="eaadhaar-tricolor-top">
+            <div class="strip-saffron"></div>
+            <div class="strip-white"></div>
+            <div class="strip-green"></div>
+          </div>
+
+          <!-- Official UIDAI Header -->
+          <div class="eaadhaar-header">
+            <div class="eaadhaar-emblem-wrap">
+              <img src="emblem.webp" alt="Ashoka Lions National Emblem" class="eaadhaar-emblem-img">
+              <div class="eaadhaar-gov-titles">
+                <span class="gov-hi">भारत सरकार</span>
+                <span class="gov-en">Government of India</span>
+              </div>
+            </div>
+            <div class="eaadhaar-uidai-wrap">
+              <div class="uidai-text-block">
+                <span class="uidai-hi">भारतीय विशिष्ट पहचान प्राधिकरण</span>
+                <span class="uidai-en">Unique Identification Authority of India</span>
+              </div>
+              <div class="aadhaar-logo-symbol">
+                <!-- Iconic Aadhaar sun/fingerprint insignia -->
+                <svg viewBox="0 0 40 40" width="36" height="36">
+                  <circle cx="20" cy="20" r="18" fill="#c0392b" opacity="0.1"/>
+                  <path d="M20 5 A15 15 0 0 1 35 20" stroke="#c0392b" stroke-width="2.5" fill="none"/>
+                  <path d="M20 9 A11 11 0 0 1 31 20" stroke="#c0392b" stroke-width="2.5" fill="none"/>
+                  <path d="M20 13 A7 7 0 0 1 27 20" stroke="#c0392b" stroke-width="2.5" fill="none"/>
+                  <circle cx="20" cy="20" r="3" fill="#c0392b"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Content Body -->
+          <div class="eaadhaar-body">
+            <div class="eaadhaar-photo-section">
+              <div class="eaadhaar-photo-box">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80" alt="Citizen Photo" class="eaadhaar-citizen-photo">
+                <div class="digilocker-stamp">
+                  <span>✓ DigiLocker Verified</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="eaadhaar-details-section">
+              <div class="eaadhaar-row">
+                <div class="lbl-hi">नाम / Name:</div>
+                <div class="val-bold">अरविंद सेन / Arvind Sen</div>
+              </div>
+              <div class="eaadhaar-row">
+                <div class="lbl-hi">जन्म तिथि / DOB:</div>
+                <div class="val">14/08/1996</div>
+              </div>
+              <div class="eaadhaar-row">
+                <div class="lbl-hi">लिंग / Gender:</div>
+                <div class="val">पुरुष / MALE</div>
+              </div>
+              <div class="eaadhaar-row address-row">
+                <div class="lbl-hi">पता / Address:</div>
+                <div class="val address-text">B-402, Ganga Heights, Malviya Nagar, New Delhi, Delhi - 110017</div>
+              </div>
+            </div>
+
+            <!-- QR & Barcode Col -->
+            <div class="eaadhaar-qr-section">
+              <div class="eaadhaar-qr-frame">
+                <svg viewBox="0 0 100 100" width="80" height="80">
+                  <rect width="100" height="100" fill="#ffffff"/>
+                  <rect x="6" y="6" width="28" height="28" fill="#102e3b"/>
+                  <rect x="10" y="10" width="20" height="20" fill="#ffffff"/>
+                  <rect x="14" y="14" width="12" height="12" fill="#102e3b"/>
+                  <rect x="66" y="6" width="28" height="28" fill="#102e3b"/>
+                  <rect x="70" y="10" width="20" height="20" fill="#ffffff"/>
+                  <rect x="74" y="14" width="12" height="12" fill="#102e3b"/>
+                  <rect x="6" y="66" width="28" height="28" fill="#102e3b"/>
+                  <rect x="10" y="70" width="20" height="20" fill="#ffffff"/>
+                  <rect x="14" y="74" width="12" height="12" fill="#102e3b"/>
+                  <rect x="42" y="16" width="8" height="8" fill="#102e3b"/>
+                  <rect x="42" y="32" width="6" height="14" fill="#102e3b"/>
+                  <rect x="54" y="24" width="8" height="8" fill="#102e3b"/>
+                  <rect x="42" y="64" width="12" height="8" fill="#102e3b"/>
+                  <rect x="64" y="64" width="10" height="10" fill="#102e3b"/>
+                  <rect x="78" y="78" width="14" height="14" fill="#102e3b"/>
+                </svg>
+              </div>
+              <span class="digital-sign-tag">Digitally Signed by UIDAI</span>
+            </div>
+          </div>
+
+          <!-- Prominent Masked Aadhaar Number -->
+          <div class="eaadhaar-number-bar">
+            <span class="aadhaar-big-num">XXXX XXXX 9482</span>
+          </div>
+
+          <!-- Bottom Tricolor & Slogan -->
+          <div class="eaadhaar-footer">
+            <span class="aadhaar-slogan">✦ मेरा आधार, मेरी पहचान (My Aadhaar, My Identity) ✦</span>
+          </div>
+        </div>
+
+        <!-- e-Aadhaar Action Buttons -->
+        <div class="eaadhaar-modal-actions">
+          <button type="button" class="eaadhaar-btn download-pdf" id="download-eaadhaar-btn">
+            <span>⬇️ Download Official e-Aadhaar PDF</span>
+          </button>
+          <button type="button" class="eaadhaar-btn save-digilocker" id="save-digilocker-btn">
+            <span>📲 Sync with DigiLocker App</span>
+          </button>
+          <button type="button" class="eaadhaar-btn lock-bio" id="lock-biometrics-btn">
+            <span>🔒 Lock Biometrics</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 7. Aadhaar Sovereign OTP Verification Modal -->
+  <dialog id="aadhaar-otp-modal" class="x-modal">
+    <div class="modal-box aadhaar-otp-box">
+      <div class="modal-header">
+        <button type="button" id="close-aadhaar-otp-modal" class="modal-close">×</button>
+        <span class="modal-title">🇮🇳 आधार सत्यापन (UIDAI Gateway)</span>
+      </div>
+      <div class="modal-body">
+        <div class="otp-guide-box">
+          <p>Verify your 12-digit Aadhaar to unlock constitutionally weighted voting, priority 12h ward SLA, and zero-brokerage Citizen Marketplace selling.</p>
+        </div>
+
+        <form id="aadhaar-otp-form" class="aadhaar-otp-form">
+          <label>12-Digit Aadhaar / Virtual ID (VID):
+            <div class="input-with-action">
+              <input type="text" id="aadhaar-input-num" value="5849 2019 9482" maxlength="14" required>
+              <button type="button" class="send-otp-btn" id="send-otp-btn">Send OTP</button>
+            </div>
+          </label>
+
+          <div id="otp-entry-section" class="otp-entry-section">
+            <label>Enter 6-Digit OTP received on +91 98****7210:
+              <input type="text" id="aadhaar-otp-input" value="749210" maxlength="6" required>
+            </label>
+            <span class="otp-hint-msg">💡 UIDAI Test Gateway: OTP pre-filled for instant verification.</span>
+          </div>
+
+          <button type="submit" class="submit-verify-btn" id="submit-aadhaar-verify-btn">
+            Verify Aadhaar & Unlock Sovereign Privileges ✓
+          </button>
         </form>
       </div>
     </div>

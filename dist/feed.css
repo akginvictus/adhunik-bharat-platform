@@ -2957,3 +2957,926 @@ a {
     height: 24px;
   }
 }
+
+/* ==========================================================================
+   8. CITIZEN MARKETPLACE (सेवा बाज़ार · OLX + Gumtree + ONDC)
+   ========================================================================== */
+.market-hero {
+  background: linear-gradient(135deg, rgba(41, 87, 67, 0.08) 0%, rgba(212, 119, 38, 0.06) 100%);
+  border-left: 4px solid var(--green);
+}
+[data-theme="dark"] .market-hero {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(229, 131, 46, 0.08) 100%);
+}
+
+.post-ad-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--green);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 14px var(--green-glow);
+  transition: var(--transition-fluid);
+  white-space: nowrap;
+}
+.post-ad-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px var(--green-glow);
+}
+
+.market-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.market-search-box {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+}
+.market-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  width: 16px;
+  height: 16px;
+}
+.market-search-box input {
+  width: 100%;
+  padding: 9px 12px 9px 36px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  transition: var(--transition-fluid);
+}
+.market-search-box input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-glow);
+}
+.market-trust-badge {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--green-light);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.market-category-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.market-category-pills::-webkit-scrollbar {
+  display: none;
+}
+.market-cat-pill {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--card-bg);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: var(--transition-fluid);
+}
+.market-cat-pill:hover {
+  background: var(--paper-hover);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.market-cat-pill.active {
+  background: var(--green);
+  color: #ffffff;
+  border-color: var(--green);
+  box-shadow: 0 2px 8px var(--green-glow);
+}
+
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.market-card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-fluid);
+  box-shadow: var(--shadow-sm);
+}
+.market-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--green);
+  box-shadow: var(--shadow-md);
+}
+
+.market-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  background: var(--paper-subtle);
+  overflow: hidden;
+}
+.market-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.market-card:hover .market-card-img {
+  transform: scale(1.04);
+}
+.market-card-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 46, 59, 0.82);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+.market-card-tag.needs-tag {
+  background: rgba(192, 57, 43, 0.9);
+}
+.market-card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.market-card-category {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.market-card-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.market-card-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.market-card-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.market-card-price {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--green);
+}
+.market-card-loc {
+  font-size: 11px;
+  color: var(--muted);
+}
+.market-card-seller {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.market-seller-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--green);
+  font-weight: 700;
+}
+.market-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.market-upi-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--green);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fluid);
+}
+.market-upi-btn:hover {
+  background: #1e4534;
+  box-shadow: 0 3px 10px var(--green-glow);
+}
+.market-chat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fluid);
+}
+.market-chat-btn:hover {
+  background: var(--paper-hover);
+  border-color: var(--ink);
+}
+
+/* ==========================================================================
+   9. CITIZEN PASS: AADHAAR STATUS & SOVEREIGN ADVANTAGES
+   ========================================================================== */
+.aadhaar-status-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+}
+.aadhaar-status-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.aadhaar-shield-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--green-light);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.aadhaar-status-badge span {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--green);
+}
+.aadhaar-status-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 2px 0 4px;
+}
+.aadhaar-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.aadhaar-meta-row .sep {
+  opacity: 0.4;
+}
+.aadhaar-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.view-eaadhaar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--orange);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 3px 10px var(--orange-glow);
+  transition: var(--transition-fluid);
+}
+.view-eaadhaar-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.reverify-aadhaar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: var(--radius-pill);
+  transition: var(--transition-fluid);
+}
+.reverify-aadhaar-btn:hover {
+  background: var(--paper-hover);
+  border-color: var(--ink);
+}
+
+/* Aadhaar Sovereign Advantages Section */
+.aadhaar-advantages-section {
+  margin-top: 36px;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.advantages-header {
+  margin-bottom: 20px;
+}
+.adv-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+.advantages-header h3 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.advantages-header p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.adv-card {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  transition: var(--transition-fluid);
+}
+.adv-card:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.adv-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.adv-content h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+.adv-content p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+.adv-status-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* ==========================================================================
+   10. GOVERNMENT DIGITAL E-AADHAAR CARD MODAL
+   ========================================================================== */
+.eaadhaar-modal-box {
+  max-width: 620px;
+  width: 95vw;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.eaadhaar-card {
+  background: #ffffff;
+  color: #102e3b;
+  border: 1px solid #dcdad3;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.eaadhaar-tricolor-top {
+  display: flex;
+  height: 5px;
+  width: 100%;
+}
+.strip-saffron { flex: 1; background: #ff9933; }
+.strip-white { flex: 1; background: #ffffff; }
+.strip-green { flex: 1; background: #138808; }
+
+.eaadhaar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid #eee;
+  background: #faf8f5;
+}
+.eaadhaar-emblem-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eaadhaar-emblem-img {
+  width: 32px;
+  height: 38px;
+  object-fit: contain;
+}
+.eaadhaar-gov-titles {
+  display: flex;
+  flex-direction: column;
+}
+.gov-hi {
+  font-size: 14px;
+  font-weight: 800;
+  color: #102e3b;
+  line-height: 1.15;
+}
+.gov-en {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+}
+.eaadhaar-uidai-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: right;
+}
+.uidai-text-block {
+  display: flex;
+  flex-direction: column;
+}
+.uidai-hi {
+  font-size: 11px;
+  font-weight: 700;
+  color: #c0392b;
+}
+.uidai-en {
+  font-size: 9px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.eaadhaar-body {
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+  align-items: flex-start;
+}
+.eaadhaar-photo-section {
+  flex-shrink: 0;
+}
+.eaadhaar-photo-box {
+  width: 90px;
+  text-align: center;
+}
+.eaadhaar-citizen-photo {
+  width: 90px;
+  height: 110px;
+  object-fit: cover;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+.digilocker-stamp {
+  margin-top: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #138808;
+  background: #e8f5e9;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.eaadhaar-details-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.eaadhaar-row {
+  display: flex;
+  flex-direction: column;
+}
+.eaadhaar-row .lbl-hi {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+}
+.eaadhaar-row .val-bold {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.eaadhaar-row .val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+.address-text {
+  line-height: 1.35;
+  color: #334155;
+  font-size: 12px;
+}
+
+.eaadhaar-qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+.eaadhaar-qr-frame {
+  padding: 4px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  background: #ffffff;
+}
+.digital-sign-tag {
+  font-size: 9px;
+  font-weight: 700;
+  color: #138808;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.eaadhaar-number-bar {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+  padding: 10px;
+}
+.aadhaar-big-num {
+  font-family: monospace;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #c0392b;
+}
+
+.eaadhaar-footer {
+  text-align: center;
+  padding: 8px;
+  background: #faf8f5;
+}
+.aadhaar-slogan {
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.5px;
+}
+
+.eaadhaar-modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.eaadhaar-btn {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fluid);
+}
+.eaadhaar-btn.download-pdf {
+  background: var(--green);
+  color: #ffffff;
+}
+.eaadhaar-btn.download-pdf:hover {
+  filter: brightness(1.1);
+}
+.eaadhaar-btn.save-digilocker {
+  background: var(--orange);
+  color: #ffffff;
+}
+.eaadhaar-btn.save-digilocker:hover {
+  filter: brightness(1.1);
+}
+.eaadhaar-btn.lock-bio {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.eaadhaar-btn.lock-bio:hover {
+  background: var(--paper-hover);
+}
+
+/* ==========================================================================
+   11. UNIFIED UPI ESCROW PAYMENT MODAL
+   ========================================================================== */
+.upi-modal-box {
+  max-width: 480px;
+  width: 95vw;
+}
+.upi-pay-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.upi-amount-header {
+  text-align: center;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(41, 87, 67, 0.08), rgba(212, 119, 38, 0.08));
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-subtle);
+}
+.upi-amount-title {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.upi-amount-val {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--green);
+  margin: 4px 0;
+}
+.upi-payee-info {
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.upi-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.upi-qr-box {
+  padding: 12px;
+  background: #ffffff;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+}
+.upi-scan-hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.upi-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.upi-app-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: var(--transition-fluid);
+}
+.upi-app-btn:hover, .upi-app-btn.active {
+  border-color: var(--green);
+  background: var(--green-light);
+  color: var(--green);
+}
+.upi-app-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 14px;
+  color: #fff;
+}
+.upi-app-icon.gpay { background: #0f9d58; }
+.upi-app-icon.phonepe { background: #5f259f; }
+.upi-app-icon.paytm { background: #00b9f1; }
+.upi-app-icon.bhim { background: #f37021; }
+
+.upi-vpa-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+.upi-vpa-text strong {
+  font-family: monospace;
+  color: var(--ink);
+}
+.copy-vpa-btn {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--orange);
+  transition: var(--transition-fluid);
+}
+.copy-vpa-btn:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+.upi-escrow-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  background: rgba(212, 119, 38, 0.08);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.confirm-upi-pay-btn {
+  width: 100%;
+  padding: 13px;
+  background: var(--green);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 16px var(--green-glow);
+  transition: var(--transition-fluid);
+}
+.confirm-upi-pay-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   12. POST AD & AADHAAR OTP FORMS
+   ========================================================================== */
+.market-form, .aadhaar-otp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+.market-form label, .aadhaar-otp-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.market-form input, .market-form select, .market-form textarea,
+.aadhaar-otp-form input {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  transition: var(--transition-fluid);
+}
+.market-form input:focus, .market-form select:focus, .market-form textarea:focus,
+.aadhaar-otp-form input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-glow);
+}
+.submit-ad-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--green);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 14px var(--green-glow);
+  transition: var(--transition-fluid);
+  margin-top: 6px;
+}
+.submit-ad-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.input-with-action {
+  display: flex;
+  gap: 8px;
+}
+.input-with-action input {
+  flex: 1;
+}
+.send-otp-btn {
+  padding: 9px 14px;
+  background: var(--orange);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+.otp-hint-msg {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.submit-verify-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--orange);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 14px var(--orange-glow);
+  transition: var(--transition-fluid);
+  margin-top: 10px;
+}
+.submit-verify-btn:hover {
+  filter: brightness(1.1);
+}
