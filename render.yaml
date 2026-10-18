@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: adhunik-bharat-platform
+    runtime: node
+    plan: free
+    branch: superapp-platform
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
