@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JanVaani (जनवाणी) | The Political & Civic Pulse of Bharat</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="feed.css">
+</head>
+<body class="x-body">
+  <div class="x-app-layout">
+    
+    <!-- ====================================================================
+         LEFT NAVIGATION SIDEBAR (Exact X 1st Column)
+         ==================================================================== -->
+    <aside class="x-left-col" aria-label="Primary Navigation">
+      <div class="left-nav-inner">
+        <!-- Logo -->
+        <a href="/feed.html" class="x-logo" title="JanVaani · जनवाणी">
+          <span class="x-logo-mark">अ</span>
+          <span class="x-logo-text">जनवाणी<span class="x-logo-sub">BharatX</span></span>
+        </a>
+
+        <!-- Main Navigation Items -->
+        <nav class="x-nav-menu">
+          <a href="/feed.html" class="nav-item active" data-tab="home">
+            <svg viewBox="0 0 24 24" class="nav-icon" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <span class="nav-label">Home</span>
+          </a>
+          <button type="button" class="nav-item" data-action="explore">
+            <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <span class="nav-label">Explore Bharat</span>
+          </button>
+          <button type="button" class="nav-item" data-action="notifications">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="badge-count">4</span>
+            </div>
+            <span class="nav-label">Notifications</span>
+          </button>
+          <button type="button" class="nav-item" data-action="messages">
+            <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+            <span class="nav-label">Citizen Inboxes</span>
+          </button>
+          <button type="button" class="nav-item" data-action="bookmarks">
+            <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span class="nav-label">Bookmarks</span>
+          </button>
+          <button type="button" class="nav-item" data-action="pillars-filter">
+            <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span class="nav-label">Nine Pillars</span>
+          </button>
+          <button type="button" class="nav-item" id="theme-toggle-btn" title="Toggle Dark / Light Theme">
+            <span class="theme-icon">🌙</span>
+            <span class="nav-label" id="theme-label">Dim Mode</span>
+          </button>
+          <a href="/admin" class="nav-item">
+            <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+            <span class="nav-label">Analytics Suite</span>
+          </a>
+          <a href="/" class="nav-item return-link">
+            <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            <span class="nav-label">Party Website</span>
+          </a>
+        </nav>
+
+        <!-- Big Post Voice CTA -->
+        <button type="button" class="x-primary-post-btn" id="open-compose-modal-btn">
+          <span>Post Voice</span>
+          <svg viewBox="0 0 24 24" class="post-feather-icon" fill="currentColor"><path d="M8.8 7.2L9.5 3h1.8l.7 4.2 4.2.7v1.8l-4.2.7-.7 4.2h-1.8l-.7-4.2-4.2-.7V7.9l4.2-.7z"/></svg>
+        </button>
+
+        <!-- User Profile Card in Sidebar Bottom -->
+        <div class="user-mini-card">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Arvind Sen Avatar" class="user-avatar-sm">
+          <div class="user-info">
+            <div class="user-name-row">
+              <span class="user-display-name">Arvind Sen</span>
+              <span class="badge-blue-verified" title="Verified Citizen Representative">✓</span>
+            </div>
+            <span class="user-handle">@arvind_sen_in</span>
+          </div>
+          <button type="button" class="user-more-btn" title="Account settings">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CENTER COLUMN: MAIN TIMELINE (Exact X 2nd Column)
+         ==================================================================== -->
+    <main class="x-center-col" id="main-timeline">
+      <!-- Sticky Header with Tabs -->
+      <header class="timeline-header">
+        <div class="header-top-row">
+          <h1 class="timeline-title">Home · जनवाणी</h1>
+          <div class="header-live-badge">
+            <span class="pulse-dot"></span>
+            <span>Live Civic Discourse</span>
+          </div>
+        </div>
+
+        <!-- 4 Tab Switchers matching X -->
+        <div class="timeline-tabs" role="tablist">
+          <button type="button" class="tab-item active" data-feed-tab="for_you" role="tab" aria-selected="true">
+            <span>For you</span>
+            <div class="tab-indicator"></div>
+          </button>
+          <button type="button" class="tab-item" data-feed-tab="following" role="tab" aria-selected="false">
+            <span>Following</span>
+            <div class="tab-indicator"></div>
+          </button>
+          <button type="button" class="tab-item" data-feed-tab="debates" role="tab" aria-selected="false">
+            <span>Policy Debates 🏛️</span>
+            <div class="tab-indicator"></div>
+          </button>
+          <button type="button" class="tab-item" data-feed-tab="states" role="tab" aria-selected="false">
+            <span>States & Parliament 🇮🇳</span>
+            <div class="tab-indicator"></div>
+          </button>
+        </div>
+      </header>
+
+      <!-- Interactive Compose Box -->
+      <section class="compose-card" aria-label="Create a Voice">
+        <div class="compose-row">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Your Avatar" class="user-avatar-md">
+          <div class="compose-body">
+            <!-- Pillar / Topic selector pill -->
+            <div class="compose-pillar-picker">
+              <span class="picker-label">Pillar:</span>
+              <select id="compose-pillar" aria-label="Select policy pillar">
+                <option value="General vision">🏛️ General Vision</option>
+                <option value="Homegrown software & AI">💻 Homegrown Software & AI</option>
+                <option value="Education that opens doors">🎓 Education That Opens Doors</option>
+                <option value="Families meet farmers">🌾 Families Meet Farmers</option>
+                <option value="Women with agency">👩 Women With Agency</option>
+                <option value="From local grounds to the Olympics">🏅 Local Grounds to Olympics</option>
+                <option value="Quality that lasts">🏗️ Quality That Lasts</option>
+                <option value="A voice for the next generation">⚡ Next Gen Voice</option>
+                <option value="Discover more of India">🏞️ Discover More of India</option>
+                <option value="Heritage & equal citizenship">✦ Heritage & Equal Rights</option>
+              </select>
+            </div>
+
+            <!-- Rich Textarea -->
+            <textarea id="compose-textarea" placeholder="What is your reform or perspective for Bharat? #AdhunikBharat" rows="3" maxlength="280"></textarea>
+
+            <!-- Optional Poll Creation Box (Hidden by default) -->
+            <div id="poll-creator-box" class="poll-creator-box" hidden>
+              <div class="poll-creator-header">
+                <span>📊 Create a Citizen Referendum Poll</span>
+                <button type="button" id="close-poll-creator" class="close-poll-btn" title="Remove Poll">×</button>
+              </div>
+              <input type="text" id="poll-q-input" class="poll-input" placeholder="Ask a policy referendum question…">
+              <div class="poll-options-grid">
+                <input type="text" id="poll-opt-1" class="poll-input" placeholder="Option 1 (e.g. Yes, mandate this)">
+                <input type="text" id="poll-opt-2" class="poll-input" placeholder="Option 2 (e.g. Needs more debate)">
+                <input type="text" id="poll-opt-3" class="poll-input" placeholder="Option 3 (Optional)">
+              </div>
+            </div>
+
+            <!-- Reply permission banner -->
+            <div class="reply-permission-row">
+              <svg viewBox="0 0 24 24" class="globe-icon" fill="currentColor"><circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="1.8"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+              <span>Everyone in Bharat can reply</span>
+            </div>
+
+            <!-- Toolbar & Submit Row -->
+            <div class="compose-toolbar">
+              <div class="toolbar-icons">
+                <button type="button" class="tool-btn" id="toggle-poll-btn" title="Add Poll">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h4v8H3v-8zm7-8h4v16h-4V5zm7 4h4v12h-4V9z"/></svg>
+                </button>
+                <button type="button" class="tool-btn" id="emoji-quick-btn" title="Add Flag & Emojis">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+                </button>
+                <button type="button" class="tool-btn" id="location-quick-btn" title="Tag Constituency">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                </button>
+              </div>
+
+              <!-- Character Progress Ring & Post Button -->
+              <div class="compose-submit-group">
+                <div class="char-meter-container" title="Characters remaining">
+                  <svg class="char-meter-svg" viewBox="0 0 36 36">
+                    <circle class="meter-bg" cx="18" cy="18" r="15.5"/>
+                    <circle class="meter-fill" id="char-meter-fill" cx="18" cy="18" r="15.5"/>
+                  </svg>
+                  <span id="char-count-text" class="char-count-text">280</span>
+                </div>
+                <div class="vertical-divider"></div>
+                <button type="button" class="post-submit-btn" id="submit-post-btn" disabled>
+                  Post Voice
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Emoji Tray -->
+            <div id="emoji-tray" class="emoji-tray" hidden>
+              <button type="button" class="emoji-chip">🇮🇳</button>
+              <button type="button" class="emoji-chip">🏛️</button>
+              <button type="button" class="emoji-chip">🌾</button>
+              <button type="button" class="emoji-chip">💻</button>
+              <button type="button" class="emoji-chip">🎓</button>
+              <button type="button" class="emoji-chip">🏅</button>
+              <button type="button" class="emoji-chip">⚡</button>
+              <button type="button" class="emoji-chip">👏</button>
+              <button type="button" class="emoji-chip">⚖️</button>
+              <button type="button" class="emoji-chip">🌿</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Filter Banner (Visible when filtered by hashtag or search) -->
+      <div id="active-filter-bar" class="active-filter-bar" hidden>
+        <span>Showing results for: <strong id="filter-query-text">#HomegrownAI</strong></span>
+        <button type="button" id="clear-filter-btn" class="clear-filter-link">Clear filter ×</button>
+      </div>
+
+      <!-- Feed Posts Container -->
+      <div class="timeline-feed" id="timeline-feed">
+        <!-- Rendered dynamically by feed.js -->
+        <div class="feed-loading-skeleton">
+          <div class="skeleton-avatar"></div>
+          <div class="skeleton-lines">
+            <div class="skeleton-line full"></div>
+            <div class="skeleton-line mid"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         RIGHT COLUMN: EXPLORE, TRENDS & WHO TO FOLLOW (Exact X 3rd Column)
+         ==================================================================== -->
+    <aside class="x-right-col" aria-label="Explore & Trends">
+      <div class="right-col-inner">
+        <!-- Sticky Search Box -->
+        <div class="x-search-box">
+          <svg viewBox="0 0 24 24" class="search-icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="feed-search-input" placeholder="Search voices, topics or bills…" aria-label="Search JanVaani">
+          <button type="button" id="clear-search-btn" class="clear-search-btn" hidden>×</button>
+        </div>
+
+        <!-- Trending in Bharat Card -->
+        <section class="trends-card">
+          <div class="card-header-row">
+            <h2>Trending in Bharat</h2>
+            <button type="button" class="card-action-icon" title="Trend settings">⚙️</button>
+          </div>
+          <div class="trends-list" id="trends-list">
+            <!-- Populated dynamically -->
+          </div>
+          <a href="#" class="card-show-more" id="show-more-trends">Show more trends</a>
+        </section>
+
+        <!-- Who to Follow in Governance Card -->
+        <section class="who-to-follow-card">
+          <div class="card-header-row">
+            <h2>Voices & Representatives</h2>
+          </div>
+          <div class="follow-list" id="follow-list">
+            <!-- Populated dynamically -->
+          </div>
+          <a href="#" class="card-show-more">Show more representatives</a>
+        </section>
+
+        <!-- Right Footer -->
+        <footer class="right-col-footer">
+          <div class="footer-legal-links">
+            <a href="/">Party Vision</a>
+            <a href="/admin">Civic Analytics Suite</a>
+            <a href="#">DPDP Act 2023</a>
+            <a href="#">Manifesto 2026</a>
+            <a href="#">Accessibility</a>
+          </div>
+          <p class="copyright-line">© 2026 JanVaani · Adhunik Bharat Party Platform</p>
+        </footer>
+      </div>
+    </aside>
+
+  </div> <!-- End App Layout -->
+
+  <!-- Compose Modal (Pop-up matching X) -->
+  <dialog id="compose-modal" class="x-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close">×</button>
+        <span class="modal-title">Draft a Voice for Bharat</span>
+      </div>
+      <div class="modal-body">
+        <div class="compose-row">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="user-avatar-md">
+          <div class="compose-body">
+            <select id="modal-pillar" class="modal-select">
+              <option value="Homegrown software & AI">💻 Homegrown Software & AI</option>
+              <option value="Education that opens doors">🎓 Education That Opens Doors</option>
+              <option value="Families meet farmers">🌾 Families Meet Farmers</option>
+              <option value="Women with agency">👩 Women With Agency</option>
+              <option value="From local grounds to the Olympics">🏅 Olympic Mission 2036</option>
+              <option value="Quality that lasts">🏗️ Quality That Lasts</option>
+              <option value="A voice for the next generation">⚡ Next Gen Voice</option>
+            </select>
+            <textarea id="modal-textarea" rows="4" placeholder="Speak your mind on policy, governance or reform…" maxlength="280"></textarea>
+            <div class="modal-actions-row">
+              <span id="modal-char-count" class="char-count-text">280</span>
+              <button type="button" class="post-submit-btn" id="modal-submit-btn" disabled>Post Voice</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification Bar -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Mobile Bottom Navigation (Visible on mobile screens) -->
+  <nav class="x-mobile-bottom-nav">
+    <a href="/feed.html" class="mob-nav-btn active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></a>
+    <button type="button" class="mob-nav-btn" data-action="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+    <button type="button" class="mob-nav-btn" data-action="notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></button>
+    <a href="/admin" class="mob-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg></a>
+  </nav>
+
+  <!-- Mobile Floating Compose Action Button -->
+  <button type="button" class="mob-fab-compose" id="mob-compose-fab" title="Post Voice">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.8 7.2L9.5 3h1.8l.7 4.2 4.2.7v1.8l-4.2.7-.7 4.2h-1.8l-.7-4.2-4.2-.7V7.9l4.2-.7z"/></svg>
+  </button>
+
+  <script src="feed.js"></script>
+</body>
+</html>

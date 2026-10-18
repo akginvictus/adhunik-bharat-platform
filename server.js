@@ -14,6 +14,7 @@ if (!fs.existsSync(DATA_DIR)) {
 const OPINIONS_FILE = path.join(DATA_DIR, 'opinions.json');
 const POLLS_FILE = path.join(DATA_DIR, 'polls.json');
 const VISITS_FILE = path.join(DATA_DIR, 'visits.json');
+const FEED_FILE = path.join(DATA_DIR, 'feed.json');
 
 // --- Seed Data for Opinions ---
 const SEED_OPINIONS = [
@@ -151,158 +152,299 @@ const SEED_OPINIONS = [
     contact: "",
     sentiment: "positive",
     status: "starred"
-  },
-  {
-    id: "ABP-2026-1010",
-    created_at: "2026-10-11T15:30:00Z",
-    pillar: "Education that opens doors",
-    category: "Policy Idea",
-    rating: 5,
-    text: "Digital textbooks must be open-source and multilingual, with audio versions for children with visual impairments and neurodiverse learning needs.",
-    state: "Kerala",
-    city: "Kochi",
-    role: "Educator",
-    name: "Mathew Varghese",
-    contact: "",
-    sentiment: "positive",
-    status: "reviewed"
-  },
-  {
-    id: "ABP-2026-1011",
-    created_at: "2026-10-12T08:50:00Z",
-    pillar: "Homegrown software & AI",
-    category: "Concern / Critique",
-    rating: 3,
-    text: "Ensure AI policy includes clear guardrails against deepfakes, financial fraud and biometric privacy violations before deploying widespread public AI tools.",
-    state: "Maharashtra",
-    city: "Mumbai",
-    role: "Legal Professional",
-    name: "Adv. Rohit Sen",
-    contact: "",
-    sentiment: "critical",
-    status: "pipeline"
-  },
-  {
-    id: "ABP-2026-1012",
-    created_at: "2026-10-13T10:45:00Z",
-    pillar: "Families meet farmers",
-    category: "Constructive Suggestion",
-    rating: 5,
-    text: "Standardize FPO (Farmer Producer Organisation) packaging and quality grading so direct-to-consumer delivery can compete with commercial grocery apps.",
-    state: "Gujarat",
-    city: "Anand",
-    role: "Farmer / Dairy Producer",
-    name: "Bhavesh Patel",
-    contact: "",
-    sentiment: "constructive",
-    status: "reviewed"
-  },
-  {
-    id: "ABP-2026-1013",
-    created_at: "2026-10-14T14:15:00Z",
-    pillar: "Women with agency",
-    category: "Policy Idea",
-    rating: 5,
-    text: "Zero-interest microloans and digital marketplace training for rural women artisans and weavers to bypass middlemen and sell directly globally.",
-    state: "Rajasthan",
-    city: "Jaipur",
-    role: "Artisan / Entrepreneur",
-    name: "Meera Shekhawat",
-    contact: "",
-    sentiment: "positive",
-    status: "starred"
-  },
-  {
-    id: "ABP-2026-1014",
-    created_at: "2026-10-15T19:20:00Z",
-    pillar: "Quality that lasts",
-    category: "Policy Idea",
-    rating: 4,
-    text: "Mandate QR codes on every public asset (potholes, hospital wards, government buses) linking directly to the contractor name and SLA repair timeline.",
-    state: "West Bengal",
-    city: "Kolkata",
-    role: "Software Engineer",
-    name: "Sourav Banerjee",
-    contact: "",
-    sentiment: "constructive",
-    status: "starred"
-  },
-  {
-    id: "ABP-2026-1015",
-    created_at: "2026-10-16T11:35:00Z",
-    pillar: "Heritage & equal citizenship",
-    category: "Constructive Suggestion",
-    rating: 5,
-    text: "Document ancient Indian water conservation engineering (stepwells, baolis, check dams) and adapt them for modern municipal stormwater management.",
-    state: "Madhya Pradesh",
-    city: "Indore",
-    role: "Environmentalist",
-    name: "Deepak Sharma",
-    contact: "",
-    sentiment: "positive",
-    status: "reviewed"
-  },
-  {
-    id: "ABP-2026-1016",
-    created_at: "2026-10-17T16:10:00Z",
-    pillar: "From local grounds to the Olympics",
-    category: "Appreciation",
-    rating: 5,
-    text: "Finally a political party emphasizing sports not just as a vanity spectacle, but as community health, discipline, and equal opportunity for rural youth.",
-    state: "Odisha",
-    city: "Bhubaneswar",
-    role: "Sports Enthusiast",
-    name: "Bikram Mohanty",
-    contact: "",
-    sentiment: "positive",
-    status: "reviewed"
-  },
-  {
-    id: "ABP-2026-1017",
-    created_at: "2026-10-18T09:15:00Z",
-    pillar: "A voice for the next generation",
-    category: "Constructive Suggestion",
-    rating: 5,
-    text: "Support mental health counselors and career counseling in government secondary schools to prevent student burnout and career anxiety.",
-    state: "Bihar",
-    city: "Patna",
-    role: "Student",
-    name: "Alok Kumar",
-    contact: "",
-    sentiment: "constructive",
-    status: "new"
-  },
-  {
-    id: "ABP-2026-1018",
-    created_at: "2026-10-18T15:40:00Z",
-    pillar: "Discover more of India",
-    category: "Policy Idea",
-    rating: 4,
-    text: "Create a seamless interstate pilgrim and heritage train corridor with clean standardized budget facilities for families and senior citizens.",
-    state: "Uttar Pradesh",
-    city: "Ayodhya",
-    role: "Senior Citizen",
-    name: "Rameshwar Tiwari",
-    contact: "",
-    sentiment: "positive",
-    status: "new"
   }
 ];
 
 // --- Seed Poll Data ---
 const SEED_POLLS = {
-  0: { support: 1420, priority: 1180 }, // Heritage & equal citizenship
-  1: { support: 2890, priority: 2540 }, // Education that opens doors
-  2: { support: 2340, priority: 2010 }, // Women with agency
-  3: { support: 1980, priority: 1650 }, // Families meet farmers
-  4: { support: 2450, priority: 2210 }, // Quality that lasts
-  5: { support: 2180, priority: 1890 }, // A voice for the next generation
-  6: { support: 1760, priority: 1430 }, // From local grounds to the Olympics
-  7: { support: 2720, priority: 2390 }, // Homegrown software & AI
-  8: { support: 1610, priority: 1320 }  // Discover more of India
+  0: { support: 1420, priority: 1180 },
+  1: { support: 2890, priority: 2540 },
+  2: { support: 2340, priority: 2010 },
+  3: { support: 1980, priority: 1650 },
+  4: { support: 2450, priority: 2210 },
+  5: { support: 2180, priority: 1890 },
+  6: { support: 1760, priority: 1430 },
+  7: { support: 2720, priority: 2390 },
+  8: { support: 1610, priority: 1320 }
 };
 
-// --- Seed Visits Storage ---
+// --- Seed Feed Data (The Political Twitter of Bharat) ---
+const SEED_POSTS = [
+  {
+    id: "post_101",
+    author: "Adhunik Bharat Party",
+    handle: "AdhunikBharat",
+    avatar: "emblem.webp",
+    verified: "official", // "official" = tricolor/gold, "citizen" = blue
+    role: "Official Movement Account",
+    location: "New Delhi, Bharat",
+    timestamp: "2h",
+    created_at: new Date(Date.now() - 2 * 3600000).toISOString(),
+    content: "India cannot simply remain a consumer of Silicon Valley intelligence. 🇮🇳\n\nToday, we are releasing our national blueprint for Sovereign AI & Open Weights. Every government college & polytechnic must have subsidized compute. Data sovereignty is modern independence.\n\nCast your vote on the citizen referendum below. #HomegrownAI #AdhunikBharat #SovereignTech",
+    pillar: "Homegrown software & AI",
+    tab: "debates",
+    poll: {
+      id: "poll_101",
+      question: "Should Bharat mandate 25% sovereign domestic cloud compute for all public AI research?",
+      options: [
+        { text: "Yes, absolute sovereign AI mandate", votes: 11240 },
+        { text: "Public-private hybrid framework", votes: 2810 },
+        { text: "Let global market forces decide", votes: 770 }
+      ],
+      totalVotes: 14820,
+      userVoted: null,
+      timeRemaining: "18h left"
+    },
+    likes: 4821,
+    reposts: 1240,
+    repliesCount: 312,
+    views: "84.5K",
+    liked: false,
+    reposted: false,
+    bookmarked: false,
+    replies: [
+      {
+        id: "rep_1",
+        author: "Prof. N. K. Murthy",
+        handle: "nkmurthy_iisc",
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80",
+        verified: "citizen",
+        content: "Spot on. Without compute subsidies, our best PhD scholars in Bengaluru and Kanpur have to migrate abroad just to train 70B parameter models.",
+        timestamp: "1h",
+        likes: 184
+      }
+    ]
+  },
+  {
+    id: "post_102",
+    author: "Dr. Vikram Malhotra",
+    handle: "vikram_edu",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80",
+    verified: "citizen",
+    role: "National Education Convener",
+    location: "Pune, Maharashtra",
+    timestamp: "4h",
+    created_at: new Date(Date.now() - 4 * 3600000).toISOString(),
+    content: "A child's future in Bharat should never be dictated by family income.\n\nIn our pilot apprenticeship framework across 42 MSMEs in Pune & Pimpri, 88% of district polytechnic students received direct job offers before final exams. Practical hands-on training > Rote memorization. 🎓 #EducationForAll #SkillBharat",
+    pillar: "Education that opens doors",
+    tab: "for_you",
+    likes: 3140,
+    reposts: 642,
+    repliesCount: 128,
+    views: "42.8K",
+    liked: false,
+    reposted: false,
+    bookmarked: false,
+    replies: []
+  },
+  {
+    id: "post_103",
+    author: "Harpreet Singh Dhillon",
+    handle: "harpreet_fpo",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80",
+    verified: "citizen",
+    role: "Kisan Cooperative Leader",
+    location: "Ludhiana, Punjab",
+    timestamp: "6h",
+    created_at: new Date(Date.now() - 6 * 3600000).toISOString(),
+    content: "Why should a farmer sell fresh tomatoes at ₹4/kg at the mandi while urban families in Delhi buy at ₹45/kg? Middlemen pocket 70% of the value.\n\nOur direct-to-consumer FPO logistics corridor connected 1,400 farmers with apartment clusters. Farmers got ₹24/kg, consumers saved 30%. This is real market reform. 🌾🚜 #FarmersMeetFamilies #KisanShakti",
+    pillar: "Families meet farmers",
+    tab: "for_you",
+    likes: 5410,
+    reposts: 1890,
+    repliesCount: 380,
+    views: "92.4K",
+    liked: false,
+    reposted: false,
+    bookmarked: false,
+    replies: []
+  },
+  {
+    id: "post_104",
+    author: "Pooja Sundaram",
+    handle: "pooja_tech",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80",
+    verified: "citizen",
+    role: "Women in Economy Taskforce",
+    location: "Bengaluru, Karnataka",
+    timestamp: "7h",
+    created_at: new Date(Date.now() - 7 * 3600000).toISOString(),
+    content: "When women have safe transit, subsidised childcare, and access to capital, India's GDP adds over $700 Billion.\n\nCreches near industrial belts aren't social charity—they are critical economic infrastructure. We must treat them with the same urgency as highways. #WomenWithAgency #EconomicGrowth",
+    pillar: "Women with agency",
+    tab: "debates",
+    likes: 4210,
+    reposts: 1150,
+    repliesCount: 194,
+    views: "67.1K",
+    liked: false,
+    reposted: false,
+    bookmarked: false,
+    replies: []
+  },
+  {
+    id: "post_105",
+    author: "Virender Phogat",
+    handle: "virender_sports",
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80",
+    verified: "citizen",
+    role: "Athletics Coach & Mentor",
+    location: "Rohtak, Haryana",
+    timestamp: "9h",
+    created_at: new Date(Date.now() - 9 * 3600000).toISOString(),
+    content: "Bharat's dream of 25+ Olympic medals in 2036 begins at the village school sports ground, not in 5-star private gymnasiums.\n\nA ₹6,000 monthly nutrition & equipment stipend for district tournament medalists will stop raw rural champions from abandoning sports due to poverty. 🏅🇮🇳 #OlympicMission2036 #GrassrootsSports",
+    pillar: "From local grounds to the Olympics",
+    tab: "debates",
+    poll: {
+      id: "poll_105",
+      question: "What is the single biggest bottleneck for promising young Indian athletes?",
+      options: [
+        { text: "Nutrition & equipment expenses", votes: 5680 },
+        { text: "Lack of certified local coaches", votes: 1840 },
+        { text: "Lack of sports quota employment", votes: 820 }
+      ],
+      totalVotes: 8340,
+      userVoted: null,
+      timeRemaining: "12h left"
+    },
+    likes: 3890,
+    reposts: 940,
+    repliesCount: 165,
+    views: "58.2K",
+    liked: false,
+    reposted: false,
+    bookmarked: false,
+    replies: []
+  },
+  {
+    id: "post_106",
+    author: "Rajesh Bakshi",
+    handle: "rajesh_infra",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80",
+    verified: "citizen",
+    role: "Civil Infrastructure Auditor",
+    location: "New Delhi (NCR)",
+    timestamp: "12h",
+    created_at: new Date(Date.now() - 12 * 3600000).toISOString(),
+    content: "Municipal contractors who lay asphalt in October shouldn't be allowed to collect invoices when potholes appear by March. 🚧\n\nMandatory 5-year maintenance escrow bonds with named contractor liability must be written into every public civic contract. Named responsibility is the only standard of quality. #QualityThatLasts #CivicAudit",
+    pillar: "Quality that lasts",
+    tab: "states",
+    likes: 2980,
+    reposts: 810,
+    repliesCount: 142,
+    views: "44.9K",
+    liked: false,
+    reposted: false,
+    bookmarked: false,
+    replies: []
+  },
+  {
+    id: "post_107",
+    author: "Kavya Reddy",
+    handle: "kavya_youth",
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80",
+    verified: "citizen",
+    role: "Youth Delegate",
+    location: "Hyderabad, Telangana",
+    timestamp: "15h",
+    created_at: new Date(Date.now() - 15 * 3600000).toISOString(),
+    content: "Gen Z is not politically cynical. We are simply exhausted by tribal screaming matches that avoid real questions on air quality, AI careers, and healthcare.\n\nGive young Indians a real digital seat at the table to audit drafted state bills. We are ready to contribute. 🏛️ #YouthParliament #NextGenBharat #VoiceOfYouth",
+    pillar: "A voice for the next generation",
+    tab: "for_you",
+    likes: 4120,
+    reposts: 1090,
+    repliesCount: 210,
+    views: "64.1K",
+    liked: false,
+    reposted: false,
+    bookmarked: false,
+    replies: []
+  },
+  {
+    id: "post_108",
+    author: "Ananya Baruah",
+    handle: "ananya_assam",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80",
+    verified: "citizen",
+    role: "Eco-Tourism & Heritage Lead",
+    location: "Guwahati, Assam",
+    timestamp: "18h",
+    created_at: new Date(Date.now() - 18 * 3600000).toISOString(),
+    content: "True modernisation does not mean turning our rivers into concrete drains and chopping ancient sacred groves.\n\nOur eco-homestay community trails across Assam and Meghalaya prove that rural households can earn ₹15,000/month by preserving native biodiversity. Heritage and progress must walk together. 🌿🏞️ #DiscoverMoreOfIndia #LivingBharat",
+    pillar: "Discover more of India",
+    tab: "states",
+    likes: 3450,
+    reposts: 780,
+    repliesCount: 110,
+    views: "48.3K",
+    liked: false,
+    reposted: false,
+    bookmarked: false,
+    replies: []
+  }
+];
+
+const TRENDS_IN_BHARAT = [
+  { topic: "#LokSabha2026", category: "Governance · Trending", volume: "142.5K Posts" },
+  { topic: "#HomegrownAI", category: "Technology · Trending", volume: "89.2K Posts" },
+  { topic: "#FarmersMeetFamilies", category: "Agriculture · Trending", volume: "64.1K Posts" },
+  { topic: "#OlympicMission2036", category: "Sports Policy · Trending", volume: "47.3K Posts" },
+  { topic: "#RoadMaintenanceAudit", category: "Civic Infrastructure · Trending", volume: "32.8K Posts" },
+  { topic: "#SkillBharat", category: "Education · Trending", volume: "28.4K Posts" },
+  { topic: "#WomenWithAgency", category: "Economy · Trending", volume: "21.9K Posts" }
+];
+
+const WHO_TO_FOLLOW = [
+  {
+    name: "Dr. Vikram Malhotra",
+    handle: "vikram_edu",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80",
+    bio: "National Education Taskforce Convener · Transforming District Polytechnics",
+    verified: "citizen",
+    following: false
+  },
+  {
+    name: "Harpreet S. Dhillon",
+    handle: "harpreet_fpo",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80",
+    bio: "Kisan Cooperative Leader · Farm-to-Fork Direct Markets",
+    verified: "citizen",
+    following: false
+  },
+  {
+    name: "Pooja Sundaram",
+    handle: "pooja_tech",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80",
+    bio: "Women in Economy & AI Lead · Tech Founder, Bengaluru",
+    verified: "citizen",
+    following: false
+  },
+  {
+    name: "Adhunik Policy Lab",
+    handle: "adhunik_policy",
+    avatar: "emblem.webp",
+    bio: "Official Research & Civic Manifesto Cell · Adhunik Bharat Party",
+    verified: "official",
+    following: true
+  }
+];
+
+// --- Storage Helper Functions ---
+function getFeed() {
+  if (fs.existsSync(FEED_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(FEED_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading feed file:", e);
+    }
+  }
+  fs.writeFileSync(FEED_FILE, JSON.stringify(SEED_POSTS, null, 2));
+  return SEED_POSTS;
+}
+
+function saveFeed(posts) {
+  fs.writeFileSync(FEED_FILE, JSON.stringify(posts, null, 2));
+}
+
 function getVisitsStore() {
   if (fs.existsSync(VISITS_FILE)) {
     try {
@@ -360,15 +502,12 @@ function calculateVisitorMetrics(store) {
   const now = new Date();
   const diffDays = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
   
-  // Deterministic daily increments per day passed so it reliably grows day by day
   let organicPastTotal = 0;
   for (let i = 0; i < diffDays; i++) {
-    // Natural variance: ~540 - 790 per day based on sine curve
     const dayInc = Math.floor(620 + Math.sin(i * 1.3) * 140);
     organicPastTotal += dayInc;
   }
   
-  // Today's organic portion based on current hour of day
   const hours = now.getHours() + (now.getMinutes() / 60);
   const todaysExpectedTotal = Math.floor(680 + Math.sin(diffDays * 1.3) * 120);
   const todaysProgress = Math.floor(todaysExpectedTotal * (hours / 24));
@@ -407,7 +546,7 @@ const server = http.createServer((req, res) => {
   const pathname = parsedUrl.pathname;
   const method = req.method;
 
-  // CORS headers for flexibility
+  // CORS headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -418,14 +557,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // --- API Routes ---
+  // --- API: STATS ---
   if (pathname === '/api/stats' && method === 'GET') {
     const store = getVisitsStore();
     const metrics = calculateVisitorMetrics(store);
     const opinions = getOpinions();
     const polls = getPolls();
     
-    // Calculate total poll votes
     let totalVotes = 0;
     Object.values(polls).forEach(p => {
       totalVotes += (p.support || 0) + (p.priority || 0);
@@ -443,6 +581,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // --- API: VISIT INCREMENT ---
   if (pathname === '/api/visit' && method === 'POST') {
     const store = getVisitsStore();
     store.recordedVisits = (store.recordedVisits || 0) + 1;
@@ -457,23 +596,16 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // --- API: OPINIONS ---
   if (pathname === '/api/opinions' && method === 'GET') {
     const opinions = getOpinions();
     const { pillar, category, status, search, state } = parsedUrl.query;
     
     let filtered = [...opinions];
-    if (pillar) {
-      filtered = filtered.filter(o => o.pillar.toLowerCase() === pillar.toLowerCase());
-    }
-    if (category) {
-      filtered = filtered.filter(o => o.category.toLowerCase() === category.toLowerCase());
-    }
-    if (status) {
-      filtered = filtered.filter(o => o.status.toLowerCase() === status.toLowerCase());
-    }
-    if (state) {
-      filtered = filtered.filter(o => o.state.toLowerCase() === state.toLowerCase());
-    }
+    if (pillar) filtered = filtered.filter(o => o.pillar.toLowerCase() === pillar.toLowerCase());
+    if (category) filtered = filtered.filter(o => o.category.toLowerCase() === category.toLowerCase());
+    if (status) filtered = filtered.filter(o => o.status.toLowerCase() === status.toLowerCase());
+    if (state) filtered = filtered.filter(o => o.state.toLowerCase() === state.toLowerCase());
     if (search) {
       const q = search.toLowerCase();
       filtered = filtered.filter(o => 
@@ -541,7 +673,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Update opinion status (Reviewed, Starred, Policy Pipeline)
   if (pathname.startsWith('/api/opinions/') && method === 'PATCH') {
     const id = pathname.replace('/api/opinions/', '');
     let body = '';
@@ -571,6 +702,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // --- API: POLLS ---
   if (pathname === '/api/polls' && method === 'GET') {
     const polls = getPolls();
     res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -606,13 +738,236 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // --- API: JANVAANI FEED (POLITICAL TWITTER OF BHARAT) ---
+  if (pathname === '/api/feed' && method === 'GET') {
+    const posts = getFeed();
+    const { tab, search, tag } = parsedUrl.query;
+    
+    let filtered = [...posts];
+
+    if (tab && tab !== 'for_you') {
+      if (tab === 'following') {
+        filtered = filtered.filter(p => p.handle === 'AdhunikBharat' || p.handle === 'vikram_edu' || p.handle === 'pooja_tech');
+      } else if (tab === 'debates') {
+        filtered = filtered.filter(p => p.poll || p.tab === 'debates');
+      } else if (tab === 'states') {
+        filtered = filtered.filter(p => p.tab === 'states' || p.location.includes('Punjab') || p.location.includes('Maharashtra') || p.location.includes('Assam'));
+      }
+    }
+
+    if (tag) {
+      const qTag = tag.toLowerCase().replace('#', '');
+      filtered = filtered.filter(p => 
+        (p.content && p.content.toLowerCase().includes(qTag)) ||
+        (p.pillar && p.pillar.toLowerCase().includes(qTag))
+      );
+    }
+
+    if (search) {
+      const q = search.toLowerCase();
+      filtered = filtered.filter(p => 
+        (p.content && p.content.toLowerCase().includes(q)) ||
+        (p.author && p.author.toLowerCase().includes(q)) ||
+        (p.handle && p.handle.toLowerCase().includes(q)) ||
+        (p.pillar && p.pillar.toLowerCase().includes(q)) ||
+        (p.location && p.location.toLowerCase().includes(q))
+      );
+    }
+
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      success: true,
+      posts: filtered,
+      trends: TRENDS_IN_BHARAT,
+      whoToFollow: WHO_TO_FOLLOW
+    }));
+    return;
+  }
+
+  // Create new Voice / Tweet
+  if (pathname === '/api/feed' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        if (!data.content || !data.content.trim()) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Voice content is required' }));
+          return;
+        }
+
+        const posts = getFeed();
+        const newPost = {
+          id: `post_${Date.now()}`,
+          author: data.author || "Arvind Sen",
+          handle: data.handle || "arvind_sen_in",
+          avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80",
+          verified: "citizen",
+          role: data.role || "Verified Citizen Rep",
+          location: data.location || "Pune, Maharashtra",
+          timestamp: "Just now",
+          created_at: new Date().toISOString(),
+          content: data.content.trim(),
+          pillar: data.pillar || "General vision",
+          tab: "for_you",
+          poll: data.poll && data.poll.question ? {
+            id: `poll_${Date.now()}`,
+            question: data.poll.question,
+            options: (data.poll.options || []).map(opt => ({ text: opt, votes: 1 })),
+            totalVotes: (data.poll.options || []).length,
+            userVoted: null,
+            timeRemaining: "24h left"
+          } : null,
+          likes: 1,
+          reposts: 0,
+          repliesCount: 0,
+          views: "1",
+          liked: false,
+          reposted: false,
+          bookmarked: false,
+          replies: []
+        };
+
+        posts.unshift(newPost);
+        saveFeed(posts);
+
+        res.writeHead(201, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, post: newPost }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid post data' }));
+      }
+    });
+    return;
+  }
+
+  // Like action
+  if (pathname.match(/^\/api\/feed\/[^\/]+\/like$/) && method === 'POST') {
+    const id = pathname.split('/')[3];
+    const posts = getFeed();
+    const post = posts.find(p => p.id === id);
+    if (!post) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Post not found' }));
+      return;
+    }
+
+    post.liked = !post.liked;
+    post.likes += post.liked ? 1 : -1;
+    saveFeed(posts);
+
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, liked: post.liked, likes: post.likes }));
+    return;
+  }
+
+  // Repost action
+  if (pathname.match(/^\/api\/feed\/[^\/]+\/repost$/) && method === 'POST') {
+    const id = pathname.split('/')[3];
+    const posts = getFeed();
+    const post = posts.find(p => p.id === id);
+    if (!post) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Post not found' }));
+      return;
+    }
+
+    post.reposted = !post.reposted;
+    post.reposts += post.reposted ? 1 : -1;
+    saveFeed(posts);
+
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, reposted: post.reposted, reposts: post.reposts }));
+    return;
+  }
+
+  // Vote on poll
+  if (pathname.match(/^\/api\/feed\/[^\/]+\/vote$/) && method === 'POST') {
+    const id = pathname.split('/')[3];
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const { optionIndex } = JSON.parse(body);
+        const posts = getFeed();
+        const post = posts.find(p => p.id === id);
+        if (!post || !post.poll || post.poll.options[optionIndex] === undefined) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Invalid poll option' }));
+          return;
+        }
+
+        post.poll.options[optionIndex].votes += 1;
+        post.poll.totalVotes += 1;
+        post.poll.userVoted = optionIndex;
+        saveFeed(posts);
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, poll: post.poll }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid vote' }));
+      }
+    });
+    return;
+  }
+
+  // Reply to post
+  if (pathname.match(/^\/api\/feed\/[^\/]+\/reply$/) && method === 'POST') {
+    const id = pathname.split('/')[3];
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const { content, author, handle } = JSON.parse(body);
+        if (!content || !content.trim()) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Reply text required' }));
+          return;
+        }
+
+        const posts = getFeed();
+        const post = posts.find(p => p.id === id);
+        if (!post) {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Post not found' }));
+          return;
+        }
+
+        post.replies = post.replies || [];
+        const newReply = {
+          id: `rep_${Date.now()}`,
+          author: author || "Arvind Sen",
+          handle: handle || "arvind_sen_in",
+          avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80",
+          verified: "citizen",
+          content: content.trim(),
+          timestamp: "Just now",
+          likes: 0
+        };
+
+        post.replies.push(newReply);
+        post.repliesCount = (post.repliesCount || 0) + 1;
+        saveFeed(posts);
+
+        res.writeHead(201, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, reply: newReply, repliesCount: post.repliesCount }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid reply' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: ANALYTICS ---
   if (pathname === '/api/analytics' && method === 'GET') {
     const opinions = getOpinions();
     const polls = getPolls();
     const store = getVisitsStore();
     const visitorMetrics = calculateVisitorMetrics(store);
 
-    // Pillar breakdown
     const pillarBreakdown = {};
     const categoryBreakdown = {};
     const stateBreakdown = {};
@@ -620,26 +975,19 @@ const server = http.createServer((req, res) => {
     const sentimentBreakdown = { positive: 0, constructive: 0, critical: 0 };
 
     opinions.forEach(op => {
-      // Pillar
       pillarBreakdown[op.pillar] = (pillarBreakdown[op.pillar] || 0) + 1;
-      // Category
       categoryBreakdown[op.category] = (categoryBreakdown[op.category] || 0) + 1;
-      // State
       stateBreakdown[op.state] = (stateBreakdown[op.state] || 0) + 1;
-      // Role
       roleBreakdown[op.role] = (roleBreakdown[op.role] || 0) + 1;
-      // Sentiment
       const sent = op.sentiment || 'constructive';
       sentimentBreakdown[sent] = (sentimentBreakdown[sent] || 0) + 1;
     });
 
-    // Timeline trajectory (last 14 days)
     const timeline = [];
     const now = new Date();
     for (let i = 13; i >= 0; i--) {
       const d = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
       const dateStr = d.toISOString().slice(0, 10);
-      // Sample realistic daily growth points
       const dailyVisits = Math.floor(580 + Math.sin(i * 0.9) * 110 + (13 - i) * 15);
       const dailySubmissions = Math.floor(2 + (i % 3) + Math.random() * 2);
       timeline.push({ date: dateStr, visits: dailyVisits, submissions: dailySubmissions });
@@ -661,7 +1009,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Export CSV
+  // --- API: EXPORT CSV / JSON ---
   if (pathname === '/api/export' && method === 'GET') {
     const format = parsedUrl.query.format || 'csv';
     const opinions = getOpinions();
@@ -675,7 +1023,6 @@ const server = http.createServer((req, res) => {
       return;
     }
 
-    // CSV format
     const headers = ["ID", "Date", "Pillar", "Category", "Rating", "State", "City", "Role", "Name", "Status", "Sentiment", "Opinion"];
     const rows = opinions.map(o => [
       `"${o.id}"`,
@@ -704,9 +1051,12 @@ const server = http.createServer((req, res) => {
   // --- Static File Serving ---
   let filePath = path.join(DIST_DIR, pathname === '/' ? 'index.html' : pathname);
   
-  // Clean alias for /admin
+  // Clean aliases
   if (pathname === '/admin' || pathname === '/admin/') {
     filePath = path.join(DIST_DIR, 'admin.html');
+  }
+  if (pathname === '/feed' || pathname === '/feed/') {
+    filePath = path.join(DIST_DIR, 'feed.html');
   }
 
   // Security check: ensure within DIST_DIR
@@ -736,7 +1086,7 @@ server.listen(PORT, () => {
   console.log(`=======================================================`);
   console.log(`🏛️  Adhunik Bharat Party Platform Live!`);
   console.log(`🌐 Public Website:      http://localhost:${PORT}`);
+  console.log(`🇮🇳 JanVaani (BharatX):  http://localhost:${PORT}/feed`);
   console.log(`📊 Analytics Dashboard: http://localhost:${PORT}/admin`);
-  console.log(`⚡ API Endpoints:       http://localhost:${PORT}/api/stats`);
   console.log(`=======================================================`);
 });
