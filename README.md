@@ -19,7 +19,7 @@ Open http://localhost:8000.
 - `dist/index.html` — website structure and content
 - `dist/style.css` — responsive styling and reduced-motion support
 - `dist/app.js` — nine pillars, saved priorities, emblem explorer, local idea drafts, download and privacy controls
-- `dist/emblem.png` — generated party emblem concept
+- `dist/emblem.webp` — generated party emblem concept
 - `dist/favicon.svg` — browser icon
 - `dist/vision.txt` — downloadable founding vision
 - `.openai/hosting.json` — existing ChatGPT Sites project identity and static hosting configuration
@@ -43,3 +43,13 @@ JavaScript syntax, internal anchors, linked assets and the presence of all nine 
 ## Editing
 
 Update pillar content in `dist/app.js` and keep `dist/vision.txt` aligned. Other copy is in `dist/index.html`. Styling is in `dist/style.css`.
+
+## Original emblem artwork
+
+The website uses an optimized WebP image. The exact original PNG is preserved in `design-handoff/original-emblem/` as binary parts to accommodate upload limits. Restore it with:
+
+```sh
+python3 design-handoff/original-emblem/restore.py
+```
+
+The script verifies the SHA-256 checksum before writing `emblem.png`. No build step is needed to run the website.
