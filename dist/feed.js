@@ -156,22 +156,22 @@ function updateRightSidebarContext(mode) {
 }
 
 // ==========================================================================
-// 2. THEME MANAGEMENT
+// 2. THEME MANAGEMENT (Website Signature Paper <-> Kashi Night Dark)
 // ==========================================================================
 function initTheme() {
-  const savedTheme = localStorage.getItem('jv_theme') || 'dark';
+  const savedTheme = localStorage.getItem('jv_theme') || 'paper';
   document.documentElement.setAttribute('data-theme', savedTheme);
   updateThemeButton(savedTheme);
 
   const btn = document.querySelector('#theme-toggle-btn');
   if (btn) {
     btn.addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = cur === 'dark' ? 'light' : 'dark';
+      const cur = document.documentElement.getAttribute('data-theme') || 'paper';
+      const next = cur === 'paper' ? 'dark' : 'paper';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('jv_theme', next);
       updateThemeButton(next);
-      showToast(`Switched to ${next === 'dark' ? 'Dim Dark' : 'Clean Light'} theme`);
+      showToast(`Switched to ${next === 'paper' ? 'Signature Ivory Paper' : 'Kashi Night'} theme`);
     });
   }
 }
@@ -181,10 +181,10 @@ function updateThemeButton(theme) {
   const icon = document.querySelector('.theme-icon');
   if (label && icon) {
     if (theme === 'dark') {
-      label.textContent = 'Light Mode';
-      icon.textContent = '☀️';
+      label.textContent = 'Ivory Paper';
+      icon.textContent = '📜';
     } else {
-      label.textContent = 'Dim Mode';
+      label.textContent = 'Kashi Night';
       icon.textContent = '🌙';
     }
   }
