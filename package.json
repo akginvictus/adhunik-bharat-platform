@@ -1,0 +1,17 @@
+{
+  "name": "adhunik-bharat-platform",
+  "version": "1.0.0",
+  "description": "Adhunik Bharat Party - Civic Engagement & Opinion Analytics Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "adhunik-bharat",
+    "civic-engagement",
+    "opinion-analytics"
+  ],
+  "author": "Adhunik Bharat Party",
+  "license": "ISC"
+}
