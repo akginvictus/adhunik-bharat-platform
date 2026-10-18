@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JanVaani (जनवाणी) | The Political & Civic Pulse of Bharat</title>
+  <title>JanVaani (जनवाणी) | The Civic Super-App of Bharat</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="feed.css">
 </head>
@@ -11,53 +11,76 @@
   <div class="x-app-layout">
     
     <!-- ====================================================================
-         LEFT NAVIGATION SIDEBAR (Exact X 1st Column)
+         LEFT NAVIGATION SIDEBAR (Primary Super-App Navigation)
          ==================================================================== -->
     <aside class="x-left-col" aria-label="Primary Navigation">
       <div class="left-nav-inner">
         <!-- Logo -->
-        <a href="/feed.html" class="x-logo" title="JanVaani · जनवाणी">
+        <a href="/feed.html" class="x-logo" title="JanVaani · जनवाणी भारत">
           <span class="x-logo-mark">अ</span>
-          <span class="x-logo-text">जनवाणी<span class="x-logo-sub">BharatX</span></span>
+          <div class="x-logo-text-group">
+            <span class="x-logo-text">जनवाणी</span>
+            <span class="x-logo-sub">Bharat Super-App</span>
+          </div>
         </a>
 
         <!-- Main Navigation Items -->
         <nav class="x-nav-menu">
-          <a href="/feed.html" class="nav-item active" data-tab="home">
+          <!-- 1. Townsquare / मंच -->
+          <button type="button" class="nav-item active" data-app-mode="townsquare">
             <svg viewBox="0 0 24 24" class="nav-icon" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-            <span class="nav-label">Home</span>
-          </a>
+            <span class="nav-label">मंच <small class="nav-label-sub">Townsquare</small></span>
+          </button>
+
+          <!-- 2. Samvaad / संवाद (Chats) -->
+          <button type="button" class="nav-item" data-app-mode="samvaad">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span class="badge-count" id="nav-chat-badge">3</span>
+            </div>
+            <span class="nav-label">संवाद <small class="nav-label-sub">Civic Chats</small></span>
+          </button>
+
+          <!-- 3. Seva / सेवा (Mini-Apps) -->
+          <button type="button" class="nav-item" data-app-mode="miniapps">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span class="badge-dot-live"></span>
+            </div>
+            <span class="nav-label">सेवा <small class="nav-label-sub">Mini-Apps</small></span>
+          </button>
+
+          <!-- 4. Citizen Pass / पहचान -->
+          <button type="button" class="nav-item" data-app-mode="citizenpass">
+            <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2.5"/><path d="M15 8h3M15 12h3M6 16c0-1.5 1.5-2.5 3-2.5s3 1 3 2.5"/></svg>
+            <span class="nav-label">पहचान <small class="nav-label-sub">Citizen Pass</small></span>
+          </button>
+
+          <!-- Explore -->
           <button type="button" class="nav-item" data-action="explore">
             <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             <span class="nav-label">Explore Bharat</span>
           </button>
-          <button type="button" class="nav-item" data-action="notifications">
-            <div class="icon-wrap">
-              <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              <span class="badge-count">4</span>
-            </div>
-            <span class="nav-label">Notifications</span>
-          </button>
-          <button type="button" class="nav-item" data-action="messages">
-            <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
-            <span class="nav-label">Citizen Inboxes</span>
-          </button>
-          <button type="button" class="nav-item" data-action="bookmarks">
-            <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            <span class="nav-label">Bookmarks</span>
-          </button>
+
+          <!-- 9 Pillars Policy -->
           <button type="button" class="nav-item" data-action="pillars-filter">
             <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             <span class="nav-label">Nine Pillars</span>
           </button>
-          <button type="button" class="nav-item" id="theme-toggle-btn" title="Toggle Dark / Light Theme">
+
+          <!-- Theme Toggle -->
+          <button type="button" class="nav-item" id="theme-toggle-btn" title="Toggle Theme">
             <span class="theme-icon">🌙</span>
             <span class="nav-label" id="theme-label">Dim Mode</span>
           </button>
+
+          <!-- Analytics Suite -->
           <a href="/admin" class="nav-item">
             <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
             <span class="nav-label">Analytics Suite</span>
           </a>
+
+          <!-- Party Website Link -->
           <a href="/" class="nav-item return-link">
             <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
             <span class="nav-label">Party Website</span>
@@ -66,173 +89,533 @@
 
         <!-- Big Post Voice CTA -->
         <button type="button" class="x-primary-post-btn" id="open-compose-modal-btn">
-          <span>Post Voice</span>
+          <span>Post Vaani</span>
           <svg viewBox="0 0 24 24" class="post-feather-icon" fill="currentColor"><path d="M8.8 7.2L9.5 3h1.8l.7 4.2 4.2.7v1.8l-4.2.7-.7 4.2h-1.8l-.7-4.2-4.2-.7V7.9l4.2-.7z"/></svg>
         </button>
 
         <!-- User Profile Card in Sidebar Bottom -->
-        <div class="user-mini-card">
+        <div class="user-mini-card" id="sidebar-user-card" title="Click to view Citizen Pass">
           <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Arvind Sen Avatar" class="user-avatar-sm">
           <div class="user-info">
             <div class="user-name-row">
               <span class="user-display-name">Arvind Sen</span>
               <span class="badge-blue-verified" title="Verified Citizen Representative">✓</span>
             </div>
-            <span class="user-handle">@arvind_sen_in</span>
+            <span class="user-handle">@arvind_sen_in · DL-204</span>
           </div>
-          <button type="button" class="user-more-btn" title="Account settings">···</button>
+          <button type="button" class="user-more-btn" title="Citizen Pass">🪪</button>
         </div>
       </div>
     </aside>
 
     <!-- ====================================================================
-         CENTER COLUMN: MAIN TIMELINE (Exact X 2nd Column)
+         CENTER COLUMN: MULTI-VIEW CIVIC SUPER-APP
          ==================================================================== -->
     <main class="x-center-col" id="main-timeline">
-      <!-- Sticky Header with Tabs -->
-      <header class="timeline-header">
-        <div class="header-top-row">
-          <h1 class="timeline-title">Home · जनवाणी</h1>
-          <div class="header-live-badge">
-            <span class="pulse-dot"></span>
-            <span>Live Civic Discourse</span>
-          </div>
-        </div>
+      
+      <!-- Top Super-App Mode Switcher Header -->
+      <header class="superapp-header">
+        <div class="superapp-mode-tabs" role="tablist">
+          <button type="button" class="mode-tab-btn active" data-target-mode="townsquare" role="tab" aria-selected="true">
+            <span class="mode-icon">🏛️</span>
+            <span class="mode-text">
+              <span class="primary">मंच</span>
+              <span class="secondary">Townsquare</span>
+            </span>
+          </button>
 
-        <!-- 4 Tab Switchers matching X -->
-        <div class="timeline-tabs" role="tablist">
-          <button type="button" class="tab-item active" data-feed-tab="for_you" role="tab" aria-selected="true">
-            <span>For you</span>
-            <div class="tab-indicator"></div>
+          <button type="button" class="mode-tab-btn" data-target-mode="samvaad" role="tab" aria-selected="false">
+            <span class="mode-icon">💬</span>
+            <span class="mode-text">
+              <span class="primary">संवाद</span>
+              <span class="secondary">Civic Chats</span>
+            </span>
+            <span class="mode-tab-badge" id="header-chat-badge">3</span>
           </button>
-          <button type="button" class="tab-item" data-feed-tab="following" role="tab" aria-selected="false">
-            <span>Following</span>
-            <div class="tab-indicator"></div>
+
+          <button type="button" class="mode-tab-btn" data-target-mode="miniapps" role="tab" aria-selected="false">
+            <span class="mode-icon">⚡</span>
+            <span class="mode-text">
+              <span class="primary">सेवा</span>
+              <span class="secondary">Mini-Apps</span>
+            </span>
+            <span class="mode-tab-badge live-pulse">Live</span>
           </button>
-          <button type="button" class="tab-item" data-feed-tab="debates" role="tab" aria-selected="false">
-            <span>Policy Debates 🏛️</span>
-            <div class="tab-indicator"></div>
-          </button>
-          <button type="button" class="tab-item" data-feed-tab="states" role="tab" aria-selected="false">
-            <span>States & Parliament 🇮🇳</span>
-            <div class="tab-indicator"></div>
+
+          <button type="button" class="mode-tab-btn" data-target-mode="citizenpass" role="tab" aria-selected="false">
+            <span class="mode-icon">🪪</span>
+            <span class="mode-text">
+              <span class="primary">पहचान</span>
+              <span class="secondary">Pass</span>
+            </span>
           </button>
         </div>
       </header>
 
-      <!-- Interactive Compose Box -->
-      <section class="compose-card" aria-label="Create a Voice">
-        <div class="compose-row">
-          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Your Avatar" class="user-avatar-md">
-          <div class="compose-body">
-            <!-- Pillar / Topic selector pill -->
-            <div class="compose-pillar-picker">
-              <span class="picker-label">Pillar:</span>
-              <select id="compose-pillar" aria-label="Select policy pillar">
-                <option value="General vision">🏛️ General Vision</option>
-                <option value="Homegrown software & AI">💻 Homegrown Software & AI</option>
-                <option value="Education that opens doors">🎓 Education That Opens Doors</option>
-                <option value="Families meet farmers">🌾 Families Meet Farmers</option>
-                <option value="Women with agency">👩 Women With Agency</option>
-                <option value="From local grounds to the Olympics">🏅 Local Grounds to Olympics</option>
-                <option value="Quality that lasts">🏗️ Quality That Lasts</option>
-                <option value="A voice for the next generation">⚡ Next Gen Voice</option>
-                <option value="Discover more of India">🏞️ Discover More of India</option>
-                <option value="Heritage & equal citizenship">✦ Heritage & Equal Rights</option>
-              </select>
-            </div>
+      <!-- ================================================================
+           VIEW 1: TOWNSQUARE (मंच) — The Public Policy Timeline
+           ================================================================ -->
+      <section id="view-townsquare" class="app-view-container active" aria-label="Townsquare Feed">
+        <!-- Sub-tabs for Townsquare -->
+        <div class="timeline-sub-tabs" role="tablist">
+          <button type="button" class="subtab-item active" data-feed-tab="for_you" role="tab" aria-selected="true">
+            <span>For you (आपके लिए)</span>
+            <div class="tab-indicator"></div>
+          </button>
+          <button type="button" class="subtab-item" data-feed-tab="following" role="tab" aria-selected="false">
+            <span>Following (अनुसरित)</span>
+            <div class="tab-indicator"></div>
+          </button>
+          <button type="button" class="subtab-item" data-feed-tab="debates" role="tab" aria-selected="false">
+            <span>Policy Debates 🏛️</span>
+            <div class="tab-indicator"></div>
+          </button>
+          <button type="button" class="subtab-item" data-feed-tab="states" role="tab" aria-selected="false">
+            <span>Parliament & States 🇮🇳</span>
+            <div class="tab-indicator"></div>
+          </button>
+        </div>
 
-            <!-- Rich Textarea -->
-            <textarea id="compose-textarea" placeholder="What is your reform or perspective for Bharat? #AdhunikBharat" rows="3" maxlength="280"></textarea>
-
-            <!-- Optional Poll Creation Box (Hidden by default) -->
-            <div id="poll-creator-box" class="poll-creator-box" hidden>
-              <div class="poll-creator-header">
-                <span>📊 Create a Citizen Referendum Poll</span>
-                <button type="button" id="close-poll-creator" class="close-poll-btn" title="Remove Poll">×</button>
-              </div>
-              <input type="text" id="poll-q-input" class="poll-input" placeholder="Ask a policy referendum question…">
-              <div class="poll-options-grid">
-                <input type="text" id="poll-opt-1" class="poll-input" placeholder="Option 1 (e.g. Yes, mandate this)">
-                <input type="text" id="poll-opt-2" class="poll-input" placeholder="Option 2 (e.g. Needs more debate)">
-                <input type="text" id="poll-opt-3" class="poll-input" placeholder="Option 3 (Optional)">
-              </div>
-            </div>
-
-            <!-- Reply permission banner -->
-            <div class="reply-permission-row">
-              <svg viewBox="0 0 24 24" class="globe-icon" fill="currentColor"><circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="1.8"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
-              <span>Everyone in Bharat can reply</span>
-            </div>
-
-            <!-- Toolbar & Submit Row -->
-            <div class="compose-toolbar">
-              <div class="toolbar-icons">
-                <button type="button" class="tool-btn" id="toggle-poll-btn" title="Add Poll">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h4v8H3v-8zm7-8h4v16h-4V5zm7 4h4v12h-4V9z"/></svg>
-                </button>
-                <button type="button" class="tool-btn" id="emoji-quick-btn" title="Add Flag & Emojis">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
-                </button>
-                <button type="button" class="tool-btn" id="location-quick-btn" title="Tag Constituency">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-                </button>
+        <!-- Interactive Compose Box -->
+        <section class="compose-card" aria-label="Create a Voice">
+          <div class="compose-row">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Your Avatar" class="user-avatar-md">
+            <div class="compose-body">
+              <div class="compose-pillar-picker">
+                <span class="picker-label">Pillar:</span>
+                <select id="compose-pillar" aria-label="Select policy pillar">
+                  <option value="General vision">🏛️ General Vision</option>
+                  <option value="Homegrown software & AI">💻 Homegrown Software & AI</option>
+                  <option value="Education that opens doors">🎓 Education That Opens Doors</option>
+                  <option value="Families meet farmers">🌾 Families Meet Farmers</option>
+                  <option value="Women with agency">👩 Women With Agency</option>
+                  <option value="From local grounds to the Olympics">🏅 Local Grounds to Olympics</option>
+                  <option value="Quality that lasts">🏗️ Quality That Lasts</option>
+                  <option value="A voice for the next generation">⚡ Next Gen Voice</option>
+                  <option value="Discover more of India">🏞️ Discover More of India</option>
+                  <option value="Heritage & equal citizenship">✦ Heritage & Equal Rights</option>
+                </select>
               </div>
 
-              <!-- Character Progress Ring & Post Button -->
-              <div class="compose-submit-group">
-                <div class="char-meter-container" title="Characters remaining">
-                  <svg class="char-meter-svg" viewBox="0 0 36 36">
-                    <circle class="meter-bg" cx="18" cy="18" r="15.5"/>
-                    <circle class="meter-fill" id="char-meter-fill" cx="18" cy="18" r="15.5"/>
-                  </svg>
-                  <span id="char-count-text" class="char-count-text">280</span>
+              <textarea id="compose-textarea" placeholder="What is your reform or perspective for Bharat? #AdhunikBharat" rows="3" maxlength="280"></textarea>
+
+              <!-- Optional Poll Creation Box -->
+              <div id="poll-creator-box" class="poll-creator-box" hidden>
+                <div class="poll-creator-header">
+                  <span>📊 Create a Citizen Referendum Poll</span>
+                  <button type="button" id="close-poll-creator" class="close-poll-btn" title="Remove Poll">×</button>
                 </div>
-                <div class="vertical-divider"></div>
-                <button type="button" class="post-submit-btn" id="submit-post-btn" disabled>
-                  Post Voice
-                </button>
+                <input type="text" id="poll-q-input" class="poll-input" placeholder="Ask a policy referendum question…">
+                <div class="poll-options-grid">
+                  <input type="text" id="poll-opt-1" class="poll-input" placeholder="Option 1 (e.g. Yes, mandate this)">
+                  <input type="text" id="poll-opt-2" class="poll-input" placeholder="Option 2 (e.g. Public-private framework)">
+                  <input type="text" id="poll-opt-3" class="poll-input" placeholder="Option 3 (Optional)">
+                </div>
+              </div>
+
+              <!-- Reply permission banner -->
+              <div class="reply-permission-row">
+                <svg viewBox="0 0 24 24" class="globe-icon" fill="currentColor"><circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="1.8"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+                <span>All verified electors in Bharat can reply & vote</span>
+              </div>
+
+              <!-- Toolbar & Submit Row -->
+              <div class="compose-toolbar">
+                <div class="toolbar-icons">
+                  <button type="button" class="tool-btn" id="toggle-poll-btn" title="Add Referendum Poll">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h4v8H3v-8zm7-8h4v16h-4V5zm7 4h4v12h-4V9z"/></svg>
+                  </button>
+                  <button type="button" class="tool-btn" id="emoji-quick-btn" title="Add Flag & Emojis">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+                  </button>
+                  <button type="button" class="tool-btn" id="location-quick-btn" title="Tag Constituency">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                  </button>
+                </div>
+
+                <div class="compose-submit-group">
+                  <div class="char-meter-container" title="Characters remaining">
+                    <svg class="char-meter-svg" viewBox="0 0 36 36">
+                      <circle class="meter-bg" cx="18" cy="18" r="15.5"/>
+                      <circle class="meter-fill" id="char-meter-fill" cx="18" cy="18" r="15.5"/>
+                    </svg>
+                    <span id="char-count-text" class="char-count-text">280</span>
+                  </div>
+                  <div class="vertical-divider"></div>
+                  <button type="button" class="post-submit-btn" id="submit-post-btn" disabled>
+                    Post Vaani
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick Emoji Tray -->
+              <div id="emoji-tray" class="emoji-tray" hidden>
+                <button type="button" class="emoji-chip">🇮🇳</button>
+                <button type="button" class="emoji-chip">🏛️</button>
+                <button type="button" class="emoji-chip">🌾</button>
+                <button type="button" class="emoji-chip">💻</button>
+                <button type="button" class="emoji-chip">🎓</button>
+                <button type="button" class="emoji-chip">🏅</button>
+                <button type="button" class="emoji-chip">⚡</button>
+                <button type="button" class="emoji-chip">👏</button>
+                <button type="button" class="emoji-chip">⚖️</button>
+                <button type="button" class="emoji-chip">🌿</button>
               </div>
             </div>
+          </div>
+        </section>
 
-            <!-- Quick Emoji Tray -->
-            <div id="emoji-tray" class="emoji-tray" hidden>
-              <button type="button" class="emoji-chip">🇮🇳</button>
-              <button type="button" class="emoji-chip">🏛️</button>
-              <button type="button" class="emoji-chip">🌾</button>
-              <button type="button" class="emoji-chip">💻</button>
-              <button type="button" class="emoji-chip">🎓</button>
-              <button type="button" class="emoji-chip">🏅</button>
-              <button type="button" class="emoji-chip">⚡</button>
-              <button type="button" class="emoji-chip">👏</button>
-              <button type="button" class="emoji-chip">⚖️</button>
-              <button type="button" class="emoji-chip">🌿</button>
+        <!-- Active Filter Banner -->
+        <div id="active-filter-bar" class="active-filter-bar" hidden>
+          <span>Showing results for: <strong id="filter-query-text">#HomegrownAI</strong></span>
+          <button type="button" id="clear-filter-btn" class="clear-filter-link">Clear filter ×</button>
+        </div>
+
+        <!-- Feed Posts Container -->
+        <div class="timeline-feed" id="timeline-feed">
+          <div class="feed-loading-skeleton">
+            <div class="skeleton-avatar"></div>
+            <div class="skeleton-lines">
+              <div class="skeleton-line full"></div>
+              <div class="skeleton-line mid"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Active Filter Banner (Visible when filtered by hashtag or search) -->
-      <div id="active-filter-bar" class="active-filter-bar" hidden>
-        <span>Showing results for: <strong id="filter-query-text">#HomegrownAI</strong></span>
-        <button type="button" id="clear-filter-btn" class="clear-filter-link">Clear filter ×</button>
-      </div>
+      <!-- ================================================================
+           VIEW 2: SAMVAAD (संवाद) — WhatsApp-Style Civic Messenger
+           ================================================================ -->
+      <section id="view-samvaad" class="app-view-container" hidden aria-label="Samvaad Civic Messenger">
+        <div class="samvaad-layout">
+          
+          <!-- Left Chat List Pane -->
+          <div class="samvaad-inbox-pane">
+            <div class="inbox-header">
+              <div class="inbox-title-row">
+                <h2>नागरिक संवाद <span class="hindi-tag">WhatsApp Bridge</span></h2>
+                <span class="live-dot-green" title="Encrypted Local Civic Grid"></span>
+              </div>
+              <div class="inbox-search-box">
+                <svg viewBox="0 0 24 24" class="search-icon-sm" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" id="chat-search-input" placeholder="Search circle, MP/MLA or ward…">
+              </div>
+              <!-- Chat Filter Pills -->
+              <div class="inbox-filter-pills">
+                <button type="button" class="chat-filter-pill active" data-chat-filter="all">All (सभी)</button>
+                <button type="button" class="chat-filter-pill" data-chat-filter="group">Circles (मंडल)</button>
+                <button type="button" class="chat-filter-pill" data-chat-filter="direct">Reps (प्रतिनिधि)</button>
+                <button type="button" class="chat-filter-pill" data-chat-filter="channel">Broadcast (चैनल)</button>
+              </div>
+            </div>
 
-      <!-- Feed Posts Container -->
-      <div class="timeline-feed" id="timeline-feed">
-        <!-- Rendered dynamically by feed.js -->
-        <div class="feed-loading-skeleton">
-          <div class="skeleton-avatar"></div>
-          <div class="skeleton-lines">
-            <div class="skeleton-line full"></div>
-            <div class="skeleton-line mid"></div>
+            <!-- Conversations List -->
+            <div class="conversations-scroll-list" id="conversations-list">
+              <!-- Rendered dynamically by feed.js -->
+            </div>
+          </div>
+
+          <!-- Right Active Chat Window -->
+          <div class="samvaad-active-chat-pane" id="active-chat-pane">
+            <!-- Chat Header -->
+            <div class="active-chat-header" id="active-chat-header">
+              <div class="chat-header-user">
+                <img id="chat-header-avatar" src="emblem.webp" alt="Chat Avatar" class="chat-avatar-img">
+                <div class="chat-header-details">
+                  <div class="chat-header-title-row">
+                    <span id="chat-header-title" class="chat-name">Pune South Civic Circle</span>
+                    <span id="chat-header-badge" class="chat-verified-badge">✓</span>
+                  </div>
+                  <span id="chat-header-sub" class="chat-subtitle">1,420 Active Electors · Vidhan Sabha 204</span>
+                </div>
+              </div>
+              <div class="chat-header-actions">
+                <button type="button" class="chat-action-btn" title="Voice Bridge">📞</button>
+                <button type="button" class="chat-action-btn" id="chat-info-btn" title="Circle Details">ℹ️</button>
+              </div>
+            </div>
+
+            <!-- Chat Messages Scroll Container -->
+            <div class="active-chat-messages" id="active-chat-messages">
+              <div class="encryption-notice-card">
+                <span class="lock-icon">🔒</span>
+                <span>Messages are authenticated via Citizen Pass on DPDP sovereign storage. Zero commercial telemetry.</span>
+              </div>
+              <!-- Dynamic Messages injected here -->
+            </div>
+
+            <!-- Chat Input Bar -->
+            <div class="active-chat-input-bar">
+              <button type="button" class="chat-tool-btn" id="chat-emoji-btn" title="Add Emoji">😊</button>
+              <button type="button" class="chat-tool-btn" id="chat-attach-btn" title="Attach Document / Photo">📎</button>
+              
+              <div class="chat-input-wrapper">
+                <textarea id="chat-message-input" placeholder="Type a message or grievance…" rows="1"></textarea>
+              </div>
+
+              <!-- Voice Note Record Simulation Button -->
+              <button type="button" class="chat-tool-btn voice-record-btn" id="chat-voice-btn" title="Record Voice Note (संवाद ध्वनि)">
+                🎙️
+              </button>
+
+              <button type="button" class="chat-send-btn" id="chat-send-btn" title="Send Message">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 3: SEVA (सेवा) — WeChat-Style Civic Mini-App Ecosystem
+           ================================================================ -->
+      <section id="view-miniapps" class="app-view-container" hidden aria-label="Seva Mini-App Ecosystem">
+        
+        <!-- Mini-Apps Top Switcher Bar -->
+        <div class="miniapps-launcher-bar">
+          <button type="button" class="miniapp-nav-pill active" data-miniapp="kisan">
+            <span class="icon">🌾</span>
+            <span class="txt">Kisan Direct Market (किसान सीधा बाज़ार)</span>
+          </button>
+          <button type="button" class="miniapp-nav-pill" data-miniapp="infra">
+            <span class="icon">🚧</span>
+            <span class="txt">Infra SLA Escrow Auditor (सड़क परीक्षक)</span>
+          </button>
+          <button type="button" class="miniapp-nav-pill" data-miniapp="scorecard">
+            <span class="icon">⚖️</span>
+            <span class="txt">MP/MLA Scorecard (जनप्रतिनिधि रिपोर्ट)</span>
+          </button>
+          <button type="button" class="miniapp-nav-pill" data-miniapp="tracker">
+            <span class="icon">🎯</span>
+            <span class="txt">9 Pillars Manifesto Tracker</span>
+          </button>
+        </div>
+
+        <!-- 3A. Kisan Direct Market Mini-App -->
+        <div id="subapp-kisan" class="miniapp-subview active">
+          <div class="miniapp-banner kisan-hero">
+            <div class="hero-content">
+              <span class="hero-badge">Direct Farm-to-Urban Hubs · No Commission</span>
+              <h2>🌾 किसान डायरेक्ट बाज़ार (Kisan Direct Market)</h2>
+              <p>Eliminate 4 layers of APMC middlemen. Farmers receive 85% of retail price directly into their cooperative accounts with same-day escrow settlement.</p>
+            </div>
+            <div class="hero-stat-pill">
+              <span class="stat-num">₹2.4 Cr</span>
+              <span class="stat-lbl">Direct Farmer Payouts This Month</span>
+            </div>
+          </div>
+
+          <!-- Produce Grid -->
+          <div class="miniapp-grid-section">
+            <div class="section-title-row">
+              <h3>Available Produce from Certified FPOs</h3>
+              <span class="live-status-pill">● Hub Logistics Active</span>
+            </div>
+            <div class="kisan-produce-grid" id="kisan-produce-grid">
+              <!-- Rendered dynamically -->
+            </div>
           </div>
         </div>
-      </div>
+
+        <!-- 3B. Infra SLA Escrow Auditor Mini-App -->
+        <div id="subapp-infra" class="miniapp-subview" hidden>
+          <div class="miniapp-banner infra-hero">
+            <div class="hero-content">
+              <span class="hero-badge">Mandatory Contractor Escrow Model</span>
+              <h2>🚧 अवसंरचना एवं सड़क परीक्षक (Infra SLA Auditor)</h2>
+              <p>Under Adhunik Bharat reform, 20% of every municipal contract is withheld in public escrow. If road defects aren't resolved within SLA hours, the contractor is penalized automatically.</p>
+            </div>
+            <div class="hero-action-box">
+              <button type="button" class="report-defect-btn" id="open-defect-modal-btn">
+                <span>+ Report Road Defect / Pothole</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active SLA Projects List -->
+          <div class="infra-audit-list-container">
+            <div class="section-title-row">
+              <h3>Active Public Works & Escrow SLA Clocks</h3>
+              <span class="total-escrow-badge">Total Escrow Vault: ₹4.85 Crore</span>
+            </div>
+            <div class="infra-projects-list" id="infra-projects-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3C. MP / MLA Performance Scorecard Mini-App -->
+        <div id="subapp-scorecard" class="miniapp-subview" hidden>
+          <div class="miniapp-banner mp-hero">
+            <div class="hero-content">
+              <span class="hero-badge">Verified Parliamentary Data · Sansad Watch</span>
+              <h2>⚖️ जनप्रतिनिधि स्कोरकार्ड (MP & MLA Scorecard)</h2>
+              <p>Objective metrics on attendance, legislative participation, private member bills, and MPLAD local fund spending directly from Lok Sabha records.</p>
+            </div>
+          </div>
+
+          <div class="mp-scorecard-grid" id="mp-scorecard-grid">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- 3D. 9 Pillars Manifesto Tracker Mini-App -->
+        <div id="subapp-tracker" class="miniapp-subview" hidden>
+          <div class="miniapp-banner tracker-hero">
+            <div class="hero-content">
+              <span class="hero-badge">Accountability First</span>
+              <h2>🎯 घोषणापत्र क्रियान्वयन ट्रैकर (Manifesto Tracker)</h2>
+              <p>Live progress tracking of Adhunik Bharat Party's 9 core national commitments and associated model draft legislations.</p>
+            </div>
+          </div>
+
+          <div class="manifesto-pillars-list" id="manifesto-pillars-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           VIEW 4: CITIZEN PASS (पहचान) — Authentic Indian Civic ID
+           ================================================================ -->
+      <section id="view-citizenpass" class="app-view-container" hidden aria-label="Citizen Pass">
+        <div class="citizen-pass-center-wrap">
+          
+          <div class="pass-intro-header">
+            <h2>डिजिटल नागरिक पहचान-पत्र</h2>
+            <p>Your cryptographically signed civic identity for voting, local referendum verification, and escrow audits under DPDP Act 2023.</p>
+          </div>
+
+          <!-- Digital Card with Saffron / Forest Emerald Glow & Ashoka Emblem -->
+          <div class="digital-pass-card" id="digital-pass-card">
+            <!-- Card Header -->
+            <div class="pass-card-top">
+              <div class="pass-flag-strip"></div>
+              <div class="pass-header-content">
+                <div class="emblem-group">
+                  <img src="emblem.webp" alt="Ashoka Emblem" class="pass-emblem-img">
+                  <div>
+                    <h3 class="pass-republic-text">REPUBLIC OF BHARAT</h3>
+                    <h4 class="pass-party-text">जनवाणी · CIVIC ELECTOR CREDENTIAL</h4>
+                  </div>
+                </div>
+                <div class="pass-chip-icon">
+                  <svg viewBox="0 0 36 24" width="40" height="28" fill="#d4af37"><rect x="1" y="1" width="34" height="22" rx="4" fill="none" stroke="#d4af37" stroke-width="2"/><path d="M1 9h34M1 15h34M13 1v22M23 1v22"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="pass-card-body">
+              <div class="pass-photo-col">
+                <div class="pass-photo-frame">
+                  <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80" alt="Citizen Photo" class="pass-photo-img">
+                  <span class="photo-verified-tag">✓ VERIFIED</span>
+                </div>
+              </div>
+
+              <div class="pass-data-col">
+                <div class="pass-field">
+                  <label>CITIZEN NAME (नाम)</label>
+                  <div class="val">ARVIND SEN</div>
+                </div>
+                <div class="pass-field-row">
+                  <div class="pass-field">
+                    <label>ELECTOR ID (पहचान संख्या)</label>
+                    <div class="val monospace">DL-2026-X94821</div>
+                  </div>
+                  <div class="pass-field">
+                    <label>CONSTITUENCY</label>
+                    <div class="val">New Delhi (Ward 14)</div>
+                  </div>
+                </div>
+                <div class="pass-field-row">
+                  <div class="pass-field">
+                    <label>CIVIC STATUS</label>
+                    <div class="val status-green">Active Voter · Tier 1 Citizen Rep</div>
+                  </div>
+                  <div class="pass-field">
+                    <label>VALID THRU</label>
+                    <div class="val">2031 (General Election)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- QR Code Section -->
+              <div class="pass-qr-col">
+                <div class="qr-box">
+                  <!-- Dynamic SVG QR Code Representation -->
+                  <svg viewBox="0 0 100 100" class="qr-svg-preview">
+                    <rect width="100" height="100" fill="#ffffff" rx="4"/>
+                    <!-- QR Finder patterns -->
+                    <rect x="8" y="8" width="28" height="28" fill="#0f1d24"/>
+                    <rect x="12" y="12" width="20" height="20" fill="#ffffff"/>
+                    <rect x="16" y="16" width="12" height="12" fill="#0f1d24"/>
+
+                    <rect x="64" y="8" width="28" height="28" fill="#0f1d24"/>
+                    <rect x="68" y="12" width="20" height="20" fill="#ffffff"/>
+                    <rect x="72" y="16" width="12" height="12" fill="#0f1d24"/>
+
+                    <rect x="8" y="64" width="28" height="28" fill="#0f1d24"/>
+                    <rect x="12" y="68" width="20" height="20" fill="#ffffff"/>
+                    <rect x="16" y="72" width="12" height="12" fill="#0f1d24"/>
+
+                    <!-- Data dots -->
+                    <rect x="42" y="14" width="6" height="6" fill="#0f1d24"/>
+                    <rect x="52" y="22" width="6" height="6" fill="#0f1d24"/>
+                    <rect x="42" y="32" width="8" height="8" fill="#0f1d24"/>
+                    <rect x="56" y="44" width="6" height="10" fill="#0f1d24"/>
+                    <rect x="44" y="64" width="10" height="6" fill="#0f1d24"/>
+                    <rect x="64" y="64" width="8" height="8" fill="#0f1d24"/>
+                    <rect x="78" y="76" width="8" height="8" fill="#0f1d24"/>
+                  </svg>
+                  <span class="qr-hash-label">HASH: e89a…3b4f</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="pass-card-bottom">
+              <span class="sovereign-seal">✦ ADHUNIK BHARAT SOVEREIGN DIGITAL CREDENTIAL · DPDP ACT 2023 ✦</span>
+            </div>
+          </div>
+
+          <!-- Citizen Metrics & Action Buttons -->
+          <div class="pass-actions-card">
+            <div class="pass-metrics-row">
+              <div class="metric-box">
+                <span class="num">14</span>
+                <span class="label">Policy Referendums Voted</span>
+              </div>
+              <div class="metric-box">
+                <span class="num">2</span>
+                <span class="label">Road Escrow Audits Filed</span>
+              </div>
+              <div class="metric-box">
+                <span class="num">98%</span>
+                <span class="label">Civic Reputation Score</span>
+              </div>
+            </div>
+
+            <div class="pass-buttons-row">
+              <button type="button" class="pass-primary-btn" id="download-pass-btn">
+                <span>⬇️ Download Digital Pass (PDF / Apple Wallet)</span>
+              </button>
+              <button type="button" class="pass-secondary-btn" id="verify-ledger-btn">
+                <span>🔍 Verify on Sovereign Ledger</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
     </main>
 
     <!-- ====================================================================
-         RIGHT COLUMN: EXPLORE, TRENDS & WHO TO FOLLOW (Exact X 3rd Column)
+         RIGHT COLUMN: EXPLORE, TRENDS & CONTEXTUAL CIVIC WIDGETS
          ==================================================================== -->
     <aside class="x-right-col" aria-label="Explore & Trends">
       <div class="right-col-inner">
@@ -243,8 +626,8 @@
           <button type="button" id="clear-search-btn" class="clear-search-btn" hidden>×</button>
         </div>
 
-        <!-- Trending in Bharat Card -->
-        <section class="trends-card">
+        <!-- Trending in Bharat Card (Townsquare Context) -->
+        <section class="trends-card" id="widget-trends">
           <div class="card-header-row">
             <h2>Trending in Bharat</h2>
             <button type="button" class="card-action-icon" title="Trend settings">⚙️</button>
@@ -256,7 +639,7 @@
         </section>
 
         <!-- Who to Follow in Governance Card -->
-        <section class="who-to-follow-card">
+        <section class="who-to-follow-card" id="widget-follow">
           <div class="card-header-row">
             <h2>Voices & Representatives</h2>
           </div>
@@ -275,14 +658,17 @@
             <a href="#">Manifesto 2026</a>
             <a href="#">Accessibility</a>
           </div>
-          <p class="copyright-line">© 2026 JanVaani · Adhunik Bharat Party Platform</p>
+          <p class="copyright-line">© 2026 JanVaani (जनवाणी) · Adhunik Bharat Party</p>
         </footer>
       </div>
     </aside>
 
   </div> <!-- End App Layout -->
 
-  <!-- Compose Modal (Pop-up matching X) -->
+  <!-- ====================================================================
+       MODALS
+       ==================================================================== -->
+  <!-- 1. Compose Post Modal -->
   <dialog id="compose-modal" class="x-modal">
     <div class="modal-box">
       <div class="modal-header">
@@ -313,15 +699,68 @@
     </div>
   </dialog>
 
+  <!-- 2. Kisan Direct Order Modal -->
+  <dialog id="kisan-order-modal" class="x-modal">
+    <div class="modal-box order-modal-box">
+      <div class="modal-header">
+        <button type="button" id="close-order-modal" class="modal-close">×</button>
+        <span class="modal-title">🌾 किसान डायरेक्ट आर्डर (Direct FPO Order)</span>
+      </div>
+      <div class="modal-body" id="kisan-order-content">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. Report Road Defect Modal -->
+  <dialog id="infra-defect-modal" class="x-modal">
+    <div class="modal-box defect-modal-box">
+      <div class="modal-header">
+        <button type="button" id="close-defect-modal" class="modal-close">×</button>
+        <span class="modal-title">🚧 सड़क एवं अवसंरचना शिकायत (Infra SLA Audit)</span>
+      </div>
+      <div class="modal-body">
+        <form id="defect-form" class="defect-form">
+          <label>Defect / Asset Description:
+            <input type="text" id="defect-asset-input" placeholder="e.g. Deep pothole cluster near Katraj Junction" required>
+          </label>
+          <label>Ward / Constituency Location:
+            <input type="text" id="defect-loc-input" placeholder="e.g. Pune South Ward 24 (Near Bus Depot)" required>
+          </label>
+          <label>Responsible Zone Contractor (If known):
+            <input type="text" id="defect-contractor-input" placeholder="e.g. Zonal Civil Maintenance Ltd">
+          </label>
+          <div class="escrow-notice">
+            <span>⚖️ <strong>Escrow Lock Notice:</strong> Filing this audit locks the contractor's 20% maintenance bond until local ward electors verify completion.</span>
+          </div>
+          <button type="submit" class="submit-audit-btn">Start 48-Hour SLA Clock & Lock Escrow</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Toast Notification Bar -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <!-- Mobile Bottom Navigation (Visible on mobile screens) -->
+  <!-- Mobile Bottom Navigation (Switch between the 4 Super-App modules) -->
   <nav class="x-mobile-bottom-nav">
-    <a href="/feed.html" class="mob-nav-btn active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></a>
-    <button type="button" class="mob-nav-btn" data-action="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
-    <button type="button" class="mob-nav-btn" data-action="notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></button>
-    <a href="/admin" class="mob-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg></a>
+    <button type="button" class="mob-nav-btn active" data-app-mode="townsquare" title="मंच">
+      <span class="mob-icon">🏛️</span>
+      <span class="mob-label">मंच</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-app-mode="samvaad" title="संवाद">
+      <span class="mob-icon">💬</span>
+      <span class="mob-label">संवाद</span>
+      <span class="mob-badge">3</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-app-mode="miniapps" title="सेवा">
+      <span class="mob-icon">⚡</span>
+      <span class="mob-label">सेवा</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-app-mode="citizenpass" title="पहचान">
+      <span class="mob-icon">🪪</span>
+      <span class="mob-label">पहचान</span>
+    </button>
   </nav>
 
   <!-- Mobile Floating Compose Action Button -->

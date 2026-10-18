@@ -14,8 +14,33 @@ npm start
 ```
 
 - **Main Website:** [http://localhost:8000](http://localhost:8000)
+- **JanVaani Super-App (मंच, संवाद, सेवा, पहचान):** [http://localhost:8000/feed](http://localhost:8000/feed)
 - **Civic Analytics Suite:** [http://localhost:8000/admin](http://localhost:8000/admin)
-- **API Endpoints:** [http://localhost:8000/api/stats](http://localhost:8000/api/stats)
+- **API Endpoints:** [http://localhost:8000/api/stats](http://localhost:8000/api/stats), `/api/feed`, `/api/chats`, `/api/miniapps`
+
+## JanVaani (जनवाणी) — The Civic Super-App of Bharat
+
+A distinctive Indian civic super-app built with indigenous motifs, sovereign data privacy, and multi-modal citizen-governance tools:
+
+1. **Townsquare (मंच):**
+   - Public policy timeline ("Vaani") with verified representative badges (Gold Tricolor & Blue).
+   - Citizen referendum polls with verified elector voting.
+   - Trending topics across Bharat (`#HomegrownAI`, `#MSPGuarantee`, `#OlympicMission2036`).
+   - "Samarthan" (Support/Likes), "Goonj" (Echo/Reposts), and "Vichar" (Replies).
+
+2. **Samvaad (संवाद — WhatsApp Civic Messenger):**
+   - 2-pane citizen messenger connecting voters directly to local MLAs/MPs and constituency circles.
+   - Constituency Circles (e.g. Pune South Vidhan Sabha 204), Official Policy Broadcast channels, and 1-on-1 direct citizen reps.
+   - Voice note dispatches, encrypted delivery status with double blue ticks (`✓✓`).
+
+3. **Seva (सेवा — WeChat Civic Mini-App Ecosystem):**
+   - **Kisan Direct Market (किसान डायरेक्ट):** Direct farm-to-urban table produce from certified FPOs with smart escrow settlement.
+   - **Infra SLA Escrow Auditor (सड़क परीक्षक):** Tracks contractor maintenance bonds (20% withheld in public escrow) with 48h live SLA clocks for potholes and civic defects.
+   - **MP/MLA Scorecard (जनप्रतिनिधि रिपोर्ट):** Objective parliamentary attendance, questions asked, and MPLAD fund utilization.
+   - **9 Pillars Manifesto Tracker:** Real-time progress bars and draft model bill tracking.
+
+4. **Citizen Pass (पहचान):**
+   - Cryptographically signed digital civic pass with Ashoka hologram watermark, elector photo, and dynamic QR verification under DPDP Act 2023.
 
 ## Key Features
 

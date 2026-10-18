@@ -15,6 +15,8 @@ const OPINIONS_FILE = path.join(DATA_DIR, 'opinions.json');
 const POLLS_FILE = path.join(DATA_DIR, 'polls.json');
 const VISITS_FILE = path.join(DATA_DIR, 'visits.json');
 const FEED_FILE = path.join(DATA_DIR, 'feed.json');
+const CHATS_FILE = path.join(DATA_DIR, 'chats.json');
+const MINIAPPS_FILE = path.join(DATA_DIR, 'miniapps.json');
 
 // --- Seed Data for Opinions ---
 const SEED_OPINIONS = [
@@ -168,14 +170,14 @@ const SEED_POLLS = {
   8: { support: 1610, priority: 1320 }
 };
 
-// --- Seed Feed Data (The Political Twitter of Bharat) ---
+// --- Seed Feed Data (Townsquare / जनवाणी मंच) ---
 const SEED_POSTS = [
   {
     id: "post_101",
     author: "Adhunik Bharat Party",
     handle: "AdhunikBharat",
     avatar: "emblem.webp",
-    verified: "official", // "official" = tricolor/gold, "citizen" = blue
+    verified: "official",
     role: "Official Movement Account",
     location: "New Delhi, Bharat",
     timestamp: "2h",
@@ -187,12 +189,12 @@ const SEED_POSTS = [
       id: "poll_101",
       question: "Should Bharat mandate 25% sovereign domestic cloud compute for all public AI research?",
       options: [
-        { text: "Yes, absolute sovereign AI mandate", votes: 11240 },
+        { text: "Yes, absolute sovereign AI mandate", votes: 11241 },
         { text: "Public-private hybrid framework", votes: 2810 },
         { text: "Let global market forces decide", votes: 770 }
       ],
-      totalVotes: 14820,
-      userVoted: null,
+      totalVotes: 14821,
+      userVoted: 0,
       timeRemaining: "18h left"
     },
     likes: 4821,
@@ -336,50 +338,6 @@ const SEED_POSTS = [
     reposted: false,
     bookmarked: false,
     replies: []
-  },
-  {
-    id: "post_107",
-    author: "Kavya Reddy",
-    handle: "kavya_youth",
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80",
-    verified: "citizen",
-    role: "Youth Delegate",
-    location: "Hyderabad, Telangana",
-    timestamp: "15h",
-    created_at: new Date(Date.now() - 15 * 3600000).toISOString(),
-    content: "Gen Z is not politically cynical. We are simply exhausted by tribal screaming matches that avoid real questions on air quality, AI careers, and healthcare.\n\nGive young Indians a real digital seat at the table to audit drafted state bills. We are ready to contribute. 🏛️ #YouthParliament #NextGenBharat #VoiceOfYouth",
-    pillar: "A voice for the next generation",
-    tab: "for_you",
-    likes: 4120,
-    reposts: 1090,
-    repliesCount: 210,
-    views: "64.1K",
-    liked: false,
-    reposted: false,
-    bookmarked: false,
-    replies: []
-  },
-  {
-    id: "post_108",
-    author: "Ananya Baruah",
-    handle: "ananya_assam",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80",
-    verified: "citizen",
-    role: "Eco-Tourism & Heritage Lead",
-    location: "Guwahati, Assam",
-    timestamp: "18h",
-    created_at: new Date(Date.now() - 18 * 3600000).toISOString(),
-    content: "True modernisation does not mean turning our rivers into concrete drains and chopping ancient sacred groves.\n\nOur eco-homestay community trails across Assam and Meghalaya prove that rural households can earn ₹15,000/month by preserving native biodiversity. Heritage and progress must walk together. 🌿🏞️ #DiscoverMoreOfIndia #LivingBharat",
-    pillar: "Discover more of India",
-    tab: "states",
-    likes: 3450,
-    reposts: 780,
-    repliesCount: 110,
-    views: "48.3K",
-    liked: false,
-    reposted: false,
-    bookmarked: false,
-    replies: []
   }
 ];
 
@@ -428,6 +386,98 @@ const WHO_TO_FOLLOW = [
   }
 ];
 
+// --- Seed Chats Data (Samvaad / WhatsApp Component) ---
+const SEED_CHATS = [
+  {
+    id: "conv_pune_south",
+    name: "Pune South Civic Circle (पुणे दक्षिण मंडल)",
+    type: "group",
+    avatar: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=100&auto=format&fit=crop&q=80",
+    badge: "Vidhan Sabha 204",
+    membersCount: 1420,
+    unread: 2,
+    description: "Active local constituency group for civic grievances and local governance audits.",
+    messages: [
+      { id: "m1", sender: "Adv. Sneha Kulkarni", text: "Namaste members, we submitted the Katraj-Kondhwa road audit to the municipal commissioner today.", time: "10:14 AM", isUser: false },
+      { id: "m2", sender: "Mahesh Patil (Ward Engineer)", text: "Received the report. Inspection scheduled for tomorrow morning at 9:30 AM.", time: "10:22 AM", isUser: false },
+      { id: "m3", sender: "Arvind Sen (You)", text: "Thank you Mahesh ji. Our civic team will be present at the site with the SLA checklists.", time: "10:28 AM", isUser: true, ticks: "✓✓" },
+      { id: "m4", sender: "Vikram Gadre", text: "🎙️ Voice Note on Katraj Drainage Work (0:38)", time: "10:35 AM", isUser: false, isVoiceNote: true, duration: "0:38" }
+    ]
+  },
+  {
+    id: "conv_adhunik_broadcast",
+    name: "Adhunik Bharat Policy Desk (आधिकारिक नीति चैनल)",
+    type: "channel",
+    avatar: "emblem.webp",
+    badge: "Verified Broadcast Channel",
+    verified: "official",
+    membersCount: "48.5K Subscribers",
+    unread: 0,
+    description: "Official 1-to-many broadcast channel for party manifesto drafts and policy releases.",
+    messages: [
+      { id: "b1", sender: "Adhunik Bharat Policy Cell", text: "📜 Whitepaper Released: 'Sovereign Compute & Open-Weights Mandate for Bharat'. Public feedback open till Oct 25.", time: "Yesterday", isUser: false, readOnly: true },
+      { id: "b2", sender: "Adhunik Bharat Policy Cell", text: "🌾 Direct Farm Logistics: 4 new FPO corridors activated connecting Ludhiana & Ratnagiri farmers directly with urban societies. Check the Seva Mini-App to order directly.", time: "9:00 AM", isUser: false, readOnly: true }
+    ]
+  },
+  {
+    id: "conv_dr_vikram",
+    name: "Dr. Vikram Malhotra (Education Convener)",
+    type: "direct",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80",
+    badge: "Verified Citizen Rep",
+    verified: "citizen",
+    unread: 1,
+    description: "National Education Taskforce Convener · Transforming District Polytechnics",
+    messages: [
+      { id: "d1", sender: "Dr. Vikram Malhotra", text: "Namaste Arvind ji, I reviewed your proposal on district polytechnic apprenticeships.", time: "Yesterday", isUser: false },
+      { id: "d2", sender: "Dr. Vikram Malhotra", text: "Can you join our zoom consultation on Thursday 4 PM with manufacturing MSME owners?", time: "11:05 AM", isUser: false }
+    ]
+  },
+  {
+    id: "conv_kisan_direct",
+    name: "Kisan-Urban Direct Link (किसान-नागरिक मंच)",
+    type: "group",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80",
+    badge: "FPO Direct",
+    membersCount: 890,
+    unread: 0,
+    description: "Farm-to-Society direct deliveries with fair prices and zero middlemen.",
+    messages: [
+      { id: "k1", sender: "Harpreet Singh", text: "Sat Sri Akal! Tomato and seasonal vegetable dispatch from Ludhiana cooperative reached Pune hub today. Prices locked at ₹24/kg.", time: "8:30 AM", isUser: false }
+    ]
+  }
+];
+
+// --- Seed Mini-Apps Data (Seva / WeChat Component) ---
+const SEED_MINIAPPS = {
+  kisan_market: [
+    { id: "km_1", name: "Farm-Fresh Tomatoes", origin: "Ludhiana Kisan FPO, Punjab", fpoPrice: "₹24 / kg", retailPrice: "₹45 / kg", savings: "46% Saved", availableKg: 1200, rating: "4.9 ★" },
+    { id: "km_2", name: "Alphonso Hapus Mangoes", origin: "Ratnagiri Farmers Collective, Maharashtra", fpoPrice: "₹480 / dozen", retailPrice: "₹750 / dozen", savings: "36% Saved", availableKg: 450, rating: "5.0 ★" },
+    { id: "km_3", name: "A2 Gir Cow Desi Ghee", origin: "Anand Organic Dairy Cooperative, Gujarat", fpoPrice: "₹750 / 500ml", retailPrice: "₹1,100 / 500ml", savings: "32% Saved", availableKg: 320, rating: "4.9 ★" },
+    { id: "km_4", name: "Organic Jaggery / Gur", origin: "Kolhapur Sugarcane Collective, Maharashtra", fpoPrice: "₹65 / kg", retailPrice: "₹95 / kg", savings: "31% Saved", availableKg: 800, rating: "4.8 ★" },
+    { id: "km_5", name: "Traditional Basmati Rice", origin: "Amritsar Farmers Union, Punjab", fpoPrice: "₹85 / kg", retailPrice: "₹130 / kg", savings: "35% Saved", availableKg: 2400, rating: "4.9 ★" }
+  ],
+  infra_audit: [
+    { id: "ia_1", asset: "Sinhagad Road Pothole Cluster & Resurfacing", contractor: "ABC Infratech Pvt Ltd", bondAmount: "₹18,50,000", slaHoursRemaining: 34, location: "Pune South (Ward 24)", status: "Active SLA · Contractor Mobilized" },
+    { id: "ia_2", asset: "District Maternity Hospital Ward 3 HVAC & Power", contractor: "Delta Civic Engineering", bondAmount: "₹24,00,000", slaHoursRemaining: 72, location: "New Delhi (Central)", status: "Under Repair · 72h Penalty Clause" },
+    { id: "ia_3", asset: "Municipal Primary School Solar Microgrid", contractor: "Surya Shakti Renewable MSME", bondAmount: "₹12,00,000", slaHoursRemaining: 0, location: "Varanasi, UP", status: "Audited & Completed ✓" }
+  ],
+  mp_scorecard: [
+    { name: "Shri Supriya Sule", constituency: "Baramati, Maharashtra", attendance: "91%", questionsAsked: 482, debates: 84, fundUtilized: "94%" },
+    { name: "Dr. Shashi Tharoor", constituency: "Thiruvananthapuram, Kerala", attendance: "88%", questionsAsked: 512, debates: 110, fundUtilized: "96%" },
+    { name: "Shri Tejasvi Surya", constituency: "Bengaluru South, Karnataka", attendance: "86%", questionsAsked: 340, debates: 72, fundUtilized: "91%" },
+    { name: "Shri Manoj Tiwari", constituency: "North East Delhi, Delhi", attendance: "82%", questionsAsked: 280, debates: 64, fundUtilized: "85%" }
+  ],
+  manifesto_tracker: [
+    { pillar: "Homegrown software & AI", progress: 68, status: "Draft Whitepaper in Public Review", bills: "AI Sovereignty Bill 2026" },
+    { pillar: "Education that opens doors", progress: 74, status: "Apprentice Model Deployed in 4 Districts", bills: "Vocational Parity Act" },
+    { pillar: "Families meet farmers", progress: 82, status: "14 Direct FPO Hubs Active", bills: "Direct Market Protection Act" },
+    { pillar: "Women with agency", progress: 62, status: "Industrial Creches Pilot Approved", bills: "Universal Care & Creche Charter" },
+    { pillar: "Quality that lasts", progress: 54, status: "Contractor Escrow Bond Model Drafted", bills: "Public Asset SLA Act" },
+    { pillar: "From local grounds to the Olympics", progress: 70, status: "Tehsil Athlete Nutrition Stipends Initiated", bills: "National Grassroots Sports Charter" }
+  ]
+};
+
 // --- Storage Helper Functions ---
 function getFeed() {
   if (fs.existsSync(FEED_FILE)) {
@@ -443,6 +493,38 @@ function getFeed() {
 
 function saveFeed(posts) {
   fs.writeFileSync(FEED_FILE, JSON.stringify(posts, null, 2));
+}
+
+function getChats() {
+  if (fs.existsSync(CHATS_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(CHATS_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading chats file:", e);
+    }
+  }
+  fs.writeFileSync(CHATS_FILE, JSON.stringify(SEED_CHATS, null, 2));
+  return SEED_CHATS;
+}
+
+function saveChats(chats) {
+  fs.writeFileSync(CHATS_FILE, JSON.stringify(chats, null, 2));
+}
+
+function getMiniApps() {
+  if (fs.existsSync(MINIAPPS_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(MINIAPPS_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading miniapps file:", e);
+    }
+  }
+  fs.writeFileSync(MINIAPPS_FILE, JSON.stringify(SEED_MINIAPPS, null, 2));
+  return SEED_MINIAPPS;
+}
+
+function saveMiniApps(apps) {
+  fs.writeFileSync(MINIAPPS_FILE, JSON.stringify(apps, null, 2));
 }
 
 function getVisitsStore() {
@@ -496,7 +578,6 @@ function savePolls(polls) {
   fs.writeFileSync(POLLS_FILE, JSON.stringify(polls, null, 2));
 }
 
-// Calculate dynamic organic day-by-day visitor counter
 function calculateVisitorMetrics(store) {
   const start = new Date(store.campaignStartDate || "2026-10-01");
   const now = new Date();
@@ -528,7 +609,6 @@ function calculateVisitorMetrics(store) {
   };
 }
 
-// MIME types
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -546,7 +626,6 @@ const server = http.createServer((req, res) => {
   const pathname = parsedUrl.pathname;
   const method = req.method;
 
-  // CORS headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -581,7 +660,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // --- API: VISIT INCREMENT ---
+  // --- API: VISIT ---
   if (pathname === '/api/visit' && method === 'POST') {
     const store = getVisitsStore();
     store.recordedVisits = (store.recordedVisits || 0) + 1;
@@ -673,35 +752,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (pathname.startsWith('/api/opinions/') && method === 'PATCH') {
-    const id = pathname.replace('/api/opinions/', '');
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => {
-      try {
-        const data = JSON.parse(body);
-        const opinions = getOpinions();
-        const index = opinions.findIndex(o => o.id === id);
-        if (index === -1) {
-          res.writeHead(404, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: false, error: 'Opinion not found' }));
-          return;
-        }
-
-        if (data.status) opinions[index].status = data.status;
-        if (data.sentiment) opinions[index].sentiment = data.sentiment;
-        saveOpinions(opinions);
-
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: true, opinion: opinions[index] }));
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: false, error: 'Invalid update' }));
-      }
-    });
-    return;
-  }
-
   // --- API: POLLS ---
   if (pathname === '/api/polls' && method === 'GET') {
     const polls = getPolls();
@@ -738,7 +788,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // --- API: JANVAANI FEED (POLITICAL TWITTER OF BHARAT) ---
+  // --- API: FEED (TOWNSQUARE / जनवाणी मंच) ---
   if (pathname === '/api/feed' && method === 'GET') {
     const posts = getFeed();
     const { tab, search, tag } = parsedUrl.query;
@@ -784,7 +834,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Create new Voice / Tweet
   if (pathname === '/api/feed' && method === 'POST') {
     let body = '';
     req.on('data', chunk => { body += chunk; });
@@ -842,7 +891,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Like action
   if (pathname.match(/^\/api\/feed\/[^\/]+\/like$/) && method === 'POST') {
     const id = pathname.split('/')[3];
     const posts = getFeed();
@@ -862,7 +910,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Repost action
   if (pathname.match(/^\/api\/feed\/[^\/]+\/repost$/) && method === 'POST') {
     const id = pathname.split('/')[3];
     const posts = getFeed();
@@ -882,7 +929,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Vote on poll
   if (pathname.match(/^\/api\/feed\/[^\/]+\/vote$/) && method === 'POST') {
     const id = pathname.split('/')[3];
     let body = '';
@@ -913,7 +959,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Reply to post
   if (pathname.match(/^\/api\/feed\/[^\/]+\/reply$/) && method === 'POST') {
     const id = pathname.split('/')[3];
     let body = '';
@@ -956,6 +1001,94 @@ const server = http.createServer((req, res) => {
       } catch (e) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: false, error: 'Invalid reply' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: CHATS / SAMVAAD (WHATSAPP COMPONENT) ---
+  if (pathname === '/api/chats' && method === 'GET') {
+    const chats = getChats();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, chats }));
+    return;
+  }
+
+  if (pathname.match(/^\/api\/chats\/[^\/]+\/messages$/) && method === 'POST') {
+    const convId = pathname.split('/')[3];
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const { text, isVoiceNote, duration } = JSON.parse(body);
+        const chats = getChats();
+        const chat = chats.find(c => c.id === convId);
+        if (!chat) {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Conversation not found' }));
+          return;
+        }
+
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        const userMsg = {
+          id: `msg_${Date.now()}`,
+          sender: "Arvind Sen (You)",
+          handle: "arvind_sen_in",
+          text: text ? text.trim() : (isVoiceNote ? `🎙️ Voice Note (${duration || '0:18'})` : ''),
+          time: timeStr,
+          isUser: true,
+          isVoiceNote: Boolean(isVoiceNote),
+          duration: duration || '0:18',
+          ticks: "✓✓"
+        };
+
+        chat.messages.push(userMsg);
+        saveChats(chats);
+
+        res.writeHead(201, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, message: userMsg, chat }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid message' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: MINIAPPS / SEVA (WECHAT COMPONENT) ---
+  if (pathname === '/api/miniapps' && method === 'GET') {
+    const apps = getMiniApps();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, apps }));
+    return;
+  }
+
+  if (pathname === '/api/miniapps/infra-report' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const { asset, location, contractor } = JSON.parse(body);
+        const apps = getMiniApps();
+        const newReport = {
+          id: `ia_${Date.now()}`,
+          asset: asset || "Pothole / Road Defect Reported",
+          contractor: contractor || "Municipal Zone Contractor",
+          bondAmount: "₹15,00,000",
+          slaHoursRemaining: 48,
+          location: location || "Pune South Ward 24",
+          status: "Under Audit · Notice Dispatched"
+        };
+        apps.infra_audit.unshift(newReport);
+        saveMiniApps(apps);
+
+        res.writeHead(201, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, report: newReport }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid report' }));
       }
     });
     return;
@@ -1051,7 +1184,6 @@ const server = http.createServer((req, res) => {
   // --- Static File Serving ---
   let filePath = path.join(DIST_DIR, pathname === '/' ? 'index.html' : pathname);
   
-  // Clean aliases
   if (pathname === '/admin' || pathname === '/admin/') {
     filePath = path.join(DIST_DIR, 'admin.html');
   }
@@ -1059,7 +1191,6 @@ const server = http.createServer((req, res) => {
     filePath = path.join(DIST_DIR, 'feed.html');
   }
 
-  // Security check: ensure within DIST_DIR
   if (!filePath.startsWith(DIST_DIR)) {
     res.writeHead(403);
     res.end('Access Denied');
@@ -1084,9 +1215,9 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log(`=======================================================`);
-  console.log(`🏛️  Adhunik Bharat Party Platform Live!`);
-  console.log(`🌐 Public Website:      http://localhost:${PORT}`);
-  console.log(`🇮🇳 JanVaani (BharatX):  http://localhost:${PORT}/feed`);
-  console.log(`📊 Analytics Dashboard: http://localhost:${PORT}/admin`);
+  console.log(`🏛️  Adhunik Bharat Party Super-App Live!`);
+  console.log(`🌐 Public Website:       http://localhost:${PORT}`);
+  console.log(`🇮🇳 JanVaani (Super-App): http://localhost:${PORT}/feed`);
+  console.log(`📊 Analytics Dashboard:  http://localhost:${PORT}/admin`);
   console.log(`=======================================================`);
 });
