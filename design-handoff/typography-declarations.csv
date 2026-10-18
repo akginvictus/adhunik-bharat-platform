@@ -1,0 +1,90 @@
+CSS selector (source order),Typography declarations
+body,"font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:1.65"
+"button,input,textarea,select",font:inherit
+"h1,h2",font-family:var(--serif); font-weight:400; letter-spacing:-.055em; line-height:1.07
+h2,"font-size:clamp(36px,4.2vw,62px)"
+em,font-weight:400
+.brand,font-size:13px; font-weight:700; letter-spacing:.13em; line-height:1.4
+.brand-sub,font-size:13px; letter-spacing:.04em; font-weight:400
+.brand-mark,font-family:var(--serif); font-size:28px
+nav,font-size:12px
+".eyebrow,.section-label",font-size:10px; letter-spacing:.19em; font-weight:700; line-height:1.5
+.hero h1,"font-size:clamp(65px,6.6vw,105px)"
+.hero-intro,font-size:17px; line-height:1.7
+.button,font-size:12px; font-weight:600
+.text-link,font-size:12px; font-weight:600
+.hero-foot span:first-child,font-size:15px
+.hero-foot span:last-child,font-size:8px; letter-spacing:.17em
+.orbit-label,font-size:8px; letter-spacing:.22em
+.bottom-label,letter-spacing:.1em
+.art-note,font-size:11px
+.spark,font-size:32px; line-height:1.3
+.art-note strong,font-weight:500
+.principle-band,font-family:var(--serif); font-size:22px
+.principle-band i,font-style:normal; font-size:16px
+.large-copy,font-size:22px; line-height:1.6
+.vision-columns,font-size:14px
+.section-aside,font-size:13px
+.filter,font-size:11px
+small,font-size:10px
+.pillar-num,font-family:var(--serif); font-size:15px
+.pillar h3,font-family:var(--serif); font-weight:400; font-size:26px; line-height:1.2; letter-spacing:-.025em
+.pillar>p,font-size:13px
+summary,font-size:11px; font-weight:700
+summary:after,font-size:17px; font-weight:400
+.pillar-details,font-size:13px
+.save-priority,font-size:10px
+.save-priority[aria-pressed=true],font-weight:700
+.quality-left>p,font-size:14px
+.quality-row>span,font-family:var(--serif); font-size:13px
+.quality h3,font-weight:500; font-size:17px
+.quality-row p,font-size:12px
+.identity-copy>p,font-size:14px
+.symbol-buttons button,font-size:10px
+.symbol-story>span,font-family:var(--serif)
+.symbol-story h3,font-size:18px; font-family:var(--serif); font-weight:400
+.symbol-story p,font-size:13px
+.identity-copy p.caption,font-size:10px
+.nature-banner h2,font-size:47px
+.nature-banner>p,font-size:16px
+.participate>div>p,font-size:14px
+.participation-note>span,font-size:25px
+.participation-note p,font-size:11px
+label,font-size:11px; font-weight:600
+"select,textarea",font-size:13px
+.form-meta,font-size:9px
+.form-notice,font-size:10px
+"#form-status,#privacy-status",font-size:12px
+.closing h2,"font-size:clamp(33px,4.6vw,65px)"
+".footer-top>span,.footer-top>a:last-child",font-size:11px
+.footer-bottom,font-size:10px
+.footer-bottom button,font-size:10px
+dialog h2,font-size:35px
+dialog p,font-size:13px
+.close,font-size:26px
+nav,font-size:11px
+.hero h1,font-size:72px
+.pillar h3,font-size:23px
+.brand,font-size:11px; letter-spacing:.09em
+.brand-mark,font-size:23px
+.brand-sub,font-size:11px
+.menu-toggle,font-size:11px
+nav.open,font-size:14px
+.hero h1,"font-size:clamp(57px,12vw,83px)"
+.eyebrow,font-size:9px
+.hero-intro,font-size:15px
+.top-label,font-size:6px
+.bottom-label,font-size:8px
+.art-note,font-size:9px
+.spark,font-size:25px
+.principle-band,font-size:13px
+.principle-band i,font-size:8px
+.large-copy,font-size:19px
+.section-aside p,font-size:12px
+.pillar h3,font-size:23px
+.pillar>p,font-size:12px
+.nature-banner h2,font-size:39px
+.nature-banner>p,font-size:14px
+.hero h1,font-size:55px
+.principle-band,font-size:12px
+.hero-foot span:last-child,font-size:7px
