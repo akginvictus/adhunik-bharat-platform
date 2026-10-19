@@ -12,6 +12,28 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- Top Sovereign National Language Bar (Top 10 Scheduled Languages) -->
+  <nav class="national-bhasha-bar" aria-label="National Language Switcher">
+    <div class="bhasha-bar-inner">
+      <div class="bhasha-brand-badge">
+        <span class="bhasha-globe-icon">🌐</span>
+        <span class="bhasha-title">भाषा / Language:</span>
+      </div>
+      <div class="bhasha-pills-rail">
+        <button type="button" class="bhasha-pill active" data-lang="hi" title="हिन्दी (Hindi)">हिन्दी</button>
+        <button type="button" class="bhasha-pill" data-lang="en" title="English">English</button>
+        <button type="button" class="bhasha-pill" data-lang="bn" title="বাংলা (Bengali)">বাংলা</button>
+        <button type="button" class="bhasha-pill" data-lang="mr" title="मराठी (Marathi)">मराठी</button>
+        <button type="button" class="bhasha-pill" data-lang="te" title="తెలుగు (Telugu)">తెలుగు</button>
+        <button type="button" class="bhasha-pill" data-lang="ta" title="தமிழ் (Tamil)">தமிழ்</button>
+        <button type="button" class="bhasha-pill" data-lang="gu" title="ગુજરાતી (Gujarati)">ગુજરાતી</button>
+        <button type="button" class="bhasha-pill" data-lang="ur" title="اردو (Urdu)">اردو</button>
+        <button type="button" class="bhasha-pill" data-lang="kn" title="ಕನ್ನಡ (Kannada)">ಕನ್ನಡ</button>
+        <button type="button" class="bhasha-pill" data-lang="pa" title="ਪੰਜਾਬੀ (Punjabi)">ਪੰਜਾਬੀ</button>
+      </div>
+    </div>
+  </nav>
+
   <header>
     <a href="#" class="brand" aria-label="Adhunik Bharat Party home">
       <span class="brand-mark" aria-hidden="true">अ</span>
@@ -36,6 +58,16 @@
         <h1 id="hero-title">Deep roots.<br>Open minds.<br><em>New horizons.</em></h1>
         <p class="hero-intro">An India that honours its heritage,<br class="desktop"> unlocks its potential and delivers<br class="desktop"> a better everyday life for every citizen.</p>
         
+        <!-- Sacred Sovereign Unity Crest Showcase: Wheat + 4 Children + Rigveda Motto -->
+        <div class="sovereign-crest-showcase" role="region" aria-label="Sovereign National Unity">
+          <img src="national-crest.svg" alt="Sacred Unity Crest: Wheat, Hindu-Muslim-Sikh-Isai Children, and Rigvedic Inscription" class="showcase-crest-img">
+          <div class="showcase-text-wrap">
+            <div class="showcase-shloka">संगच्छध्वं संवदध्वं सं वो मनांसि जानताम्</div>
+            <div class="showcase-meaning">साथ चलें, साथ बोलें, मन मिलकर सत्य जानें (ऋग्वेद १०.१९१.२)</div>
+            <div class="showcase-desc">अन्नदाता की शक्ति · हिन्दू-मुस्लिम-सिख-ईसाई एकता · 140 करोड़ भारतीयों का संप्रभु संकल्प</div>
+          </div>
+        </div>
+
         <!-- Live Visitor Counter Badge -->
         <div class="visitor-counter-card" id="visitor-card">
           <div class="counter-header">
@@ -384,6 +416,7 @@
     <a href="/admin" class="button primary">Open Policy Analytics Suite <span>→</span></a>
   </dialog>
 
+  <script src="bhasha.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

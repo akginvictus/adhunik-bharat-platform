@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 240" width="100%" height="100%" role="img" aria-label="Adhunik Bharat Sovereign Unity Crest: Golden Wheat Stalks, Ashoka Chakra, Hindu Muslim Sikh Christian Children Holding Hands, and Rigveda Motto">
+  <defs>
+    <!-- Gold Gradient for Wheat -->
+    <linearGradient id="wheatGold" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b8860b"/>
+      <stop offset="40%" stop-color="#d4af37"/>
+      <stop offset="70%" stop-color="#f5d77f"/>
+      <stop offset="100%" stop-color="#d47726"/>
+    </linearGradient>
+
+    <!-- Deep Slate Ink Gradient -->
+    <linearGradient id="inkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102e3b"/>
+      <stop offset="100%" stop-color="#1b495c"/>
+    </linearGradient>
+
+    <!-- Emerald Soil Gradient -->
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#138808"/>
+      <stop offset="100%" stop-color="#295743"/>
+    </linearGradient>
+
+    <!-- Saffron Sun Glow -->
+    <radialGradient id="sunGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#fff3e0" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#ff9933" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ff9933" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Radiant Vedic Sun Glow Background -->
+  <circle cx="250" cy="85" r="75" fill="url(#sunGlow)"/>
+
+  <!-- =====================================================================
+       1. CENTRAL DHARMA CHAKRA (24 Spokes of Righteous Progress)
+       ===================================================================== -->
+  <g id="dharma-chakra" transform="translate(250, 48)">
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#000080" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="4.5" fill="#000080"/>
+    <!-- 24 Spokes -->
+    <g stroke="#000080" stroke-width="1.2">
+      <line x1="0" y1="-24" x2="0" y2="24"/>
+      <line x1="-24" y1="0" x2="24" y2="0"/>
+      <line x1="-16.97" y1="-16.97" x2="16.97" y2="16.97"/>
+      <line x1="-16.97" y1="16.97" x2="16.97" y2="-16.97"/>
+      <line x1="-9.18" y1="-22.18" x2="9.18" y2="22.18"/>
+      <line x1="-22.18" y1="-9.18" x2="22.18" y2="9.18"/>
+      <line x1="-22.18" y1="9.18" x2="22.18" y2="-9.18"/>
+      <line x1="-9.18" y1="22.18" x2="9.18" y2="-22.18"/>
+      <line x1="-6.21" y1="-23.18" x2="6.21" y2="23.18"/>
+      <line x1="-23.18" y1="-6.21" x2="23.18" y2="6.21"/>
+      <line x1="-23.18" y1="6.21" x2="23.18" y2="-6.21"/>
+      <line x1="-6.21" y1="23.18" x2="6.21" y2="-23.18"/>
+    </g>
+    <!-- Outer 24 dots -->
+    <circle cx="0" cy="-21" r="1" fill="#000080"/>
+    <circle cx="0" cy="21" r="1" fill="#000080"/>
+    <circle cx="-21" cy="0" r="1" fill="#000080"/>
+    <circle cx="21" cy="0" r="1" fill="#000080"/>
+  </g>
+
+  <!-- =====================================================================
+       2. GOLDEN WHEAT STALKS (Agriculture & Annadata Krishi Sovereignty)
+       ===================================================================== -->
+  <!-- Left Golden Wheat Sheaf -->
+  <g id="wheat-left">
+    <!-- Main stem -->
+    <path d="M210,145 Q160,110 120,40" fill="none" stroke="url(#wheatGold)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Wheat Grains (Grains along curve) -->
+    <!-- Grain 1 (Top) -->
+    <path d="M120,40 C114,32 108,34 112,46 C116,56 122,48 120,40 Z" fill="url(#wheatGold)"/>
+    <line x1="112" y1="36" x2="100" y2="24" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <!-- Grain 2 -->
+    <path d="M128,52 C118,48 116,58 124,66 C130,70 134,60 128,52 Z" fill="url(#wheatGold)"/>
+    <line x1="118" y1="52" x2="104" y2="44" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <!-- Grain 3 -->
+    <path d="M136,68 C126,66 126,78 134,84 C140,88 144,76 136,68 Z" fill="url(#wheatGold)"/>
+    <line x1="126" y1="70" x2="110" y2="66" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <!-- Grain 4 -->
+    <path d="M148,85 C138,85 138,98 148,103 C154,106 157,94 148,85 Z" fill="url(#wheatGold)"/>
+    <line x1="138" y1="88" x2="120" y2="88" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <!-- Grain 5 -->
+    <path d="M164,104 C154,106 156,118 166,122 C172,124 174,112 164,104 Z" fill="url(#wheatGold)"/>
+    <line x1="154" y1="108" x2="136" y2="112" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <!-- Grain 6 -->
+    <path d="M184,124 C174,128 178,140 188,141 C194,142 194,130 184,124 Z" fill="url(#wheatGold)"/>
+    <line x1="174" y1="130" x2="156" y2="138" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <!-- Inner grains on opposite side of stem -->
+    <path d="M132,46 C138,38 144,42 140,52 C136,60 130,52 132,46 Z" fill="url(#wheatGold)"/>
+    <path d="M142,62 C150,56 154,66 148,74 C142,80 138,70 142,62 Z" fill="url(#wheatGold)"/>
+    <path d="M154,80 C162,76 166,86 160,94 C154,100 150,88 154,80 Z" fill="url(#wheatGold)"/>
+    <path d="M170,98 C178,96 182,106 176,114 C170,118 166,108 170,98 Z" fill="url(#wheatGold)"/>
+  </g>
+
+  <!-- Right Golden Wheat Sheaf (Symmetrical) -->
+  <g id="wheat-right" transform="translate(500,0) scale(-1,1)">
+    <!-- Main stem -->
+    <path d="M210,145 Q160,110 120,40" fill="none" stroke="url(#wheatGold)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Wheat Grains -->
+    <path d="M120,40 C114,32 108,34 112,46 C116,56 122,48 120,40 Z" fill="url(#wheatGold)"/>
+    <line x1="112" y1="36" x2="100" y2="24" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <path d="M128,52 C118,48 116,58 124,66 C130,70 134,60 128,52 Z" fill="url(#wheatGold)"/>
+    <line x1="118" y1="52" x2="104" y2="44" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <path d="M136,68 C126,66 126,78 134,84 C140,88 144,76 136,68 Z" fill="url(#wheatGold)"/>
+    <line x1="126" y1="70" x2="110" y2="66" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <path d="M148,85 C138,85 138,98 148,103 C154,106 157,94 148,85 Z" fill="url(#wheatGold)"/>
+    <line x1="138" y1="88" x2="120" y2="88" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <path d="M164,104 C154,106 156,118 166,122 C172,124 174,112 164,104 Z" fill="url(#wheatGold)"/>
+    <line x1="154" y1="108" x2="136" y2="112" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <path d="M184,124 C174,128 178,140 188,141 C194,142 194,130 184,124 Z" fill="url(#wheatGold)"/>
+    <line x1="174" y1="130" x2="156" y2="138" stroke="url(#wheatGold)" stroke-width="1.2"/>
+    <path d="M132,46 C138,38 144,42 140,52 C136,60 130,52 132,46 Z" fill="url(#wheatGold)"/>
+    <path d="M142,62 C150,56 154,66 148,74 C142,80 138,70 142,62 Z" fill="url(#wheatGold)"/>
+    <path d="M154,80 C162,76 166,86 160,94 C154,100 150,88 154,80 Z" fill="url(#wheatGold)"/>
+    <path d="M170,98 C178,96 182,106 176,114 C170,118 166,108 170,98 Z" fill="url(#wheatGold)"/>
+  </g>
+
+  <!-- =====================================================================
+       3. FOUR CHILDREN OF BHARAT (Hindu, Muslim, Sikh, Isai Holding Hands)
+       ===================================================================== -->
+  <g id="children-unity" transform="translate(182, 82)">
+    
+    <!-- Child 1 (Left - Hindu Child with Tilak & Angavastram) -->
+    <g id="child-hindu" transform="translate(0, 0)">
+      <!-- Head -->
+      <circle cx="15" cy="12" r="9" fill="#d47726"/>
+      <!-- Tilak / Saffron Mark -->
+      <line x1="15" y1="6" x2="15" y2="10" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="15" cy="11" r="0.8" fill="#c0392b"/>
+      <!-- Body & Kurta -->
+      <path d="M7,23 C7,20 11,19 15,19 C19,19 23,20 23,23 L25,48 C25,50 22,51 15,51 C8,51 5,50 5,48 Z" fill="#d47726"/>
+      <!-- Saffron Stole / Angavastram diagonal -->
+      <path d="M8,23 Q16,32 23,40" stroke="#fbf0e4" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Left arm (free wave) -->
+      <path d="M7,24 Q-2,32 2,42" stroke="#d47726" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Right hand extended toward Child 2 (Holding hand) -->
+      <path d="M23,24 Q30,30 38,33" stroke="#d47726" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Handshake 1 & 2 Joint -->
+    <circle cx="220" cy="115" r="3.5" fill="#f5d77f"/>
+
+    <!-- Child 2 (Center Left - Muslim Child with Taqiyah Prayer Cap) -->
+    <g id="child-muslim" transform="translate(36, 0)">
+      <!-- Head -->
+      <circle cx="15" cy="12" r="9" fill="#295743"/>
+      <!-- Taqiyah Cap (White embroidered arch) -->
+      <path d="M6,10 C6,4 24,4 24,10 Z" fill="#ffffff"/>
+      <path d="M6,10 L24,10" stroke="#d4af37" stroke-width="1.2"/>
+      <!-- Body / Green Sherwani -->
+      <path d="M7,23 C7,20 11,19 15,19 C19,19 23,20 23,23 L25,48 C25,50 22,51 15,51 C8,51 5,50 5,48 Z" fill="#295743"/>
+      <line x1="15" y1="20" x2="15" y2="48" stroke="#ffffff" stroke-width="1.2"/>
+      <!-- Left arm (holding hand with Child 1) -->
+      <path d="M7,24 Q0,30 -8,33" stroke="#295743" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <!-- Right hand extended toward Child 3 (Holding hand) -->
+      <path d="M23,24 Q30,30 38,33" stroke="#295743" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Handshake 2 & 3 Joint -->
+    <circle cx="256" cy="115" r="3.5" fill="#f5d77f"/>
+
+    <!-- Child 3 (Center Right - Sikh Child with Patka / Turban) -->
+    <g id="child-sikh" transform="translate(72, 0)">
+      <!-- Head -->
+      <circle cx="15" cy="12" r="9" fill="#102e3b"/>
+      <!-- Patka / Turban (Royal Saffron topknot) -->
+      <path d="M6,10 C6,3 24,3 24,10 Z" fill="#e5832e"/>
+      <circle cx="15" cy="3" r="3.5" fill="#e5832e"/>
+      <!-- Body / Royal Kurta -->
+      <path d="M7,23 C7,20 11,19 15,19 C19,19 23,20 23,23 L25,48 C25,50 22,51 15,51 C8,51 5,50 5,48 Z" fill="#102e3b"/>
+      <line x1="15" y1="20" x2="15" y2="48" stroke="#e5832e" stroke-width="1.2"/>
+      <!-- Left arm (holding hand with Child 2) -->
+      <path d="M7,24 Q0,30 -8,33" stroke="#102e3b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <!-- Right hand extended toward Child 4 (Holding hand) -->
+      <path d="M23,24 Q30,30 38,33" stroke="#102e3b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Handshake 3 & 4 Joint -->
+    <circle cx="292" cy="115" r="3.5" fill="#f5d77f"/>
+
+    <!-- Child 4 (Right - Christian / Isai Child with Collared Vest & Peace) -->
+    <g id="child-isai" transform="translate(108, 0)">
+      <!-- Head -->
+      <circle cx="15" cy="12" r="9" fill="#1b495c"/>
+      <!-- Hair styling -->
+      <path d="M6,10 C6,4 24,4 24,10 Z" fill="#102e3b"/>
+      <!-- Body / Crisp Collared Suit / Vest -->
+      <path d="M7,23 C7,20 11,19 15,19 C19,19 23,20 23,23 L25,48 C25,50 22,51 15,51 C8,51 5,50 5,48 Z" fill="#1b495c"/>
+      <!-- White collar V -->
+      <path d="M11,20 L15,26 L19,20" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+      <!-- Peace / Cross subtle golden accent -->
+      <line x1="15" y1="27" x2="15" y2="34" stroke="#d4af37" stroke-width="1.2"/>
+      <line x1="12" y1="29" x2="18" y2="29" stroke="#d4af37" stroke-width="1.2"/>
+      <!-- Left arm (holding hand with Child 3) -->
+      <path d="M7,24 Q0,30 -8,33" stroke="#1b495c" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <!-- Right arm (free wave outward) -->
+      <path d="M23,24 Q32,32 28,42" stroke="#1b495c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Ground / Lotus Petal Arc Foundation beneath Children -->
+  <path d="M150,146 Q250,160 350,146" fill="none" stroke="#295743" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- =====================================================================
+       4. SACRED RIGVEDIC INSCRIPTION RIBBON (Vedic, Ancient, Eternal)
+       ===================================================================== -->
+  <g id="rigveda-ribbon" transform="translate(250, 185)">
+    <!-- Elegant Scroll Ribbon Background -->
+    <path d="M-210,0 C-120,-8 120,-8 210,0 C225,2 225,28 210,30 C120,38 -120,38 -210,30 C-225,28 -225,2 -210,0 Z" fill="#102e3b" stroke="#d4af37" stroke-width="1.5"/>
+    
+    <!-- Ribbon Left Fishtail Fold -->
+    <path d="M-210,0 L-230,15 L-210,30 L-220,15 Z" fill="#091b22" stroke="#d4af37" stroke-width="1"/>
+    <!-- Ribbon Right Fishtail Fold -->
+    <path d="M210,0 L230,15 L210,30 L220,15 Z" fill="#091b22" stroke="#d4af37" stroke-width="1"/>
+
+    <!-- Vedic Sanskrit Motto: Rigveda 10.191.2 -->
+    <text x="0" y="19" font-family="'Tiro Devanagari Hindi', 'Georgia', serif" font-size="14.5" font-weight="700" fill="#fdfaf3" text-anchor="middle" letter-spacing="1">
+      संगच्छध्वं संवदध्वं सं वो मनांसि जानताम्
+    </text>
+  </g>
+
+  <!-- Subtitle Text below Ribbon -->
+  <text x="250" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#617070" text-anchor="middle" letter-spacing="1.5">
+    कृषि संप्रभुता · हिन्दू-मुस्लिम-सिख-ईसाई एकता · 140 करोड़ भारतीय
+  </text>
+</svg>

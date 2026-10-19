@@ -408,3 +408,113 @@
   }
 }
 
+/* ==========================================================================
+   National Language Switcher & Sovereign Unity Crest Styles
+   ========================================================================== */
+.national-bhasha-bar {
+  background: #f1ede2;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 5%;
+  position: sticky;
+  top: 0;
+  z-index: 105;
+  backdrop-filter: blur(12px);
+}
+.bhasha-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.bhasha-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange);
+  white-space: nowrap;
+}
+.bhasha-pills-rail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+.bhasha-pills-rail::-webkit-scrollbar {
+  display: none;
+}
+.bhasha-pill {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  line-height: 1.2;
+}
+.bhasha-pill:hover {
+  background: var(--paper);
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.bhasha-pill.active {
+  background: var(--orange);
+  color: #ffffff;
+  border-color: var(--orange);
+  box-shadow: 0 2px 6px rgba(212, 119, 38, 0.3);
+}
+
+.sovereign-crest-showcase {
+  margin: 30px 0 20px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 3.5px solid #d4af37;
+  padding: 20px 24px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 10px 25px rgba(16, 46, 59, 0.04);
+}
+.showcase-crest-img {
+  width: 140px;
+  height: auto;
+  flex-shrink: 0;
+}
+.showcase-text-wrap {
+  flex: 1;
+}
+.showcase-shloka {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #102e3b;
+  margin-bottom: 4px;
+}
+.showcase-meaning {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+.showcase-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+@media (max-width: 650px) {
+  .sovereign-crest-showcase {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
+
+
