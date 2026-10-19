@@ -1,0 +1,67 @@
+[
+  {
+    "id": "NEWS-YT-01",
+    "title": "Election Commission of India Holds National Consultation on Electoral Roll Reforms & Transparency",
+    "source": "DD News (National Broadcaster)",
+    "sourceBadge": "🇮🇳 DD National",
+    "publishedDate": "18 Oct 2026",
+    "youtubeId": "dQw4w9WgXcQ",
+    "videoUrl": "https://www.youtube.com/embed/live_stream?channel=UC5m_sK54d_vX0Q4QW",
+    "thumbnail": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800&auto=format&fit=crop&q=80",
+    "category": "Electoral Integrity",
+    "summary": "Chief Election Commissioner addresses national forum on digital verification of voter rolls under Representation of the People Act, biometric authentication safeguards, and expedited political party registration transparency.",
+    "duration": "14:20"
+  },
+  {
+    "id": "NEWS-YT-02",
+    "title": "Parliamentary Standing Committee Reviews Implementation of DPDP Act 2023 & Citizen Privacy Standards",
+    "source": "Sansad TV (Parliament of India)",
+    "sourceBadge": "🏛️ Sansad TV",
+    "publishedDate": "17 Oct 2026",
+    "youtubeId": "live_sansad_tv",
+    "videoUrl": "https://www.youtube.com/embed/sansad_tv_session",
+    "thumbnail": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&auto=format&fit=crop&q=80",
+    "category": "Data Governance",
+    "summary": "Special parliamentary debate on state surveillance limits, citizens' digital rights, institutional accountability protocols, and penal liabilities for data breaches by public servants.",
+    "duration": "28:45"
+  },
+  {
+    "id": "NEWS-YT-03",
+    "title": "Supreme Court Directs Nationwide Compliance for State Police Complaints Authorities in All Districts",
+    "source": "Press Trust of India (PTI)",
+    "sourceBadge": "⚖️ Legal Wire",
+    "publishedDate": "16 Oct 2026",
+    "youtubeId": "sc_police_reform",
+    "videoUrl": "https://www.youtube.com/embed/pti_court_bulletin",
+    "thumbnail": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&auto=format&fit=crop&q=80",
+    "category": "Judicial Reforms",
+    "summary": "Bench headed by Chief Justice of India issues contempt notices to states failing to establish independent District Police Complaints Authorities, reiterating the landmark Prakash Singh directives for citizen safety.",
+    "duration": "08:15"
+  },
+  {
+    "id": "NEWS-YT-04",
+    "title": "Kisan Mandi Direct MSP & Organic Agroforestry Carbon Credit Exchange Expands Nationwide",
+    "source": "ANI News National",
+    "sourceBadge": "🌾 Rural Economy",
+    "publishedDate": "15 Oct 2026",
+    "youtubeId": "ani_kisan_msp",
+    "videoUrl": "https://www.youtube.com/embed/ani_kisan_coverage",
+    "thumbnail": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&auto=format&fit=crop&q=80",
+    "category": "Annadata Welfare",
+    "summary": "Cooperative federations across Punjab, Maharashtra, and Madhya Pradesh report 28% higher net farmer realization through direct ONDC linkage, cutting out APMC middlemen and commission agents.",
+    "duration": "11:30"
+  },
+  {
+    "id": "NEWS-YT-05",
+    "title": "National Geriatric Care Dignity Initiative: Senior Citizens as National Wisdom Assets",
+    "source": "The Hindu / Frontline Civic Review",
+    "sourceBadge": "🌿 Social Policy",
+    "publishedDate": "14 Oct 2026",
+    "youtubeId": "hindu_senior_council",
+    "videoUrl": "https://www.youtube.com/embed/thehindu_geriatric_forum",
+    "thumbnail": "https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=800&auto=format&fit=crop&q=80",
+    "category": "Intergenerational Wisdom",
+    "summary": "Leading sociologists and policy experts discuss India's demographic transition and the need to institutionalize senior citizen mentorship councils in local urban and rural governance.",
+    "duration": "16:40"
+  }
+]

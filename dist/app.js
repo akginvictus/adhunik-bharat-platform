@@ -407,7 +407,88 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+function initCivicNewsCarousel() {
+  const viewport = document.querySelector('#news-viewport');
+  const prevBtn = document.querySelector('#news-prev-btn');
+  const nextBtn = document.querySelector('#news-next-btn');
+  const dots = document.querySelectorAll('.indicator-dot');
+  const playerDialog = document.querySelector('#news-video-dialog');
+  const playerClose = document.querySelector('#close-news-player');
+  const playerIframe = document.querySelector('#news-video-iframe');
+  const playerTitle = document.querySelector('#player-modal-title');
+
+  if (!viewport) return;
+
+  const getScrollStep = () => {
+    const card = viewport.querySelector('.news-card');
+    return card ? card.offsetWidth + 24 : 404;
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      viewport.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      viewport.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+    });
+  }
+
+  viewport.addEventListener('scroll', () => {
+    const scrollLeft = viewport.scrollLeft;
+    const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+    const ratio = maxScroll > 0 ? scrollLeft / maxScroll : 0;
+    const activeIndex = Math.min(dots.length - 1, Math.round(ratio * (dots.length - 1)));
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === activeIndex);
+    });
+  });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+      const target = (maxScroll / (dots.length - 1)) * idx;
+      viewport.scrollTo({ left: target, behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('.btn-watch-stream, .news-thumbnail-wrapper').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const card = el.closest('.news-card');
+      if (!card || !playerDialog) return;
+      const ytId = card.getAttribute('data-video-id');
+      const title = card.getAttribute('data-video-title');
+      if (playerTitle) playerTitle.textContent = title;
+      if (playerIframe) {
+        playerIframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+      }
+      playerDialog.showModal();
+    });
+  });
+
+  if (playerClose && playerDialog) {
+    playerClose.addEventListener('click', () => {
+      if (playerIframe) playerIframe.src = '';
+      playerDialog.close();
+    });
+  }
+
+  if (playerDialog) {
+    playerDialog.addEventListener('click', (e) => {
+      if (e.target === playerDialog) {
+        if (playerIframe) playerIframe.src = '';
+        playerDialog.close();
+      }
+    });
+  }
+}
+
 // Initialise everything
 loadPolls();
 recordAndLoadVisits();
 loadCommunityVoices();
+initCivicNewsCarousel();
+

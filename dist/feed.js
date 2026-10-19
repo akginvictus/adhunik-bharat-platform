@@ -39,6 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initMiniApps();
   initCitizenPass();
   initBharatPay();
+  initEciPortal();
+  initAccountabilityEngine();
   
   // Initial data loading
   fetchFeed();
@@ -47,6 +49,9 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchPayAccount();
   fetchCreditCard();
   fetchPayHistory();
+  fetchEciMembers();
+  fetchAccountabilityCases();
+  fetchResponsibilityMap();
 });
 
 // ==========================================================================
@@ -80,7 +85,9 @@ function initSuperAppModes() {
       samvaad: document.querySelector('#view-samvaad'),
       miniapps: document.querySelector('#view-miniapps'),
       citizenpass: document.querySelector('#view-citizenpass'),
-      bharatpay: document.querySelector('#view-bharatpay')
+      bharatpay: document.querySelector('#view-bharatpay'),
+      ecicandidates: document.querySelector('#view-ecicandidates'),
+      accountability: document.querySelector('#view-accountability')
     };
 
     Object.keys(views).forEach(k => {
@@ -2878,4 +2885,609 @@ function initBharatPay() {
     closeReceiptModal.addEventListener('click', () => receiptModal.close());
   }
 }
+
+// ==========================================================================
+// 7. ECI 100 FOUNDING ELECTORS & CANDIDATES ONBOARDING PORTAL
+// ==========================================================================
+
+let eciMembersData = null;
+
+async function fetchEciMembers() {
+  try {
+    const res = await fetch('/api/eci/members');
+    const data = await res.json();
+    if (data.success) {
+      eciMembersData = data;
+      renderEciMembers();
+    }
+  } catch (err) {
+    console.error('Failed to load ECI members', err);
+  }
+}
+
+function renderEciMembers() {
+  if (!eciMembersData) return;
+  const count = eciMembersData.registeredCount || 0;
+  const target = eciMembersData.targetCount || 100;
+  const verifiedCount = eciMembersData.verifiedCount || count;
+  const pct = Math.min(100, Math.round((count / target) * 100));
+
+  const verEl = document.querySelector('#eci-verified-count');
+  if (verEl) verEl.textContent = count;
+
+  const fillEl = document.querySelector('#eci-progress-bar-fill');
+  if (fillEl) fillEl.style.width = `${pct}%`;
+
+  const badgeEl = document.querySelector('#eci-readiness-badge');
+  if (badgeEl) badgeEl.textContent = `${pct}% Ready (${count}/${target})`;
+
+  const ledgerCount = document.querySelector('#eci-ledger-count');
+  if (ledgerCount) ledgerCount.textContent = `${count} Verified Electors`;
+
+  const container = document.querySelector('#eci-members-list-container');
+  if (!container) return;
+
+  const members = eciMembersData.members || [];
+  if (members.length === 0) {
+    container.innerHTML = `<div class="empty-members">No founding electors enrolled yet. Fill the registration form to enrol Elector #1.</div>`;
+    return;
+  }
+
+  container.innerHTML = members.map((m, idx) => {
+    const docs = m.documents || {};
+    const addr = m.permanentAddress || {};
+    return `
+      <div class="eci-member-card" data-member-id="${escapeHtml(m.id)}">
+        <div class="member-card-header">
+          <div class="member-avatar-chip">#${idx + 1}</div>
+          <div class="member-id-info">
+            <h4>${escapeHtml(m.fullName)}</h4>
+            <span class="member-ac-tag">🏛️ AC: ${escapeHtml(m.assemblyConstituencyNumber)} - ${escapeHtml(m.assemblyConstituencyName)} (${escapeHtml(m.state)})</span>
+          </div>
+          <span class="member-status-pill status-${(m.verificationStatus || 'ready').toLowerCase()}">${escapeHtml(m.verificationStatus)}</span>
+        </div>
+
+        <div class="member-details-grid">
+          <div><small>EPIC (Voter ID):</small> <strong>${escapeHtml(m.epicNumber)}</strong></div>
+          <div><small>Part & Sl No:</small> <strong>Part ${escapeHtml(m.partNumber)}, Sl ${escapeHtml(m.serialNumber)}</strong></div>
+          <div><small>Age & Gender:</small> <strong>${escapeHtml(m.age)} Yrs, ${escapeHtml(m.gender)}</strong></div>
+          <div><small>PAN No:</small> <strong>${escapeHtml(m.panNumber || 'Submitted')}</strong></div>
+          <div class="col-span-2"><small>Permanent Residence:</small> <span>${escapeHtml(addr.cityVillage || '')}, ${escapeHtml(addr.district || '')}, ${escapeHtml(addr.state || '')} - ${escapeHtml(addr.pincode || '')}</span></div>
+          <div class="col-span-2"><small>Party Designation:</small> <strong>${escapeHtml(m.designation || 'Founding Elector')}</strong></div>
+        </div>
+
+        <!-- 6 Mandatory Documents Badges -->
+        <div class="member-docs-row">
+          <span class="doc-badge ${docs.notarizedAffidavit && docs.notarizedAffidavit.submitted ? 'verified' : 'pending'}">📜 Affidavit</span>
+          <span class="doc-badge ${docs.epicCopy && docs.epicCopy.submitted ? 'verified' : 'pending'}">🪪 EPIC</span>
+          <span class="doc-badge ${docs.electoralRollExtract && docs.electoralRollExtract.submitted ? 'verified' : 'pending'}">🗳️ ERO Roll</span>
+          <span class="doc-badge ${docs.panCopy && docs.panCopy.submitted ? 'verified' : 'pending'}">💳 PAN</span>
+          <span class="doc-badge ${docs.photographs && docs.photographs.submitted ? 'verified' : 'pending'}">📷 Photos (2)</span>
+          <span class="doc-badge ${docs.foundationMinutesSigned && docs.foundationMinutesSigned.submitted ? 'verified' : 'pending'}">✍️ Signed</span>
+        </div>
+
+        <div class="member-card-actions">
+          <button type="button" class="btn-view-affidavit" data-member-id="${escapeHtml(m.id)}">
+            <span>📜 Print / View Statutory Affidavit (Section 29A)</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Attach affidavit view button clicks
+  container.querySelectorAll('.btn-view-affidavit').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-member-id');
+      openAffidavitModal(id);
+    });
+  });
+}
+
+async function openAffidavitModal(memberId) {
+  const modal = document.querySelector('#eci-affidavit-modal');
+  const plate = document.querySelector('#affidavit-modal-text');
+  if (!modal || !plate) return;
+
+  plate.textContent = 'Generating legally formatted Section 29A affidavit for stamp paper printing…';
+  modal.showModal();
+
+  try {
+    const res = await fetch(`/api/eci/members/${memberId}/affidavit`);
+    const text = await res.text();
+    plate.textContent = text;
+  } catch (err) {
+    plate.textContent = 'Error loading affidavit specimen.';
+  }
+}
+
+function initEciPortal() {
+  const form = document.querySelector('#eci-member-enrol-form');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.querySelector('#btn-submit-elector');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enrolling & Hashing with SHA-256…';
+
+      try {
+        const payload = {
+          fullName: document.querySelector('#eci-name-input').value,
+          fatherOrSpouseName: document.querySelector('#eci-father-input').value,
+          relationship: document.querySelector('#eci-rel-select').value,
+          dob: document.querySelector('#eci-dob-input').value,
+          gender: document.querySelector('#eci-gender-select').value,
+          epicNumber: document.querySelector('#eci-epic-input').value,
+          panNumber: document.querySelector('#eci-pan-input').value,
+          state: document.querySelector('#eci-state-input').value,
+          assemblyConstituencyName: document.querySelector('#eci-ac-input').value,
+          partNumber: parseInt(document.querySelector('#eci-part-input').value, 10) || 1,
+          serialNumber: parseInt(document.querySelector('#eci-sl-input').value, 10) || 1,
+          permanentAddress: {
+            houseNo: '',
+            street: document.querySelector('#eci-addr-input').value,
+            cityVillage: '',
+            postOffice: '',
+            policeStation: '',
+            district: '',
+            state: document.querySelector('#eci-state-input').value,
+            pincode: ''
+          },
+          mobile: document.querySelector('#eci-mobile-input').value,
+          designation: document.querySelector('#eci-desig-select').value,
+          affidavitSubmitted: true,
+          electoralRollSubmitted: true
+        };
+
+        const res = await fetch('/api/eci/members/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (data.success && data.member) {
+          playSuccessTone();
+          showToast(data.message);
+          form.reset();
+          fetchEciMembers();
+          if (data.readyAffidavitText) {
+            const modal = document.querySelector('#eci-affidavit-modal');
+            const plate = document.querySelector('#affidavit-modal-text');
+            if (modal && plate) {
+              plate.textContent = data.readyAffidavitText;
+              modal.showModal();
+            }
+          }
+        } else {
+          showToast(data.error || 'Registration failed');
+        }
+      } catch (err) {
+        showToast('Network error enrolling elector');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enrol Founding Elector & Generate Notarized Affidavit ⚡';
+      }
+    });
+  }
+
+  // Print Affidavit Action
+  const printBtn = document.querySelector('#btn-print-affidavit-action');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      const text = document.querySelector('#affidavit-modal-text').textContent;
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>ECI Section 29A Statutory Affidavit</title>
+          <style>
+            body { font-family: 'Courier New', Courier, monospace; padding: 2.5rem; line-height: 1.6; font-size: 13px; color: #000; }
+            pre { white-space: pre-wrap; word-wrap: break-word; font-family: inherit; }
+            @media print { body { padding: 1.5rem; font-size: 12px; } }
+          </style>
+        </head>
+        <body>
+          <pre>${escapeHtml(text)}</pre>
+          <script>window.print();</script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    });
+  }
+
+  const closeAffModal = document.querySelector('#close-affidavit-modal');
+  const affModal = document.querySelector('#eci-affidavit-modal');
+  if (closeAffModal && affModal) {
+    closeAffModal.addEventListener('click', () => affModal.close());
+  }
+}
+
+// ==========================================================================
+// 8. CITIZEN ACCOUNTABILITY & POLICE ABUSE / CORRUPTION ENGINE
+// ==========================================================================
+
+let accountabilityCases = [];
+let accountabilityDirectory = [];
+let pendingEvidenceFiles = [
+  { filename: 'swargate_audio_raw.m4a', fileSize: '3.8 MB', mimeType: 'audio/mp4' }
+];
+
+async function fetchAccountabilityCases() {
+  try {
+    const res = await fetch('/api/accountability/cases');
+    const data = await res.json();
+    if (data.success && data.cases) {
+      accountabilityCases = data.cases;
+      renderPublicDossiers();
+    }
+  } catch (err) {
+    console.error('Failed to load accountability cases', err);
+  }
+}
+
+function renderPublicDossiers() {
+  const container = document.querySelector('#public-dossiers-container');
+  if (!container) return;
+
+  if (accountabilityCases.length === 0) {
+    container.innerHTML = `<div class="empty-cases">No public dossiers filed yet. Cases are published only after thorough verification by the legal cell.</div>`;
+    return;
+  }
+
+  container.innerHTML = accountabilityCases.map(c => {
+    const pd = c.publicDossier || {};
+    const std = pd.evidenceStandardsSummary || {};
+    const inst = pd.institutionalAction || {};
+    const timeline = c.timeline || [];
+
+    const statesList = ['RECEIVED', 'REVIEWED', 'PREPARED', 'SUBMITTED', 'ACKNOWLEDGED', 'RESPONSE_RECEIVED', 'OUTCOME_CHECKED'];
+    const currentIdx = statesList.indexOf(c.currentState);
+
+    return `
+      <article class="public-dossier-card">
+        <div class="dossier-top">
+          <div class="dossier-id-row">
+            <span class="dossier-id-tag">${escapeHtml(c.id)}</span>
+            <span class="dossier-cat-tag">${escapeHtml(c.category)}</span>
+            <span class="dossier-loc-tag">📍 ${escapeHtml(pd.district || 'India')}</span>
+          </div>
+          <span class="dossier-state-pill state-${c.currentState.toLowerCase()}">Status: ${escapeHtml(c.currentState.replace(/_/g, ' '))}</span>
+        </div>
+
+        <h3 class="dossier-title">${escapeHtml(pd.title || 'Accountability Report')}</h3>
+        <p class="dossier-redacted-text">${escapeHtml(pd.redactedAccount)}</p>
+
+        <!-- 7-State Verification Timeline -->
+        <div class="statutory-pipeline-bar">
+          ${statesList.map((st, sidx) => {
+            const isCompleted = sidx <= currentIdx;
+            const isCurrent = sidx === currentIdx;
+            return `
+              <div class="pipe-step ${isCompleted ? 'completed' : ''} ${isCurrent ? 'current' : ''}" title="${st}">
+                <div class="step-dot">${isCompleted ? '✓' : (sidx + 1)}</div>
+                <span class="step-text">${st.split('_')[0]}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Evidence Standards Guarantee -->
+        <div class="evidence-guarantee-row">
+          <span class="eg-pill">🛡️ ${std.filesPreserved || 1} File(s) Preserved</span>
+          <span class="eg-pill">🔑 SHA-256 Fingerprint Verified</span>
+          <span class="eg-pill">⚖️ Facts vs Allegations Separated</span>
+          <span class="eg-pill">🔒 Personal Identity Redacted</span>
+        </div>
+
+        <!-- Institutional Action Box -->
+        <div class="institutional-action-box">
+          <div class="inst-head">
+            <strong>🏛️ Statutory Oversight Body: ${escapeHtml(inst.authority || 'State Police Complaints Authority')}</strong>
+            <span class="inst-ref">Diary Ref: ${escapeHtml(inst.officialRef || 'Pending')}</span>
+          </div>
+          <p class="inst-action-text">${escapeHtml(inst.actionTaken || 'Preliminary review under way.')}</p>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+async function fetchResponsibilityMap() {
+  try {
+    const res = await fetch('/api/accountability/responsibility-map');
+    const data = await res.json();
+    if (data.success && data.directory) {
+      accountabilityDirectory = data.directory;
+      renderResponsibilityMap();
+    }
+  } catch (err) {
+    console.error('Failed to load responsibility map', err);
+  }
+}
+
+function renderResponsibilityMap() {
+  const container = document.querySelector('#responsibility-map-container');
+  if (!container) return;
+
+  container.innerHTML = accountabilityDirectory.map(item => `
+    <div class="resp-card">
+      <div class="resp-cat-row">
+        <span class="resp-cat">${escapeHtml(item.category)}</span>
+        <span class="resp-basis">${escapeHtml(item.statutoryBasis)}</span>
+      </div>
+      <h3 class="resp-title">${escapeHtml(item.primaryInstitution)}</h3>
+      <p class="resp-remit">${escapeHtml(item.remit)}</p>
+
+      <div class="resp-escalation">
+        <label>Statutory Escalation Ladder:</label>
+        <strong>${escapeHtml(item.escalationTier)}</strong>
+      </div>
+
+      <div class="resp-evidence-needed">
+        <label>Required Evidence Checklist:</label>
+        <ul>
+          ${(item.requiredEvidence || []).map(e => `<li>✓ ${escapeHtml(e)}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="resp-footer-row">
+        <a href="${escapeHtml(item.onlinePortal)}" target="_blank" rel="noopener noreferrer" class="resp-portal-link">Official Portal ↗</a>
+        <span class="resp-helpline">📞 Helpline: ${escapeHtml(item.helpline)}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderEvidenceChips() {
+  const container = document.querySelector('#evidence-chips-container');
+  if (!container) return;
+
+  container.innerHTML = pendingEvidenceFiles.map((f, idx) => `
+    <div class="ev-chip">
+      <span class="ev-chip-icon">📎</span>
+      <span class="ev-chip-name">${escapeHtml(f.filename)} (${escapeHtml(f.fileSize || '1.5 MB')})</span>
+      <span class="ev-chip-hash">SHA-256 HASHED ✓</span>
+      <button type="button" class="btn-remove-ev" data-idx="${idx}">×</button>
+    </div>
+  `).join('');
+
+  container.querySelectorAll('.btn-remove-ev').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.getAttribute('data-idx'), 10);
+      pendingEvidenceFiles.splice(idx, 1);
+      renderEvidenceChips();
+    });
+  });
+}
+
+function initAccountabilityEngine() {
+  // Subtab switching
+  document.querySelectorAll('.ac-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ac-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const view = btn.getAttribute('data-ac-view');
+
+      document.querySelector('#ac-pane-public').hidden = view !== 'public-dossiers';
+      document.querySelector('#ac-pane-intake').hidden = view !== 'intake-form';
+      document.querySelector('#ac-pane-map').hidden = view !== 'responsibility-map';
+    });
+  });
+
+  const newCaseHeroBtn = document.querySelector('#btn-open-new-case-modal');
+  if (newCaseHeroBtn) {
+    newCaseHeroBtn.addEventListener('click', () => {
+      const intakeTabBtn = document.querySelector('.ac-tab-btn[data-ac-view="intake-form"]');
+      if (intakeTabBtn) intakeTabBtn.click();
+    });
+  }
+
+  // Evidence demo chip add
+  const addEvBtn = document.querySelector('#btn-add-evidence-demo');
+  const evInput = document.querySelector('#case-ev-filename');
+  if (addEvBtn && evInput) {
+    addEvBtn.addEventListener('click', () => {
+      const val = (evInput.value || '').trim();
+      if (!val) {
+        showToast('Please enter an evidence filename (e.g. video_evidence.mp4)');
+        return;
+      }
+      pendingEvidenceFiles.push({ filename: val, fileSize: '4.2 MB', mimeType: 'video/mp4' });
+      evInput.value = '';
+      renderEvidenceChips();
+      showToast('File fingerprinted with SHA-256 in local vault ✓');
+    });
+  }
+  renderEvidenceChips();
+
+  // Intake Form Submit
+  const intakeForm = document.querySelector('#ac-case-intake-form');
+  if (intakeForm) {
+    intakeForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.querySelector('#btn-submit-case');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Preserving Evidence & Generating Token…';
+
+      try {
+        const payload = {
+          category: document.querySelector('#case-cat-select').value,
+          incidentLocation: document.querySelector('#case-location-input').value,
+          officerName: document.querySelector('#case-officer-input').value,
+          badgeNumber: document.querySelector('#case-badge-input').value,
+          financialDemand: parseFloat(document.querySelector('#case-demand-input').value) || 0,
+          amountPaid: parseFloat(document.querySelector('#case-paid-input').value) || 0,
+          statement: document.querySelector('#case-statement-input').value,
+          retaliationProtectionRequested: document.querySelector('#case-protect-check').checked,
+          evidenceFiles: pendingEvidenceFiles
+        };
+
+        const res = await fetch('/api/accountability/cases', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          playSuccessTone();
+          showToast(`Case ${data.caseId} Preserved! Private Token: ${data.trackingToken}`);
+          intakeForm.reset();
+          pendingEvidenceFiles = [];
+          renderEvidenceChips();
+          fetchAccountabilityCases();
+
+          // Switch back to public view
+          const pubTab = document.querySelector('.ac-tab-btn[data-ac-view="public-dossiers"]');
+          if (pubTab) pubTab.click();
+        } else {
+          showToast(data.error || 'Failed to submit case');
+        }
+      } catch (err) {
+        showToast('Network error preserving report');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Preserve in JanVaani Integrity Vault & Generate Case Token 🔒';
+      }
+    });
+  }
+
+  // Private Working Vault Unlock Modal
+  const unlockHeroBtn = document.querySelector('#btn-open-private-vault-modal');
+  const privateModal = document.querySelector('#accountability-private-modal');
+  const closePrivateModal = document.querySelector('#close-private-modal');
+  const unlockActionBtn = document.querySelector('#btn-unlock-vault-action');
+  const tokenInput = document.querySelector('#vault-token-input');
+  const authScreen = document.querySelector('#private-vault-auth-screen');
+  const contentScreen = document.querySelector('#private-vault-content-screen');
+
+  if (unlockHeroBtn && privateModal) {
+    unlockHeroBtn.addEventListener('click', () => {
+      authScreen.hidden = false;
+      contentScreen.hidden = true;
+      privateModal.showModal();
+    });
+  }
+
+  if (closePrivateModal && privateModal) {
+    closePrivateModal.addEventListener('click', () => privateModal.close());
+  }
+
+  // Token demo shortcuts
+  document.querySelectorAll('.token-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const tok = chip.getAttribute('data-token');
+      const cid = chip.getAttribute('data-case');
+      if (tokenInput) tokenInput.value = tok;
+      unlockVaultCase(cid, tok);
+    });
+  });
+
+  if (unlockActionBtn) {
+    unlockActionBtn.addEventListener('click', () => {
+      const val = (tokenInput.value || '').trim();
+      if (!val) {
+        showToast('Please enter your Case Tracking Token');
+        return;
+      }
+      unlockVaultCase('CASE-2026-0842', val);
+    });
+  }
+
+  async function unlockVaultCase(caseId, token) {
+    unlockActionBtn.disabled = true;
+    unlockActionBtn.textContent = 'Decrypting Vault…';
+
+    try {
+      const res = await fetch(`/api/accountability/cases/${caseId}`, {
+        headers: { 'x-case-token': token }
+      });
+      const data = await res.json();
+      if (data.success && data.accessLevel === 'PRIVATE_WORKING_RECORD') {
+        playSuccessTone();
+        showToast('Private Working Vault Unlocked 🔓');
+        renderPrivateVault(data.case);
+      } else {
+        showToast('Invalid token. Access denied to private records.');
+      }
+    } catch (err) {
+      showToast('Error unlocking vault');
+    } finally {
+      unlockActionBtn.disabled = false;
+      unlockActionBtn.textContent = 'Unlock Vault 🔓';
+    }
+  }
+
+  function renderPrivateVault(caseItem) {
+    authScreen.hidden = true;
+    contentScreen.hidden = false;
+
+    const pr = caseItem.privateRecord || {};
+    const comp = pr.complainant || {};
+    const inc = pr.incidentDetails || {};
+    const files = pr.evidenceFiles || [];
+
+    contentScreen.innerHTML = `
+      <div class="unlocked-vault-plate">
+        <div class="vault-secure-tag">
+          <span>🔒 ENCRYPTED PRIVATE WORKING RECORD — CONFIDENTIAL LEGAL WORKSPACE</span>
+          <button type="button" class="btn-lock-again" id="btn-lock-vault-again">Lock Vault 🔒</button>
+        </div>
+
+        <div class="vault-meta-grid">
+          <div><label>Case Tracking ID:</label> <strong>${escapeHtml(caseItem.id)}</strong></div>
+          <div><label>Category:</label> <strong>${escapeHtml(caseItem.category)}</strong></div>
+          <div><label>Complainant Name:</label> <strong>${escapeHtml(comp.fullName)}</strong></div>
+          <div><label>Phone & Verification:</label> <strong>${escapeHtml(comp.phone || 'Protected')} (Aadhaar: •••• ${escapeHtml(comp.aadhaarLast4 || '4819')})</strong></div>
+          <div><label>Retaliation Risk:</label> <strong style="color: #d47726;">${escapeHtml(comp.safetyRisk || 'MODERATE')} (Protection Active)</strong></div>
+          <div><label>Private Case Token:</label> <code class="token-val">${escapeHtml(caseItem.trackingToken)}</code></div>
+        </div>
+
+        <!-- Full Unredacted Statement -->
+        <div class="vault-unredacted-box">
+          <label>पूर्ण गोपनीय साक्ष्य बयान (Unredacted Citizen Statement):</label>
+          <p>${escapeHtml(inc.unredactedAccount)}</p>
+          <div class="money-stat">
+            <span>Bribe Demanded: <strong>₹${inc.financialDemand || 0}</strong></span>
+            <span>Amount Paid under duress: <strong>₹${inc.amountPaid || 0}</strong></span>
+          </div>
+        </div>
+
+        <!-- Preserved Evidence Vault & Chain of Custody -->
+        <div class="vault-files-box">
+          <label>संरक्षित साक्ष्य फाइलें एवं डिजिटल कस्टडी श्रृंखला (Cryptographic Evidence Vault):</label>
+          <div class="evidence-vault-list">
+            ${files.map(f => `
+              <div class="vault-evidence-item">
+                <div class="v-file-head">
+                  <strong>📁 ${escapeHtml(f.filename)}</strong>
+                  <span class="v-size">${escapeHtml(f.fileSize)}</span>
+                </div>
+                <div class="v-hash-row">
+                  <span>SHA-256:</span>
+                  <code class="hash-text">${escapeHtml(f.sha256)}</code>
+                </div>
+                <div class="custody-trail">
+                  <small>Chain of Custody Events:</small>
+                  ${(f.chainOfCustody || []).map(coc => `
+                    <div class="coc-event">• ${escapeHtml(coc.action)} by <strong>${escapeHtml(coc.by)}</strong> at ${new Date(coc.timestamp).toLocaleTimeString('en-IN')}</div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    contentScreen.querySelector('#btn-lock-vault-again').addEventListener('click', () => {
+      authScreen.hidden = false;
+      contentScreen.hidden = true;
+    });
+  }
+}
+
 

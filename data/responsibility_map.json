@@ -1,0 +1,46 @@
+[
+  {
+    "category": "Police Misconduct & Abuse of Power",
+    "issueTypes": ["Unlawful Detention", "Custodial Violence", "Extortion / Bribe Demand", "Refusal to Register FIR", "Abusive Language / Intimidation"],
+    "primaryInstitution": "State Police Complaints Authority (SPCA)",
+    "statutoryBasis": "Prakash Singh v. Union of India (2006) 8 SCC 1 & State Police Acts",
+    "remit": "Investigates allegations of serious misconduct against police officers of all ranks including extortion, illegal custody, and death or grievous hurt in police custody.",
+    "escalationTier": "District Police Complaints Authority (DPCA) ➔ State PCA ➔ High Court Writ Petition under Article 226",
+    "onlinePortal": "https://policecomplaints.gov.in",
+    "helpline": "100 / 112 / State Police Vigilance Helpline",
+    "requiredEvidence": ["Date, time, and precise location", "Officer badge number, name, or vehicle number", "Original audio/video recordings if safely captured", "Copy of written representation or postal delivery receipt"]
+  },
+  {
+    "category": "Government Corruption & Bribery",
+    "issueTypes": ["Bribe Demand for Statutory Certificates", "Tender Collusion", "Embezzlement of Public Funds", "Land Records / Revenue Extortion"],
+    "primaryInstitution": "Central Vigilance Commission (CVC) & State Lokayukta",
+    "statutoryBasis": "Prevention of Corruption Act, 1988 & Lokpal and Lokayuktas Act, 2013",
+    "remit": "Investigates corruption complaints against central/state public servants, organizes anti-corruption traps via ACB, and issues sanction for prosecution.",
+    "escalationTier": "District Anti-Corruption Bureau (ACB) ➔ State Lokayukta ➔ Lokpal of India",
+    "onlinePortal": "https://portal.cvc.gov.in",
+    "helpline": "1064 (Anti-Corruption Toll-Free Helpline)",
+    "requiredEvidence": ["Details of public servant demanding bribe", "Specific service or certificate withheld", "Documented demand (audio, message, written slip)", "Willingness to assist in formal trap procedure under magistrate supervision"]
+  },
+  {
+    "category": "Human Rights & Custodial Dignity",
+    "issueTypes": ["Custodial Torture", "Illegal Encroachment with Police Connivance", "Harassment of Women or Vulnerable Citizens", "Denial of Medical Care in Detention"],
+    "primaryInstitution": "National Human Rights Commission (NHRC) & State HRC",
+    "statutoryBasis": "Protection of Human Rights Act, 1993",
+    "remit": "Inquires suo motu or on petitions into violations of human rights or negligence in prevention of such violations by public servants.",
+    "escalationTier": "District Human Rights Court ➔ State Human Rights Commission ➔ NHRC New Delhi",
+    "onlinePortal": "https://nhrc.nic.in/complaints/how-to-file-complaints",
+    "helpline": "14433 (NHRC Citizen Care)",
+    "requiredEvidence": ["Affidavit detailing medical injuries or trauma", "Medical examination report (MLC) from government hospital", "Proof of representation to district magistrate or SP"]
+  },
+  {
+    "category": "Administrative Inaction & Public Grievances",
+    "issueTypes": ["Ration Card Withheld", "Pension Delay", "Municipal Road / Drainage Inaction", "RTI Denial"],
+    "primaryInstitution": "CPGRAMS (Centralised Public Grievance Redress and Monitoring System)",
+    "statutoryBasis": "DARPG Guidelines & Citizens' Charter",
+    "remit": "Centralized 24x7 web portal for citizens to lodge grievances against government ministries, departments, and state administrations.",
+    "escalationTier": "Department Grievance Officer ➔ Appellate Authority ➔ CPGRAMS Secretary",
+    "onlinePortal": "https://pgportal.gov.in",
+    "helpline": "1800-11-0031",
+    "requiredEvidence": ["Previous application number or acknowledgement slip", "Summary of non-response duration", "Specific grievance requested"]
+  }
+]

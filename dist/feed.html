@@ -65,6 +65,24 @@
             <span class="nav-label">जनपे (UPI) <small class="nav-label-sub">UPI एवं रूपे कार्ड</small></span>
           </button>
 
+          <!-- 6. ECI 100 Founding Electors & Candidates / संस्थापक (ECI) -->
+          <button type="button" class="nav-item" data-app-mode="ecicandidates">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+              <span class="badge-dot-live"></span>
+            </div>
+            <span class="nav-label">संस्थापक (ECI) <small class="nav-label-sub">100 Electors & Candidates</small></span>
+          </button>
+
+          <!-- 7. Citizen Accountability & Anti-Corruption / नागरिक जवाबदेही -->
+          <button type="button" class="nav-item" data-app-mode="accountability">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span class="badge-dot-live"></span>
+            </div>
+            <span class="nav-label">नागरिक जवाबदेही <small class="nav-label-sub">Police & Anti-Corruption</small></span>
+          </button>
+
           <!-- Explore -->
           <button type="button" class="nav-item" data-action="explore">
             <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -208,6 +226,22 @@
             <span class="mode-text">
               <span class="primary">जनपे</span>
               <span class="secondary">UPI & Card</span>
+            </span>
+          </button>
+
+          <button type="button" class="mode-tab-btn" data-target-mode="ecicandidates" role="tab" aria-selected="false">
+            <span class="mode-icon">🗳️</span>
+            <span class="mode-text">
+              <span class="primary">संस्थापक</span>
+              <span class="secondary">100 ECI</span>
+            </span>
+          </button>
+
+          <button type="button" class="mode-tab-btn" data-target-mode="accountability" role="tab" aria-selected="false">
+            <span class="mode-icon">⚖️</span>
+            <span class="mode-text">
+              <span class="primary">जवाबदेही</span>
+              <span class="secondary">Accountability</span>
             </span>
           </button>
         </div>
@@ -355,6 +389,351 @@
               <div class="skeleton-line mid"></div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 6: ECI 100-MEMBER CANDIDATES & FOUNDING ELECTORS PORTAL
+           ================================================================ -->
+      <section id="view-ecicandidates" class="app-view-container" hidden aria-label="ECI 100 Founding Electors & Candidates">
+        <div class="eci-portal-wrapper">
+
+          <!-- 1. Statutory Header & Progress Banner -->
+          <div class="eci-header-hero">
+            <div class="eci-hero-crest">
+              <img src="emblem.webp" alt="Ashoka Emblem" class="eci-hero-emblem-img">
+              <div>
+                <span class="eci-statutory-tag">⚖️ STATUTORY SECTION 29A RPA 1951 REGISTRATION</span>
+                <h2>भारतीय निर्वाचन आयोग · 100 संस्थापक मतदाता एवं उम्मीदवार पोर्टल</h2>
+                <p>Digital Onboarding, EPIC Verification & Ready-to-Print Statutory Affidavits for Nirvachan Sadan Submission</p>
+              </div>
+            </div>
+            <a href="/api/eci/export-dossier" download="eci-100-electors-dossier.json" class="btn-export-eci-dossier" title="Export Manifest for ECI PPRTMS">
+              <span>⬇️ Export ECI PPRTMS Manifest</span>
+            </a>
+          </div>
+
+          <!-- 2. Statutory Progress & Metric Cards -->
+          <div class="eci-progress-card">
+            <div class="eci-progress-top">
+              <div class="progress-info">
+                <span class="prog-label">संस्थापक मतदाता प्रगति · Founding Electors Verified Status</span>
+                <div class="prog-number-row">
+                  <span class="prog-current" id="eci-verified-count">6</span>
+                  <span class="prog-sep">/</span>
+                  <span class="prog-total">100 Electors</span>
+                  <span class="prog-badge" id="eci-readiness-badge">6% Ready</span>
+                </div>
+              </div>
+              <div class="eci-rules-summary">
+                <div class="rule-item">✓ 100 Individual Notarized Affidavits</div>
+                <div class="rule-item">✓ Section 29A(5) Constitutional Allegiance</div>
+                <div class="rule-item">✓ Zero Dual Party Membership Audit</div>
+              </div>
+            </div>
+            <div class="eci-progress-bar-track">
+              <div class="eci-progress-bar-fill" id="eci-progress-bar-fill" style="width: 6%;"></div>
+            </div>
+            <p class="eci-statutory-note">
+              <strong>Statutory Law:</strong> Under Section 29A(4) of the Representation of the People Act, 1951, the complete registration application must be presented to the Election Commission of India within <strong>strictly 30 days</strong> of the formal date of party formation.
+            </p>
+          </div>
+
+          <!-- 3. The 6 Non-Negotiable Documents Checklist Banner -->
+          <div class="eci-checklist-banner">
+            <div class="check-col">
+              <span class="c-num">1</span>
+              <div><strong>Notarized Affidavit</strong><small>Stamp Paper + Sworn Notary</small></div>
+            </div>
+            <div class="check-col">
+              <span class="c-num">2</span>
+              <div><strong>ERO Roll Extract / EPIC</strong><small>Certified AC, Part & Sl No.</small></div>
+            </div>
+            <div class="check-col">
+              <span class="c-num">3</span>
+              <div><strong>PAN Card Copy</strong><small>Self-attested identity proof</small></div>
+            </div>
+            <div class="check-col">
+              <span class="c-num">4</span>
+              <div><strong>Aadhaar / Address</strong><small>Permanent residence proof</small></div>
+            </div>
+            <div class="check-col">
+              <span class="c-num">5</span>
+              <div><strong>2 Passport Photos</strong><small>Signed on reverse</small></div>
+            </div>
+            <div class="check-col">
+              <span class="c-num">6</span>
+              <div><strong>Foundation Minutes</strong><small>Physical sign on register</small></div>
+            </div>
+          </div>
+
+          <!-- 4. Two-Column Layout: Registration Form + Enrolled Electors Ledger -->
+          <div class="eci-two-col-grid">
+            <!-- Left: Onboard Form -->
+            <div class="eci-form-panel">
+              <div class="panel-header">
+                <h3>+ संस्थापक मतदाता पंजीकरण · Enrol Founding Elector</h3>
+                <span class="panel-badge">Form PPR-1 Specimen</span>
+              </div>
+              <form id="eci-member-enrol-form" class="eci-form">
+                <div class="form-field">
+                  <label>मतदाता का पूरा नाम (Full Legal Name as per Voter ID): *</label>
+                  <input type="text" id="eci-name-input" placeholder="e.g. Ramesh Gurdev Singh" required>
+                </div>
+                <div class="form-field-row">
+                  <div class="form-field">
+                    <label>पिता / पति का नाम (Father / Spouse Name): *</label>
+                    <input type="text" id="eci-father-input" placeholder="e.g. Gurdev Singh" required>
+                  </div>
+                  <div class="form-field">
+                    <label>संबंध (Relationship):</label>
+                    <select id="eci-rel-select" class="pay-select">
+                      <option value="Father">Father (पिता)</option>
+                      <option value="Husband">Husband (पति)</option>
+                      <option value="Mother">Mother (माता)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field-row">
+                  <div class="form-field">
+                    <label>जन्म तिथि (Date of Birth):</label>
+                    <input type="date" id="eci-dob-input" value="1985-05-15">
+                  </div>
+                  <div class="form-field">
+                    <label>लिंग (Gender):</label>
+                    <select id="eci-gender-select" class="pay-select">
+                      <option value="Male">Male (पुरुष)</option>
+                      <option value="Female">Female (महिला)</option>
+                      <option value="Other">Other (अन्य)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field-row">
+                  <div class="form-field">
+                    <label>मतदाता पहचान पत्र संख्या (EPIC / Voter ID): *</label>
+                    <input type="text" id="eci-epic-input" placeholder="e.g. DL/04/042/948210" required>
+                  </div>
+                  <div class="form-field">
+                    <label>पैन संख्या (PAN Card No.):</label>
+                    <input type="text" id="eci-pan-input" placeholder="e.g. ABCDE1234F" maxlength="10">
+                  </div>
+                </div>
+                <div class="form-field-row">
+                  <div class="form-field">
+                    <label>राज्य / केंद्र शासित प्रदेश (State): *</label>
+                    <input type="text" id="eci-state-input" placeholder="e.g. NCT of Delhi or Maharashtra" required>
+                  </div>
+                  <div class="form-field">
+                    <label>विधानसभा क्षेत्र (Assembly Constituency): *</label>
+                    <input type="text" id="eci-ac-input" placeholder="e.g. 42 - Kasturba Nagar" required>
+                  </div>
+                </div>
+                <div class="form-field-row">
+                  <div class="form-field">
+                    <label>मतदाता सूची भाग संख्या (Part / Polling Station No.): *</label>
+                    <input type="number" id="eci-part-input" placeholder="e.g. 108" required>
+                  </div>
+                  <div class="form-field">
+                    <label>सूची क्रम संख्या (Serial No. in Electoral Roll): *</label>
+                    <input type="number" id="eci-sl-input" placeholder="e.g. 245" required>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label>स्थायी आवासीय पता (Full Permanent Address): *</label>
+                  <textarea id="eci-addr-input" rows="2" placeholder="House No, Street, Post Office, Police Station, District, State, PIN" required></textarea>
+                </div>
+                <div class="form-field-row">
+                  <div class="form-field">
+                    <label>मोबाइल नंबर (Mobile No.): *</label>
+                    <input type="tel" id="eci-mobile-input" placeholder="+91 98765 43210" required>
+                  </div>
+                  <div class="form-field">
+                    <label>दल में पद (Party Designation):</label>
+                    <select id="eci-desig-select" class="pay-select">
+                      <option value="Founding Elector">Founding Elector (संस्थापक मतदाता)</option>
+                      <option value="Executive Committee Member">Executive Committee Member (कार्यकारिणी सदस्य)</option>
+                      <option value="President">Party President (दल अध्यक्ष)</option>
+                      <option value="General Secretary">General Secretary (महासचिव)</option>
+                      <option value="Treasurer">Treasurer (कोषाध्यक्ष)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="eci-declaration-box">
+                  <input type="checkbox" id="eci-decl-check" checked required>
+                  <label for="eci-decl-check">I solemnly declare that the deponent is a registered elector and <strong>is NOT a member of any other registered political party</strong> under Section 29A RPA 1951.</label>
+                </div>
+
+                <button type="submit" class="btn-enrol-elector" id="btn-submit-elector">
+                  <span>Enrol Founding Elector & Generate Notarized Affidavit ⚡</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Right: Registered Electors List -->
+            <div class="eci-ledger-panel">
+              <div class="panel-header">
+                <h3>संस्थापक सदस्य पंजी · Verified Electors Registry</h3>
+                <span class="count-tag" id="eci-ledger-count">6 Enrolled</span>
+              </div>
+              <div class="eci-members-list" id="eci-members-list-container">
+                <!-- Rendered dynamically by feed.js -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 7: CITIZEN ACCOUNTABILITY & POLICE ABUSE / CORRUPTION ENGINE
+           ================================================================ -->
+      <section id="view-accountability" class="app-view-container" hidden aria-label="Citizen Accountability & Anti-Corruption Engine">
+        <div class="accountability-wrapper">
+
+          <!-- 1. Hero Header -->
+          <div class="ac-hero">
+            <div class="ac-hero-copy">
+              <span class="ac-shield-badge">⚖️ DUAL-RECORD INTEGRITY VAULT</span>
+              <h2>नागरिक जवाबदेही एवं संस्थागत निगरानी तंत्र</h2>
+              <p>Preserve untampered evidence, protect complainant privacy, route to statutory oversight bodies, and track verified outcomes on police misconduct and bribery.</p>
+            </div>
+            <div class="ac-actions-hero">
+              <button type="button" class="btn-new-case" id="btn-open-new-case-modal">
+                <span>+ File New Accountability Report 🔒</span>
+              </button>
+              <button type="button" class="btn-unlock-private" id="btn-open-private-vault-modal">
+                <span>🔑 Open Private Working Vault</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Dual-Record Navigation Tabs -->
+          <div class="ac-subtabs-row">
+            <button type="button" class="ac-tab-btn active" data-ac-view="public-dossiers">
+              <span>🌐 सार्वजनिक समीक्षा विवरण (Public Reviewed Dossiers)</span>
+            </button>
+            <button type="button" class="ac-tab-btn" data-ac-view="intake-form">
+              <span>📝 रिपोर्ट एवं साक्ष्य दर्ज करें (New Intake & Preserver)</span>
+            </button>
+            <button type="button" class="ac-tab-btn" data-ac-view="responsibility-map">
+              <span>🏛️ संस्थागत दायित्व मार्गदर्शिका (Statutory Routing Map)</span>
+            </button>
+          </div>
+
+          <!-- 3. Sub-View: Public Dossiers -->
+          <div class="ac-view-pane" id="ac-pane-public">
+            <div class="pane-headline">
+              <div>
+                <h3>सार्वजनिक पारदर्शिता समीक्षा अभिलेख · Reviewed Cases</h3>
+                <p>Anonymized accounts with cryptographically hashed evidence timelines and verified institutional responses.</p>
+              </div>
+              <span class="pane-security-tag">DPDP Act 2023 & Prakash Singh Compliant</span>
+            </div>
+            <div class="public-dossiers-list" id="public-dossiers-container">
+              <!-- Rendered dynamically by feed.js -->
+            </div>
+          </div>
+
+          <!-- 4. Sub-View: New Case Intake Form -->
+          <div class="ac-view-pane" id="ac-pane-intake" hidden>
+            <div class="intake-form-card">
+              <div class="intake-form-header">
+                <h3>📝 नागरिक साक्ष्य एवं शिकायत पंजीकरण · Encrypted Incident Intake</h3>
+                <p>Every file uploaded is immediately hashed with SHA-256 for chain of custody. You retain 100% control over disclosure choices.</p>
+              </div>
+              <form id="ac-case-intake-form" class="ac-intake-form">
+                <div class="form-field-row">
+                  <div class="form-field">
+                    <label>शिकायत श्रेणी (Category): *</label>
+                    <select id="case-cat-select" class="pay-select" required>
+                      <option value="Police Misconduct & Extortion">Police Misconduct & Extortion (पुलिस दुर्व्यवहार एवं अवैध वसूली)</option>
+                      <option value="Civic Corruption & Bribery">Civic Corruption & Bribery (भ्रष्टाचार एवं रिश्वत मांग)</option>
+                      <option value="Human Rights & Custodial Dignity">Human Rights & Custodial Dignity (मानवाधिकार हनन)</option>
+                      <option value="Administrative Inaction">Administrative Inaction (प्रशासनिक लापरवाही)</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label>घटना का स्थान / थाना (Location / Police Station): *</label>
+                    <input type="text" id="case-location-input" placeholder="e.g. Swargate Police Station, Pune" required>
+                  </div>
+                </div>
+
+                <div class="form-field-row">
+                  <div class="form-field">
+                    <label>संबंधित अधिकारी का नाम / पद (Officer Name / Rank):</label>
+                    <input type="text" id="case-officer-input" placeholder="e.g. SI V. D. Shinde">
+                  </div>
+                  <div class="form-field">
+                    <label>बैज संख्या / वाहन संख्या (Badge No. / Vehicle No.):</label>
+                    <input type="text" id="case-badge-input" placeholder="e.g. MH-PN-4912">
+                  </div>
+                </div>
+
+                <div class="form-field-row">
+                  <div class="form-field">
+                    <label>मांगी गई अवैध राशि (Bribe Demanded in ₹):</label>
+                    <input type="number" id="case-demand-input" placeholder="5000">
+                  </div>
+                  <div class="form-field">
+                    <label>मजबूरी में दी गई राशि (Amount Paid under duress in ₹):</label>
+                    <input type="number" id="case-paid-input" placeholder="0">
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label>विस्तृत घटना विवरण (Detailed Incident Statement - Confidential Working Record): *</label>
+                  <textarea id="case-statement-input" rows="4" placeholder="Describe chronologically what occurred, words spoken, threats issued, and witnesses present…" required></textarea>
+                </div>
+
+                <!-- Evidence Preserver & SHA-256 Hasher -->
+                <div class="evidence-preserver-box">
+                  <div class="ev-head">
+                    <span class="ev-icon">🛡️</span>
+                    <div>
+                      <strong>Cryptographic Evidence Preservation (SHA-256 Vault)</strong>
+                      <small>Attach audio recordings, video clips, or notice copies. Files are fingerprinted upon receipt.</small>
+                    </div>
+                  </div>
+                  <div class="ev-upload-row">
+                    <input type="text" id="case-ev-filename" placeholder="e.g. audio_recording_oct18.m4a" class="ev-file-input">
+                    <button type="button" class="btn-add-evidence-chip" id="btn-add-evidence-demo">+ Add Preserved File</button>
+                  </div>
+                  <div class="evidence-chips-list" id="evidence-chips-container"></div>
+                </div>
+
+                <!-- Complainant Privacy Choices -->
+                <div class="case-privacy-consent-box">
+                  <div class="consent-row">
+                    <input type="checkbox" id="case-protect-check" checked>
+                    <label for="case-protect-check"><strong>Retaliation Protection:</strong> Keep my personal identity, phone number, and residential address in the private working vault only.</label>
+                  </div>
+                  <div class="consent-row">
+                    <input type="checkbox" id="case-public-request-check" checked>
+                    <label for="case-public-request-check"><strong>Public Accountability Request:</strong> Authorize JanVaani legal cell to prepare a reviewed, redacted public dossier after verification.</label>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-submit-case-intake" id="btn-submit-case">
+                  <span>Preserve in JanVaani Integrity Vault &amp; Generate Case Token 🔒</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- 5. Sub-View: Statutory Responsibility Routing Map -->
+          <div class="ac-view-pane" id="ac-pane-map" hidden>
+            <div class="pane-headline">
+              <div>
+                <h3>संस्थागत दायित्व मार्गदर्शिका · "Who Can Act?"</h3>
+                <p>Direct statutory routes, legal jurisdictions, and escalation ladders across Indian constitutional oversight bodies.</p>
+              </div>
+            </div>
+            <div class="responsibility-map-grid" id="responsibility-map-container">
+              <!-- Rendered dynamically by feed.js -->
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -1855,6 +2234,50 @@
     </div>
   </dialog>
 
+  <!-- 8. ECI Printable Notarized Affidavit Modal -->
+  <dialog id="eci-affidavit-modal" class="x-modal">
+    <div class="modal-box affidavit-box">
+      <div class="modal-header">
+        <button type="button" id="close-affidavit-modal" class="modal-close">×</button>
+        <span class="modal-title">📜 भारतीय निर्वाचन आयोग धारा 29A विधिक शपथ पत्र (Print Preview)</span>
+      </div>
+      <div class="modal-body">
+        <div class="affidavit-toolbar">
+          <span class="stamp-hint">ℹ️ To be printed on Non-Judicial Stamp Paper (Prescribed State Denomination)</span>
+          <button type="button" class="btn-print-affidavit" id="btn-print-affidavit-action">🖨️ Print Affidavit</button>
+        </div>
+        <pre class="affidavit-text-plate" id="affidavit-modal-text"></pre>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 9. Citizen Accountability Private Working Record Vault Modal -->
+  <dialog id="accountability-private-modal" class="x-modal">
+    <div class="modal-box private-vault-box">
+      <div class="modal-header">
+        <button type="button" id="close-private-modal" class="modal-close">×</button>
+        <span class="modal-title">🔒 निजी कार्य-अभिलेख वॉल्ट · Private Working Vault</span>
+      </div>
+      <div class="modal-body">
+        <div id="private-vault-auth-screen">
+          <p class="vault-auth-prompt">Enter your Case Tracking Token (issued during case intake) or sign in with your verified elector credentials to view unredacted evidence and legal follow-up logs:</p>
+          <div class="token-input-row">
+            <input type="text" id="vault-token-input" placeholder="e.g. TOK_SEC_842918420194 or CASE-2026-0842">
+            <button type="button" class="btn-unlock-vault" id="btn-unlock-vault-action">Unlock Vault 🔓</button>
+          </div>
+          <div class="quick-tokens-demo">
+            <span>⚡ Demo Case Access Shortcuts:</span>
+            <button type="button" class="token-chip" data-token="TOK_SEC_842918420194" data-case="CASE-2026-0842">View Swargate Police Extortion Case (Patil)</button>
+            <button type="button" class="token-chip" data-token="TOK_SEC_901928401924" data-case="CASE-2026-0843">View Municipal Bribery Case (Joshi)</button>
+          </div>
+        </div>
+        <div id="private-vault-content-screen" hidden>
+          <!-- Populated dynamically by feed.js -->
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Toast Notification Bar -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
@@ -1880,6 +2303,14 @@
     <button type="button" class="mob-nav-btn" data-app-mode="bharatpay" title="जनपे">
       <span class="mob-icon">⚡</span>
       <span class="mob-label">जनपे</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-app-mode="ecicandidates" title="संस्थापक">
+      <span class="mob-icon">🗳️</span>
+      <span class="mob-label">संस्थापक</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-app-mode="accountability" title="जवाबदेही">
+      <span class="mob-icon">⚖️</span>
+      <span class="mob-label">जवाबदेही</span>
     </button>
   </nav>
 

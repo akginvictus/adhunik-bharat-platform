@@ -1,0 +1,304 @@
+[
+  {
+    "id": "CASE-2026-0846",
+    "trackingToken": "TOK_SEC_17923713636343881",
+    "category": "Police Misconduct & Extortion",
+    "subcategory": "Bribe Demand for Passport Verification",
+    "currentState": "RECEIVED",
+    "timeline": [
+      {
+        "state": "RECEIVED",
+        "timestamp": "2026-10-19T00:56:03.634Z",
+        "note": "Citizen case intake recorded. 1 evidence file(s) hashed with SHA-256 and preserved in custody vault."
+      }
+    ],
+    "privateRecord": {
+      "complainant": {
+        "fullName": "Anonymous / Confidential Elector",
+        "phone": "",
+        "aadhaarLast4": "",
+        "residence": "India",
+        "safetyRisk": "MODERATE",
+        "retaliationProtectionRequested": true
+      },
+      "allegedOffenders": [
+        {
+          "name": "Constable Patil",
+          "designation": "Officer on Duty",
+          "station": "Kothrud Police Station",
+          "badgeNumber": "Not Disclosed"
+        }
+      ],
+      "incidentDetails": {
+        "datetime": "2026-10-19T00:56:03.634Z",
+        "location": "Pune, Maharashtra",
+        "unredactedAccount": "Police officer demanded ₹1,000 cash for passport police verification at the station, stating clearance would be marked adverse otherwise.",
+        "financialDemand": 1000,
+        "amountPaid": 0
+      },
+      "evidenceFiles": [
+        {
+          "fileId": "EV-846-A",
+          "filename": "station_visit_audio.m4a",
+          "fileSize": "2.1 MB",
+          "sha256": "b119c66bb8e2ac5616234b73d4824e11388708132b69717f8b9428f3aaf3fe24",
+          "uploadedAt": "2026-10-19T00:56:03.634Z",
+          "mimeType": "audio/mp4",
+          "chainOfCustody": [
+            {
+              "action": "UPLOADED_RAW",
+              "by": "Citizen (Encrypted Intake)",
+              "timestamp": "2026-10-19T00:56:03.634Z"
+            },
+            {
+              "action": "SHA256_HASHED",
+              "by": "JanVaani Integrity Vault",
+              "timestamp": "2026-10-19T00:56:03.634Z"
+            }
+          ]
+        }
+      ]
+    },
+    "publicDossier": {
+      "title": "Police Misconduct & Extortion Report (Pune, Maharashtra)",
+      "district": "Pune, Maharashtra",
+      "incidentDate": "Oct 2026",
+      "redactedAccount": "Police officer demanded ₹1,000 cash for passport police verification at the station, stating clearance would be marked adverse otherwise.… [Sensitive identifiers redacted for complainant safety]",
+      "evidenceStandardsSummary": {
+        "filesPreserved": 1,
+        "cryptographicHashVerified": true,
+        "originalCustodyIntact": true,
+        "observationsVsAllegationsSeparated": true
+      },
+      "institutionalAction": {
+        "authority": "State Police Complaints Authority / Vigilance",
+        "officialRef": "Awaiting Diary Registration",
+        "actionTaken": "Case intake verified by JanVaani legal cell; statutory petition preparation in progress.",
+        "verifiedResolution": "IN_PREPARATION"
+      }
+    }
+  },
+  {
+    "id": "CASE-2026-0842",
+    "trackingToken": "TOK_SEC_842918420194",
+    "category": "Police Misconduct & Extortion",
+    "subcategory": "Demand for Illegal Gratification / Threat of False FIR",
+    "currentState": "RESPONSE_RECEIVED",
+    "timeline": [
+      {
+        "state": "RECEIVED",
+        "timestamp": "2026-10-12T14:20:00Z",
+        "note": "Citizen report received via JanVaani encrypted intake. 2 video recordings and 1 audio transcript preserved."
+      },
+      {
+        "state": "REVIEWED",
+        "timestamp": "2026-10-13T10:15:00Z",
+        "note": "Independent legal reviewer verified timestamps and file SHA-256 checksums. Redaction of citizen family identity completed."
+      },
+      {
+        "state": "PREPARED",
+        "timestamp": "2026-10-14T11:00:00Z",
+        "note": "Formal statutory memorandum drafted under Section 166A IPC / Police Complaints Authority rules."
+      },
+      {
+        "state": "SUBMITTED",
+        "timestamp": "2026-10-15T09:30:00Z",
+        "note": "Formal complaint dispatched to State Police Complaints Authority (SPCA) & Vigilance Directorate via registered speed post."
+      },
+      {
+        "state": "ACKNOWLEDGED",
+        "timestamp": "2026-10-16T16:45:00Z",
+        "note": "SPCA issued formal diary acknowledgement: SPCA/MAH/2026/G-8419."
+      },
+      {
+        "state": "RESPONSE_RECEIVED",
+        "timestamp": "2026-10-18T12:00:00Z",
+        "note": "Superintendent of Police (Vigilance) initiated preliminary inquiry. Sub-Inspector transferred out of police station pending investigation."
+      }
+    ],
+    "privateRecord": {
+      "complainant": {
+        "fullName": "Rajesh Madhav Patil",
+        "phone": "+91 98224 81920",
+        "aadhaarLast4": "4819",
+        "residence": "Kothrud, Pune, Maharashtra",
+        "safetyRisk": "MODERATE",
+        "retaliationProtectionRequested": true
+      },
+      "allegedOffenders": [
+        {
+          "name": "SI V. D. Shinde",
+          "designation": "Sub-Inspector",
+          "station": "Swargate Police Station, Pune City",
+          "badgeNumber": "MH-PN-4912"
+        }
+      ],
+      "incidentDetails": {
+        "datetime": "2026-10-11T21:30:00Z",
+        "location": "Near Swargate Flyover, Pune",
+        "unredactedAccount": "Vehicle was stopped during routine night check. All documents including insurance and PUC were valid on DigiLocker. Officer demanded ₹5,000 cash alleging tinted film violation despite vehicle glass being factory stock. Upon refusal, officer seized vehicle keys, used abusive verbal threats, and threatened to register non-bailable FIR for obstructing public servant. Citizen recorded 2m 45s audio and 1m 10s video of officer counting seized cash.",
+        "financialDemand": 5000,
+        "amountPaid": 2000
+      },
+      "evidenceFiles": [
+        {
+          "fileId": "EV-0842-A",
+          "filename": "night_check_audio_raw.m4a",
+          "fileSize": "3.8 MB",
+          "sha256": "4a5e2f7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f",
+          "uploadedAt": "2026-10-12T14:22:10Z",
+          "mimeType": "audio/mp4",
+          "chainOfCustody": [
+            {
+              "action": "UPLOADED_RAW",
+              "by": "Citizen",
+              "timestamp": "2026-10-12T14:22:10Z"
+            },
+            {
+              "action": "SHA256_HASHED",
+              "by": "System Vault",
+              "timestamp": "2026-10-12T14:22:11Z"
+            },
+            {
+              "action": "VERIFIED_UNTOUCHED",
+              "by": "Reviewer Legal Cell",
+              "timestamp": "2026-10-13T10:18:00Z"
+            }
+          ]
+        },
+        {
+          "fileId": "EV-0842-B",
+          "filename": "officer_badge_photo.jpg",
+          "fileSize": "2.4 MB",
+          "sha256": "7c8b9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c",
+          "uploadedAt": "2026-10-12T14:23:45Z",
+          "mimeType": "image/jpeg",
+          "chainOfCustody": [
+            {
+              "action": "UPLOADED_RAW",
+              "by": "Citizen",
+              "timestamp": "2026-10-12T14:23:45Z"
+            },
+            {
+              "action": "SHA256_HASHED",
+              "by": "System Vault",
+              "timestamp": "2026-10-12T14:23:46Z"
+            }
+          ]
+        }
+      ]
+    },
+    "publicDossier": {
+      "title": "Unlawful Cash Demand & Threat of False Prosecution during Traffic Check",
+      "district": "Pune, Maharashtra",
+      "incidentDate": "October 2026",
+      "redactedAccount": "A citizen's vehicle was stopped during night checks in Pune City. Despite valid digital documentation, a police officer demanded ₹5,000 cash under threat of impoundment and registration of non-bailable offences. Citizen complied under duress by handing over ₹2,000 and documented the badge number, audio, and physical location.",
+      "evidenceStandardsSummary": {
+        "filesPreserved": 2,
+        "cryptographicHashVerified": true,
+        "originalCustodyIntact": true,
+        "observationsVsAllegationsSeparated": true
+      },
+      "institutionalAction": {
+        "authority": "Maharashtra State Police Complaints Authority & Vigilance",
+        "officialRef": "SPCA/MAH/2026/G-8419",
+        "actionTaken": "Preliminary enquiry ordered; concerned sub-inspector placed under administrative transfer pending inquiry.",
+        "verifiedResolution": "IN_PROGRESS_MONITORED"
+      }
+    }
+  },
+  {
+    "id": "CASE-2026-0843",
+    "trackingToken": "TOK_SEC_901928401924",
+    "category": "Civic Corruption & Bribery",
+    "subcategory": "Municipal Certificate Extortion",
+    "currentState": "SUBMITTED",
+    "timeline": [
+      {
+        "state": "RECEIVED",
+        "timestamp": "2026-10-14T09:10:00Z",
+        "note": "Report filed regarding building completion certificate extortion."
+      },
+      {
+        "state": "REVIEWED",
+        "timestamp": "2026-10-14T14:00:00Z",
+        "note": "Reviewer confirmed payment demand slip and WhatsApp audio messages."
+      },
+      {
+        "state": "PREPARED",
+        "timestamp": "2026-10-15T16:30:00Z",
+        "note": "Statutory petition prepared for Anti-Corruption Bureau (ACB)."
+      },
+      {
+        "state": "SUBMITTED",
+        "timestamp": "2026-10-16T11:00:00Z",
+        "note": "Petition filed with state Lokayukta / Anti-Corruption Bureau."
+      }
+    ],
+    "privateRecord": {
+      "complainant": {
+        "fullName": "Kavita S. Joshi",
+        "phone": "+91 98450 12903",
+        "aadhaarLast4": "9021",
+        "residence": "Viman Nagar, Pune, Maharashtra",
+        "safetyRisk": "LOW",
+        "retaliationProtectionRequested": true
+      },
+      "allegedOffenders": [
+        {
+          "name": "Junior Engineer (Building Permissions)",
+          "designation": "JE Town Planning",
+          "station": "Municipal Corporation Ward Office",
+          "badgeNumber": "PMC-TP-812"
+        }
+      ],
+      "incidentDetails": {
+        "datetime": "2026-10-13T11:00:00Z",
+        "location": "Municipal Corporation Ward Office",
+        "unredactedAccount": "Application for residential occupancy certificate pending for 90 days despite full architectural compliance. Officer demanded ₹25,000 'processing facilitation' in cash, stating file would remain held indefinitely otherwise.",
+        "financialDemand": 25000,
+        "amountPaid": 0
+      },
+      "evidenceFiles": [
+        {
+          "fileId": "EV-0843-A",
+          "filename": "whatsapp_demand_audio.ogg",
+          "fileSize": "1.2 MB",
+          "sha256": "9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c",
+          "uploadedAt": "2026-10-14T09:15:00Z",
+          "mimeType": "audio/ogg",
+          "chainOfCustody": [
+            {
+              "action": "UPLOADED_RAW",
+              "by": "Citizen",
+              "timestamp": "2026-10-14T09:15:00Z"
+            },
+            {
+              "action": "SHA256_HASHED",
+              "by": "System Vault",
+              "timestamp": "2026-10-14T09:15:01Z"
+            }
+          ]
+        }
+      ]
+    },
+    "publicDossier": {
+      "title": "Bribe Solicitation for Mandatory Building Occupancy Certificate",
+      "district": "Pune, Maharashtra",
+      "incidentDate": "October 2026",
+      "redactedAccount": "A residential property owner was subjected to persistent bribe demands of ₹25,000 for standard occupancy clearance that was already fully compliant. Citizen refused payment and preserved time-stamped communication logs.",
+      "evidenceStandardsSummary": {
+        "filesPreserved": 1,
+        "cryptographicHashVerified": true,
+        "originalCustodyIntact": true,
+        "observationsVsAllegationsSeparated": true
+      },
+      "institutionalAction": {
+        "authority": "State Lokayukta & Vigilance Cell",
+        "officialRef": "LOK/MAH/2026/P-3091",
+        "actionTaken": "Notice issued to Municipal Ward Executive Engineer for production of file records within 14 days.",
+        "verifiedResolution": "STATUTORY_NOTICE_ISSUED"
+      }
+    }
+  }
+]

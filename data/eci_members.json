@@ -1,0 +1,401 @@
+{
+  "targetCount": 100,
+  "statutoryBasis": "Section 29A, Representation of the People Act, 1951",
+  "portalName": "PPRTMS - Political Parties Registration Tracking Management System",
+  "members": [
+    {
+      "id": "ECI_MBR_001",
+      "fullName": "Arvind Sen",
+      "fatherOrSpouseName": "Late Dr. K. N. Sen",
+      "relationship": "Father",
+      "dob": "1988-08-15",
+      "age": 38,
+      "gender": "Male",
+      "epicNumber": "DL/04/042/948210",
+      "state": "NCT of Delhi",
+      "assemblyConstituencyNumber": 42,
+      "assemblyConstituencyName": "Kasturba Nagar",
+      "parliamentaryConstituency": "New Delhi",
+      "partNumber": 108,
+      "serialNumber": 245,
+      "permanentAddress": {
+        "houseNo": "D-42, Second Floor",
+        "street": "Defence Colony",
+        "cityVillage": "New Delhi",
+        "postOffice": "Defence Colony SO",
+        "policeStation": "Defence Colony",
+        "district": "South Delhi",
+        "state": "Delhi",
+        "pincode": "110024"
+      },
+      "panNumber": "ABCDE1234F",
+      "mobile": "+91 98765 43210",
+      "email": "arvind.sen@janvaani.in",
+      "designation": "Party President & Founding Elector",
+      "isExecutiveCommitteeMember": true,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. R. K. Sharma",
+          "notaryRegNo": "DEL/10482/2020",
+          "stampPaperSerial": "IN-DL9842104812G",
+          "swornDate": "2026-10-12",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-10T10:00:00Z"
+    },
+    {
+      "id": "ECI_MBR_002",
+      "fullName": "Sunita Vijay Deshmukh",
+      "fatherOrSpouseName": "Vijay R. Deshmukh",
+      "relationship": "Husband",
+      "dob": "1982-04-22",
+      "age": 44,
+      "gender": "Female",
+      "epicNumber": "MH/34/204/819234",
+      "state": "Maharashtra",
+      "assemblyConstituencyNumber": 204,
+      "assemblyConstituencyName": "Shivajinagar",
+      "parliamentaryConstituency": "Pune",
+      "partNumber": 84,
+      "serialNumber": 512,
+      "permanentAddress": {
+        "houseNo": "B-12, Swapnasheel Apts",
+        "street": "Ghole Road, Shivajinagar",
+        "cityVillage": "Pune",
+        "postOffice": "Shivajinagar SO",
+        "policeStation": "Shivajinagar",
+        "district": "Pune",
+        "state": "Maharashtra",
+        "pincode": "411005"
+      },
+      "panNumber": "ASDPD8921K",
+      "mobile": "+91 98220 54321",
+      "email": "dr.sunita.deshmukh@gmail.com",
+      "designation": "General Secretary (Policy & Ethics)",
+      "isExecutiveCommitteeMember": true,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. S. P. Kulkarni",
+          "notaryRegNo": "MAH/8921/2018",
+          "stampPaperSerial": "IN-MH4820194821H",
+          "swornDate": "2026-10-14",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-10T10:15:00Z"
+    },
+    {
+      "id": "ECI_MBR_003",
+      "fullName": "Ramesh Gurdev Singh",
+      "fatherOrSpouseName": "Gurdev Singh",
+      "relationship": "Father",
+      "dob": "1975-11-03",
+      "age": 51,
+      "gender": "Male",
+      "epicNumber": "PB/09/064/104928",
+      "state": "Punjab",
+      "assemblyConstituencyNumber": 64,
+      "assemblyConstituencyName": "Ludhiana West",
+      "parliamentaryConstituency": "Ludhiana",
+      "partNumber": 62,
+      "serialNumber": 189,
+      "permanentAddress": {
+        "houseNo": "Haveli No. 8, VPO Gill",
+        "street": "Malerkotla Road",
+        "cityVillage": "Gill",
+        "postOffice": "Gill SO",
+        "policeStation": "Sadar Ludhiana",
+        "district": "Ludhiana",
+        "state": "Punjab",
+        "pincode": "141116"
+      },
+      "panNumber": "BTYPS4821N",
+      "mobile": "+91 98141 87654",
+      "email": "ramesh.singh.kisan@gmail.com",
+      "designation": "Founding Member (Annadata & Rural Economy)",
+      "isExecutiveCommitteeMember": true,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. Harpreet Sandhu",
+          "notaryRegNo": "PB/4021/2019",
+          "stampPaperSerial": "IN-PB820194821A",
+          "swornDate": "2026-10-15",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-10T10:30:00Z"
+    },
+    {
+      "id": "ECI_MBR_004",
+      "fullName": "Meera Venkatraman",
+      "fatherOrSpouseName": "T. S. Venkatraman",
+      "relationship": "Father",
+      "dob": "1994-07-19",
+      "age": 32,
+      "gender": "Female",
+      "epicNumber": "KA/12/160/482019",
+      "state": "Karnataka",
+      "assemblyConstituencyNumber": 160,
+      "assemblyConstituencyName": "Sarvagnanagar",
+      "parliamentaryConstituency": "Bangalore Central",
+      "partNumber": 142,
+      "serialNumber": 380,
+      "permanentAddress": {
+        "houseNo": "402, Kaveri Heights",
+        "street": "100 Feet Road, Indiranagar",
+        "cityVillage": "Bengaluru",
+        "postOffice": "Indiranagar SO",
+        "policeStation": "Indiranagar",
+        "district": "Bengaluru Urban",
+        "state": "Karnataka",
+        "pincode": "560038"
+      },
+      "panNumber": "CMKPV3910M",
+      "mobile": "+91 99001 23456",
+      "email": "meera.venkat@techgov.org",
+      "designation": "Founding Member (Youth & Digital Public Infrastructure)",
+      "isExecutiveCommitteeMember": true,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. K. N. Murthy",
+          "notaryRegNo": "KAR/1092/2016",
+          "stampPaperSerial": "IN-KA904821048B",
+          "swornDate": "2026-10-16",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-10T11:00:00Z"
+    },
+    {
+      "id": "ECI_MBR_005",
+      "fullName": "Prof. Alok Nath Mukherjee",
+      "fatherOrSpouseName": "Late B. N. Mukherjee",
+      "relationship": "Father",
+      "dob": "1954-03-10",
+      "age": 72,
+      "gender": "Male",
+      "epicNumber": "WB/21/162/904812",
+      "state": "West Bengal",
+      "assemblyConstituencyNumber": 162,
+      "assemblyConstituencyName": "Chowrangee",
+      "parliamentaryConstituency": "Kolkata South",
+      "partNumber": 95,
+      "serialNumber": 142,
+      "permanentAddress": {
+        "houseNo": "14/2A, Southern Avenue",
+        "street": "Lake Market Area",
+        "cityVillage": "Kolkata",
+        "postOffice": "Sarat Bose Road SO",
+        "policeStation": "Tollygunge",
+        "district": "Kolkata",
+        "state": "West Bengal",
+        "pincode": "700029"
+      },
+      "panNumber": "ANMPM4012P",
+      "mobile": "+91 98300 76543",
+      "email": "alok.mukherjee@seniorcouncil.in",
+      "designation": "Founding Member (Senior Citizens as National Assets Pillar)",
+      "isExecutiveCommitteeMember": true,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. Subir Ganguly",
+          "notaryRegNo": "WB/5012/2014",
+          "stampPaperSerial": "IN-WB10294821C",
+          "swornDate": "2026-10-16",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "bc6b84000c01a2404e3ab82ee6899ff5a43292419cff74b125f4625514f7b605",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-10T11:30:00Z"
+    },
+    {
+      "id": "ECI_MBR_006",
+      "fullName": "Kavita S. Joshi",
+      "fatherOrSpouseName": "Suresh Joshi",
+      "relationship": "Father",
+      "dob": "1991-06-12",
+      "age": 35,
+      "gender": "Female",
+      "epicNumber": "MH/34/205/309124",
+      "state": "Maharashtra",
+      "assemblyConstituencyNumber": 205,
+      "assemblyConstituencyName": "Kothrud",
+      "parliamentaryConstituency": "Pune",
+      "partNumber": 112,
+      "serialNumber": 420,
+      "permanentAddress": {
+        "houseNo": "Flat 302, Sai Vihar",
+        "street": "Paud Road, Kothrud",
+        "cityVillage": "Pune",
+        "postOffice": "Kothrud SO",
+        "policeStation": "Kothrud",
+        "district": "Pune",
+        "state": "Maharashtra",
+        "pincode": "411038"
+      },
+      "panNumber": "JKLPK4019Q",
+      "mobile": "+91 98230 11223",
+      "email": "kavita.joshi@pune.org",
+      "designation": "Founding Elector",
+      "isExecutiveCommitteeMember": false,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": false,
+          "verified": false
+        },
+        "electoralRollExtract": {
+          "submitted": false,
+          "verified": false
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": false
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-19T00:55:53.628Z"
+        }
+      },
+      "affidavitSha256": "32cacd5d3e23929ec486b42620fa574b1a51d4ec26117766f1f13f55bc18691e",
+      "verificationStatus": "DOCUMENTS_SUBMITTED",
+      "enrolledAt": "2026-10-19T00:55:53.629Z"
+    }
+  ],
+  "registeredCount": 6,
+  "verifiedCount": 5,
+  "pendingTarget": 94
+}
