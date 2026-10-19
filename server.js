@@ -28,6 +28,10 @@ const RESPONSIBILITY_MAP_FILE = path.join(DATA_DIR, 'responsibility_map.json');
 const NEWS_MEDIA_FILE = path.join(DATA_DIR, 'news_media.json');
 const TEAM_ADMINS_FILE = path.join(DATA_DIR, 'team_admins.json');
 const AUDIT_LOGS_FILE = path.join(DATA_DIR, 'audit_logs.json');
+const MEMBERSHIP_OPENINGS_FILE = path.join(DATA_DIR, 'membership_openings.json');
+const ADULT_APPLICATIONS_FILE = path.join(DATA_DIR, 'adult_applications.json');
+const YOUTH_LEARNERS_FILE = path.join(DATA_DIR, 'youth_learners.json');
+const CIVIC_LEARNING_MODULES_FILE = path.join(DATA_DIR, 'civic_learning_modules.json');
 
 // --- Seed Data for Opinions ---
 const SEED_OPINIONS = [
@@ -829,6 +833,58 @@ function recordAuditLog(actor, role, action, target, details, ip = '127.0.0.1 (L
   if (logs.length > 250) logs.pop();
   fs.writeFileSync(AUDIT_LOGS_FILE, JSON.stringify(logs, null, 2));
   return entry;
+}
+
+function getMembershipOpenings() {
+  if (fs.existsSync(MEMBERSHIP_OPENINGS_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(MEMBERSHIP_OPENINGS_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading membership_openings file:", e);
+    }
+  }
+  return { progressionLadder: [], publishedRules: {}, currentOpenings: [], completedRounds: [] };
+}
+
+function getAdultApplications() {
+  if (fs.existsSync(ADULT_APPLICATIONS_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(ADULT_APPLICATIONS_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading adult_applications file:", e);
+    }
+  }
+  return [];
+}
+
+function saveAdultApplications(data) {
+  fs.writeFileSync(ADULT_APPLICATIONS_FILE, JSON.stringify(data, null, 2));
+}
+
+function getYouthLearners() {
+  if (fs.existsSync(YOUTH_LEARNERS_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(YOUTH_LEARNERS_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading youth_learners file:", e);
+    }
+  }
+  return [];
+}
+
+function saveYouthLearners(data) {
+  fs.writeFileSync(YOUTH_LEARNERS_FILE, JSON.stringify(data, null, 2));
+}
+
+function getCivicLearningModules() {
+  if (fs.existsSync(CIVIC_LEARNING_MODULES_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(CIVIC_LEARNING_MODULES_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading civic_learning_modules file:", e);
+    }
+  }
+  return { statutoryDisclosure: {}, modules: [] };
 }
 
 
@@ -2716,6 +2772,198 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // --- API: ADULT MEMBERSHIP OPENINGS & RULES ---
+  if (pathname === '/api/membership/openings' && method === 'GET') {
+    const data = getMembershipOpenings();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, ...data }));
+    return;
+  }
+
+  // --- API: ADULT MEMBERSHIP APPLICATION (NO GOVERNMENT ID REQUIRED INITIALLY) ---
+  if (pathname === '/api/membership/apply' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body);
+        const apps = getAdultApplications();
+        const id = 'APP-' + new Date().getFullYear() + '-' + String(Date.now()).slice(-4);
+        const newApp = {
+          id,
+          fullName: payload.fullName || 'Citizen Applicant',
+          email: payload.email || '',
+          phone: payload.phone || '',
+          city: payload.city || '',
+          pincode: payload.pincode || '',
+          state: payload.state || '',
+          idProvided: Boolean(payload.idProvided),
+          idType: payload.idType || (payload.idProvided ? 'Provided' : 'Not provided at this stage'),
+          idNotes: payload.idProvided ? 'Document uploaded' : 'Adult applicant without government ID at initial application. Allowed under Rule 4.2.',
+          areasOfContribution: payload.areasOfContribution || ['Community Civic Service'],
+          motivation: payload.motivation || '',
+          status: 'Application received',
+          appliedAt: new Date().toISOString(),
+          reviewedAt: null,
+          reviewNotes: 'Application received and securely logged. Statutory verification is conducted only when legally required before formal induction.'
+        };
+        apps.unshift(newApp);
+        saveAdultApplications(apps);
+        recordAuditLog(newApp.fullName, 'applicant', 'ADULT_MEMBERSHIP_APPLICATION', newApp.id, `Status: Application received, State: ${newApp.state}`);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          application: newApp,
+          message: 'Application received. Under our published rules, lack of government ID does not prevent you from applying. No artificial "verified" badge is issued until statutory admission.'
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed application payload' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: ADULT MEMBERSHIP STATUS CHECK ---
+  if (pathname === '/api/membership/status' && method === 'GET') {
+    const qEmail = (parsedUrl.query?.email || '').toLowerCase();
+    const qPhone = (parsedUrl.query?.phone || '').trim();
+    const apps = getAdultApplications();
+    const found = apps.find(a => (qEmail && a.email?.toLowerCase() === qEmail) || (qPhone && a.phone?.includes(qPhone)));
+    if (!found) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, exists: false, message: 'No application found with these details.' }));
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, exists: true, application: found }));
+    return;
+  }
+
+  // --- API: CIVIC LEARNING MODULES (NONPARTISAN) ---
+  if (pathname === '/api/civic-learning/modules' && method === 'GET') {
+    const data = getCivicLearningModules();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, ...data }));
+    return;
+  }
+
+  // --- API: SUPERVISED YOUTH REGISTRATION (PARENT-MANAGED & DPDP COMPLIANT) ---
+  if (pathname === '/api/youth/register' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body);
+        if (!payload.guardianConsentGiven) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'DPDP Act 2023 requires verified parental/guardian consent.' }));
+          return;
+        }
+        const learners = getYouthLearners();
+        const learnerId = 'YTH-' + new Date().getFullYear() + '-' + String(Date.now()).slice(-4);
+        const newLearner = {
+          learnerId,
+          displayNickname: payload.displayNickname || 'CivicLearner',
+          ageBand: payload.ageBand || '10-13 years',
+          guardian: {
+            fullName: payload.guardianName || 'Guardian',
+            relationship: payload.guardianRelationship || 'Parent',
+            contactEmail: payload.guardianEmail || '',
+            contactPhone: payload.guardianPhone || '',
+            consentVerified: true,
+            consentMethod: payload.consentMethod || 'Guardian Digital Acknowledgment & Undertaking',
+            consentTimestamp: new Date().toISOString(),
+            dpdpNoticeAcknowledged: true
+          },
+          privacyGuarantees: {
+            noPublicProfile: true,
+            noDirectMessaging: true,
+            noPoliticalScoring: true,
+            noAutomaticPartyConversionAt18: true,
+            anonymityDisclaimer: 'A nickname and guardian-managed email reduce exposure, but do not provide complete anonymity online. Safe browsing practices remain vital.'
+          },
+          completedActivities: [],
+          supervisedCommunityActivities: []
+        };
+        learners.unshift(newLearner);
+        saveYouthLearners(learners);
+        recordAuditLog(`Guardian: ${newLearner.guardian.fullName}`, 'guardian', 'YOUTH_PROFILE_CREATED', newLearner.learnerId, `AgeBand: ${newLearner.ageBand}, DPDP Consent Verified`);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          learner: newLearner,
+          message: 'Supervised youth learning profile created. Strictly nonpartisan and firewalled from political party recruitment.'
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed registration payload' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: SUPERVISED YOUTH PROFILE ---
+  if (pathname === '/api/youth/profile' && method === 'GET') {
+    const learnerId = parsedUrl.query?.learnerId || 'YTH-2026-041';
+    const learners = getYouthLearners();
+    const found = learners.find(l => l.learnerId === learnerId) || learners[0] || null;
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, learner: found }));
+    return;
+  }
+
+  // --- API: SUPERVISED YOUTH DATA ERASURE (DPDP ACT 2023 RIGHT TO BE FORGOTTEN) ---
+  if (pathname === '/api/youth/profile' && method === 'DELETE') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        const learnerId = payload.learnerId || parsedUrl.query?.learnerId;
+        let learners = getYouthLearners();
+        learners = learners.filter(l => l.learnerId !== learnerId);
+        saveYouthLearners(learners);
+        recordAuditLog('Guardian Request', 'guardian', 'YOUTH_PROFILE_DELETED', learnerId, 'Data permanently erased under DPDP Act right to erasure');
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, message: `Profile ${learnerId} and all associated learning logs have been permanently deleted.` }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed deletion payload' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: LOG YOUTH CIVIC LEARNING ACTIVITY ---
+  if (pathname === '/api/youth/activity' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body);
+        const learners = getYouthLearners();
+        const learner = learners.find(l => l.learnerId === payload.learnerId) || learners[0];
+        if (learner) {
+          if (!learner.completedActivities) learner.completedActivities = [];
+          learner.completedActivities.push({
+            moduleId: payload.moduleId || 'CIV-MOD-01',
+            title: payload.title || 'Civic Learning Reflection',
+            completedAt: new Date().toISOString(),
+            reflection: payload.reflection || 'Completed civic understanding reading.'
+          });
+          saveYouthLearners(learners);
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, learner }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed activity payload' }));
+      }
+    });
+    return;
+  }
+
   // --- Static File Serving ---
   let filePath = path.join(DIST_DIR, pathname === '/' ? 'index.html' : pathname);
   
@@ -2724,6 +2972,18 @@ const server = http.createServer((req, res) => {
   }
   if (pathname === '/feed' || pathname === '/feed/') {
     filePath = path.join(DIST_DIR, 'feed.html');
+  }
+  if (pathname === '/join' || pathname === '/join/' || pathname === '/join.html') {
+    filePath = path.join(DIST_DIR, 'join.html');
+  }
+  if (pathname === '/civic-learning' || pathname === '/civic-learning/' || pathname === '/civic-learning.html') {
+    filePath = path.join(DIST_DIR, 'civic-learning.html');
+  }
+  if (pathname === '/personal' || pathname === '/personal/' || pathname === '/personal.html') {
+    filePath = path.join(DIST_DIR, 'personal.html');
+  }
+  if (pathname === '/reporting' || pathname === '/reporting/' || pathname === '/reporting.html') {
+    filePath = path.join(DIST_DIR, 'reporting.html');
   }
 
   if (!filePath.startsWith(DIST_DIR)) {

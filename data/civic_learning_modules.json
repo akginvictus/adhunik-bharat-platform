@@ -1,0 +1,118 @@
+{
+  "statutoryDisclosure": {
+    "operator": "Adhunik Bharat Party Initiative",
+    "purpose": "Nonpartisan civic education and public understanding for young learners and citizens. This portal does NOT seek to persuade children to support any political party, rank their political loyalty, or recruit them as future voters.",
+    "privacyCompliance": "Operates in accordance with India's Digital Personal Data Protection (DPDP) Act, 2023. Registration-free by default; optional youth activities require verified parental/guardian consent with zero behavioral profiling."
+  },
+  "modules": [
+    {
+      "id": "CIV-MOD-01",
+      "number": "01",
+      "title": "What Local, State & National Institutions Do",
+      "summary": "India's three-tier democratic structure: Gram Panchayats & Municipal Corporations, State Legislative Assemblies, and the Union Parliament.",
+      "keyConcepts": [
+        "Local Government: Water supply, neighborhood roads, sanitation, parks, and birth/death certificates.",
+        "State Government: Police, public health, agriculture, school education curricula, and state highways.",
+        "Union Government: National defense, railways, foreign policy, telecommunications, and currency.",
+        "Separation of Powers: Legislature makes laws, Executive administers them, Judiciary ensures constitutional fairness."
+      ],
+      "contestedPerspectives": {
+        "topic": "Centralisation vs. Local Devolution",
+        "perspectiveA": "Advocates of strong centralisation argue it ensures uniform standards, national security, and equal resource distribution across richer and poorer states.",
+        "perspectiveB": "Advocates of deep decentralisation argue that local panchayats and municipal councils understand community needs best and should retain greater financial autonomy."
+      },
+      "exercise": "Identify which tier of government handles: (a) street lighting in your colony, (b) the inter-state expressway, (c) the nearest primary health sub-centre."
+    },
+    {
+      "id": "CIV-MOD-02",
+      "number": "02",
+      "title": "How Public Services Work & How Budgets Are Spent",
+      "summary": "Understanding public money: where tax revenues come from, how budgets are debated, and how citizens monitor public service delivery.",
+      "keyConcepts": [
+        "Public Money: Direct taxes (income tax), indirect taxes (GST), and municipal property taxes fund public goods.",
+        "Citizen Charters: Published commitments by government offices detailing service delivery timelines and grievance contacts.",
+        "Right to Public Services (RTS) Laws: Time-bound delivery guarantees for basic certificates, with compensation for unwarranted delays.",
+        "Right to Information (RTI): A constitutional tool for citizens to inspect public expenditure files and procurement tenders."
+      ],
+      "contestedPerspectives": {
+        "topic": "Direct Benefit Transfers vs. Universal Public Infrastructure",
+        "perspectiveA": "Supporters of direct cash transfers argue that giving money directly to beneficiaries reduces leakage and grants families freedom to spend where needed most.",
+        "perspectiveB": "Supporters of public infrastructure argue that spending on high-quality public schools, hospitals, and transit creates permanent community assets that benefit future generations."
+      },
+      "exercise": "Examine a sample municipal budget pie chart and calculate the percentage allocated to stormwater drainage maintenance versus administrative overhead."
+    },
+    {
+      "id": "CIV-MOD-03",
+      "number": "03",
+      "title": "How to Distinguish Evidence, Opinion & Allegations",
+      "summary": "Critical thinking and digital literacy: learning how to evaluate news, primary records, social media claims, and political rhetoric.",
+      "keyConcepts": [
+        "Primary Evidence: Official gazette notifications, signed contracts, verified video recordings with unbroken metadata, and audited financial statements.",
+        "Opinion: An interpretation, personal judgment, or perspective based on facts or values, which may reasonably differ between individuals.",
+        "Allegation: An unproven assertion made by one party against another, which requires independent verification before being accepted as factual truth.",
+        "Source Triangulation: Verifying claims across multiple independent, verifiable records rather than relying on viral forward messages."
+      ],
+      "contestedPerspectives": {
+        "topic": "Speed vs. Verification in Digital News",
+        "perspectiveA": "Real-time reporting alerts the public immediately to breaking emergencies and administrative negligence.",
+        "perspectiveB": "Unverified speed spreads misinformation, damages reputations without due process, and polarises public sentiment."
+      },
+      "exercise": "Review three sample sentences and label each as 'Factual Record', 'Subjective Opinion', or 'Unsubstantiated Allegation'."
+    },
+    {
+      "id": "CIV-MOD-04",
+      "number": "04",
+      "title": "How to Discuss Disagreements Respectfully",
+      "summary": "The art of constitutional disagreement: listening to understand, avoiding ad hominem attacks, and finding shared community priorities.",
+      "keyConcepts": [
+        "Focus on Arguments, Not Personalities: Critique ideas, data, and consequences rather than insulting the person speaking.",
+        "Steel-manning: Describing your opponent's view in its strongest, most reasonable form before offering counter-evidence.",
+        "Respecting Pluralism: Recognising that people with diverse backgrounds, faiths, and languages have legitimate perspectives.",
+        "Consensus-Building: Working together on immediate shared problems (like road safety or clean air) even when disagreeing on broader philosophies."
+      ],
+      "contestedPerspectives": {
+        "topic": "Urban Development vs. Environmental Protection",
+        "perspectiveA": "Rapid infrastructure development (flyovers, industrial parks) generates employment and lifts families out of poverty.",
+        "perspectiveB": "Preserving urban green belts and wetlands protects communities from heatwaves, urban flooding, and ecological collapse."
+      },
+      "exercise": "Write down the two strongest reasons supporting a policy view you personally disagree with."
+    },
+    {
+      "id": "CIV-MOD-05",
+      "number": "05",
+      "title": "How to Protect Personal Information & Privacy",
+      "summary": "Understanding India's DPDP Act, 2023, data minimization, consent, digital footprints, and staying safe online.",
+      "keyConcepts": [
+        "Data Minimization: Services should collect only the personal information strictly necessary for the purpose intended.",
+        "Children's Data Safeguards: Under India's DPDP Act, services targeting minors require verifiable parental consent and must not track behavior or target ads.",
+        "Dark Patterns: Deceptive digital designs that trick users into sharing contacts, subscribing to paid services, or giving up location data.",
+        "Anonymity Realities: Nicknames and secondary emails offer helpful privacy boundaries, but never guarantee total anonymity. Digital vigilance is always necessary."
+      ],
+      "contestedPerspectives": {
+        "topic": "Digital Identity vs. Citizen Privacy",
+        "perspectiveA": "Universal digital identification streamlines government welfare delivery, prevents fraud, and eliminates bureaucratic friction.",
+        "perspectiveB": "Pervasive digital tracking risks surveillance, profiling, and exclusion of vulnerable individuals who lack smartphones or biometric access."
+      },
+      "exercise": "Audit an application's permission requests: explain why a flashlight app should never require access to your contacts or live GPS location."
+    },
+    {
+      "id": "CIV-MOD-06",
+      "number": "06",
+      "title": "Age-Appropriate, Supervised Community Activities",
+      "summary": "Practical, safe, nonpartisan projects that young people can undertake under guardian or school supervision to serve their neighborhood.",
+      "keyConcepts": [
+        "Local Tree Stewardship: Planting and caring for native shade saplings (neem, peepal, jamun) with neighborhood guardians.",
+        "Oral History of Elders: Interviewing senior citizens about local community history, traditional water systems, and cultural memory.",
+        "Neighborhood Cleanliness Audits: Identifying plastic accumulation spots and submitting photo reports to municipal helplines with a parent.",
+        "Community Library Reading Circles: Sharing books, storytelling, and helping younger children with reading skills."
+      ],
+      "safetyRules": [
+        "Always accompanied by a parent, guardian, or designated school supervisor.",
+        "No dangerous tasks: never inspect high-voltage electrical boxes, confront officials, or enter restricted zones.",
+        "No public posting of children's photographs, addresses, or personal phone numbers.",
+        "Strictly nonpartisan: community service is for all citizens, not for promoting any political party or slogan."
+      ],
+      "exercise": "Plan a 1-hour weekend native tree stewardship walk with your parent or guardian."
+    }
+  ]
+}

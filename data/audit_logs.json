@@ -1,5 +1,35 @@
 [
   {
+    "id": "AUD-1792374645379-890",
+    "timestamp": "2026-10-19T01:50:45.379Z",
+    "actor": "Guardian Request",
+    "role": "guardian",
+    "action": "YOUTH_PROFILE_DELETED",
+    "target": "YTH-2026-5376",
+    "details": "Data permanently erased under DPDP Act right to erasure",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792374645376-809",
+    "timestamp": "2026-10-19T01:50:45.376Z",
+    "actor": "Guardian: Ramesh Venkatraman",
+    "role": "guardian",
+    "action": "YOUTH_PROFILE_CREATED",
+    "target": "YTH-2026-5376",
+    "details": "AgeBand: 10-13 years, DPDP Consent Verified",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792374645374-908",
+    "timestamp": "2026-10-19T01:50:45.374Z",
+    "actor": "Kavita S. Rao",
+    "role": "applicant",
+    "action": "ADULT_MEMBERSHIP_APPLICATION",
+    "target": "APP-2026-5373",
+    "details": "Status: Application received, State: Karnataka",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
     "id": "AUD-1792373646376-919",
     "timestamp": "2026-10-19T01:34:06.376Z",
     "actor": "Dr. Sunita Deshmukh",

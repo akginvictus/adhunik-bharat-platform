@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Area | Adhunik Bharat</title>
+  <meta name="description" content="Personal portal for adult applicants/members and parent-supervised youth learners with strict separation and DPDP guardian controls.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Universal Language Rail -->
+  <nav class="bhasha-bar" aria-label="Language selection rail">
+    <div class="bhasha-bar-inner">
+      <div class="bhasha-label-group">
+        <span class="bhasha-icon">🌐</span>
+        <span class="bhasha-title">भाषा / Language:</span>
+      </div>
+      <div class="bhasha-pills-rail">
+        <button type="button" class="bhasha-pill active" data-lang="hi" title="हिन्दी (Hindi)">हिन्दी</button>
+        <button type="button" class="bhasha-pill" data-lang="en" title="English">English</button>
+        <button type="button" class="bhasha-pill" data-lang="bn" title="বাংলা (Bengali)">বাংলা</button>
+        <button type="button" class="bhasha-pill" data-lang="mr" title="मराठी (Marathi)">मराठी</button>
+        <button type="button" class="bhasha-pill" data-lang="te" title="తెలుగు (Telugu)">తెలుగు</button>
+        <button type="button" class="bhasha-pill" data-lang="ta" title="தமிழ் (Tamil)">தமிழ்</button>
+        <button type="button" class="bhasha-pill" data-lang="gu" title="ગુજરાતી (Gujarati)">ગુજરાતી</button>
+        <button type="button" class="bhasha-pill" data-lang="ur" title="اردو (Urdu)">اردو</button>
+        <button type="button" class="bhasha-pill" data-lang="kn" title="ಕನ್ನಡ (Kannada)">ಕನ್ನಡ</button>
+        <button type="button" class="bhasha-pill" data-lang="pa" title="ਪੰਜਾਬੀ (Punjabi)">ਪੰਜਾਬੀ</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header: 5 Navigation Items -->
+  <header>
+    <a href="/" class="brand" aria-label="Adhunik Bharat Party home">
+      <span class="brand-mark" aria-hidden="true">अ</span>
+      <span>ADHUNIK BHARAT<span class="brand-sub" lang="hi">आधुनिक भारत पार्टी</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu <span>☰</span></button>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="/#vision">Our vision</a>
+      <a href="/reporting.html">Citizen reporting</a>
+      <a href="/join.html">Join &amp; grow</a>
+      <a href="/civic-learning.html">Civic learning</a>
+      <a href="/personal.html" class="active nav-signin-link">Sign in</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="framework-section" style="padding-top: 3.5rem; min-height: 80vh;">
+      <div class="framework-container">
+        
+        <!-- Mode Switcher: Explicit Separation of Adult vs Youth -->
+        <div class="personal-mode-switcher" role="tablist">
+          <button type="button" class="personal-mode-btn active" id="btn-mode-adult" role="tab" aria-selected="true">
+            👤 Adult Applicant / Member Area
+          </button>
+          <button type="button" class="personal-mode-btn" id="btn-mode-youth" role="tab" aria-selected="false">
+            🛡️ Supervised Youth Learner Area (Guardian Managed)
+          </button>
+        </div>
+
+        <!-- ================================================================
+             VIEW A: ADULT APPLICANT / MEMBER
+             ================================================================ -->
+        <div id="view-adult" class="personal-view-pane">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+            <div>
+              <div class="section-label">ADULT DASHBOARD</div>
+              <h1 style="font-size: 2.2rem; margin: 0.25rem 0 0.5rem; font-family: var(--font-serif, 'Cinzel', serif);">My Membership &amp; Progression</h1>
+              <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 0.95rem;">
+                Track your admission status, log community contributions, and inspect genuine leadership opportunities.
+              </p>
+            </div>
+            <div style="text-align: right;">
+              <span class="status-badge-received" id="adult-display-status">Status: Application received</span>
+              <div style="font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 0.35rem;" id="adult-ref-id">Ref: APP-2026-104</div>
+            </div>
+          </div>
+
+          <!-- 4 Core Adult Cards -->
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+            
+            <!-- 1. Membership Status Card -->
+            <div class="accountability-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <h3 style="margin: 0;">1. Membership Status</h3>
+                <span class="status-badge-received" style="font-size: 0.75rem;">Application received</span>
+              </div>
+              <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.5;">
+                Your initial application has been logged without requiring a government ID upload (Rule 4.2). 
+                No synthetic "verified citizen" badge is issued. Formal statutory verification occurs prior to electoral registration induction.
+              </p>
+              <div style="background: rgba(0,0,0,0.25); border-radius: 8px; padding: 0.9rem; font-size: 0.82rem; color: rgba(255,255,255,0.75);">
+                <strong>Current Stage:</strong> Grassroots Participation &amp; Local Working Group Onboarding.<br>
+                <strong>Next Step:</strong> Invitation to local Ward consultative circle.
+              </div>
+            </div>
+
+            <!-- 2. My Contributions Card -->
+            <div class="accountability-card">
+              <h3 style="margin: 0 0 0.75rem;">2. My Contributions</h3>
+              <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.5;">
+                Documented practical work builds your eligibility for internal party responsibility.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.75rem;">
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 0.75rem; font-size: 0.82rem;">
+                  <strong style="color: #fbbf24;">Municipal Walkway Audit (Kothrud Ward 12):</strong> Logged 4 hours surveying 1.8km of unpaved footpaths.
+                </div>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 0.75rem; font-size: 0.82rem;">
+                  <strong style="color: #fbbf24;">Rooftop Solar Working Group:</strong> Submitted practical policy review on DISCOM net-metering settlement tariffs.
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Genuine Opportunities Card -->
+            <div class="accountability-card">
+              <h3 style="margin: 0 0 0.75rem;">3. Genuine Opportunities</h3>
+              <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.5;">
+                Published internal vacancies open to active applicants and members:
+              </p>
+              <ul style="padding-left: 1.25rem; font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.6; margin: 0.5rem 0 1rem;">
+                <li><strong>Ward Civic Observer (Zone 3 - Pune):</strong> 2 vacancies, Deadline 20 Nov 2026.</li>
+                <li><strong>Direct Farm-to-Consumer Coordinator:</strong> 1 vacancy, Deadline 30 Nov 2026.</li>
+                <li><strong>DPDP Digital Rights Reviewer:</strong> 1 vacancy, Deadline 05 Dec 2026.</li>
+              </ul>
+              <a href="/join.html#application-form" class="button-sm secondary" style="font-size: 0.82rem; padding: 0.4rem 0.8rem;">Review Openings &amp; Rubrics →</a>
+            </div>
+
+            <!-- 4. Decisions & Feedback Card -->
+            <div class="accountability-card">
+              <h3 style="margin: 0 0 0.75rem;">4. Decisions &amp; Feedback</h3>
+              <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.5;">
+                Transparent reasons are provided for every selection outcome.
+              </p>
+              <div style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); border-radius: 6px; padding: 0.85rem; font-size: 0.82rem; color: rgba(255,255,255,0.85); margin-bottom: 0.75rem;">
+                <strong>Latest Review:</strong> Application accepted for pilot civic monitoring cohort. Recommendation: attend district orientation on 28 October 2026.
+              </div>
+              <button type="button" class="button-sm secondary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;" onclick="alert('Under Rule 7.1, you have a 14-day window to lodge a written inquiry with the independent Appeals Reviewer if any decision requires clarification.')">
+                Request Feedback / Lodge Appeal ⚖️
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             VIEW B: SUPERVISED YOUTH LEARNER (GUARDIAN MANAGED)
+             ================================================================ -->
+        <div id="view-youth" class="personal-view-pane" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+            <div>
+              <div class="firewall-notice-pill">
+                🔒 DPDP ACT 2023 FIREWALLED: ZERO POLITICAL RECRUITMENT GUARANTEE
+              </div>
+              <h1 style="font-size: 2.2rem; margin: 0.25rem 0 0.5rem; font-family: var(--font-serif, 'Cinzel', serif);">Supervised Youth Civic Learning</h1>
+              <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 0.95rem;">
+                Guardian-managed learning space. Strictly nonpartisan and firewalled from political party records.
+              </p>
+            </div>
+            <div style="text-align: right;">
+              <span class="status-badge-received" style="border-color: #3b82f6; color: #60a5fa;" id="youth-display-id">Learner: Aarav_Civic (14–17 yrs)</span>
+              <div style="font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 0.35rem;" id="guardian-display-name">Guardian: Meenakshi Sundaram (Verified)</div>
+            </div>
+          </div>
+
+          <!-- Permanent Firewall Legal Notice -->
+          <div style="background: rgba(37,99,235,0.06); border: 1px solid rgba(37,99,235,0.25); border-radius: 10px; padding: 1.1rem 1.4rem; margin-bottom: 2rem; font-size: 0.88rem; color: rgba(255,255,255,0.85); line-height: 1.5;">
+            🛡️ <strong>Statutory Separation Undertaking:</strong> 
+            Youth activity records must <strong>never</strong> feed political recruitment, membership eligibility, or candidate selection scores. 
+            On reaching adulthood at age 18, the individual independently decides whether to apply for party membership. 
+            There is <strong>zero automatic enrollment</strong> or transfer of childhood records into political membership databases.
+          </div>
+
+          <!-- 4 Core Youth Cards -->
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+            
+            <!-- 1. Learning Activities in Progress -->
+            <div class="accountability-card">
+              <h3 style="margin: 0 0 0.75rem;">1. Active Learning Modules</h3>
+              <p style="font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.5;">
+                Nonpartisan modules currently open for self-guided study:
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem;">
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 0.75rem; font-size: 0.82rem;">
+                  <span style="color: #60a5fa; font-weight: 600;">Module 03:</span> Distinguishing Evidence, Opinion &amp; Allegations
+                  <div style="font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 0.25rem;">Status: In Progress · 2 of 3 reflections completed</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 0.75rem; font-size: 0.82rem;">
+                  <span style="color: #60a5fa; font-weight: 600;">Module 05:</span> Protecting Personal Information &amp; Digital Rights
+                  <div style="font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 0.25rem;">Status: Open for reading</div>
+                </div>
+              </div>
+              <a href="/civic-learning.html#modules-list" class="button-sm secondary" style="display: inline-block; margin-top: 1rem; font-size: 0.82rem;">Browse All 6 Modules →</a>
+            </div>
+
+            <!-- 2. Completed Activities & Reflections -->
+            <div class="accountability-card">
+              <h3 style="margin: 0 0 0.75rem;">2. My Completed Reflections</h3>
+              <p style="font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.5;">
+                Reflections are kept strictly private and never published publicly:
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem;">
+                <div style="background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.2); border-radius: 6px; padding: 0.75rem; font-size: 0.82rem;">
+                  <strong style="color: #34d399;">✓ Module 01 Completed:</strong> Three Tiers of Governance.<br>
+                  <em style="color: rgba(255,255,255,0.7); font-size: 0.78rem;">"Understood the distinct roles of municipal ward corporators versus MLAs."</em>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Available Supervised Activities -->
+            <div class="accountability-card">
+              <h3 style="margin: 0 0 0.75rem;">3. Available Supervised Community Activities</h3>
+              <p style="font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.5;">
+                Safe, age-appropriate neighborhood activities conducted exclusively under adult guardian supervision:
+              </p>
+              <ul style="padding-left: 1.25rem; font-size: 0.82rem; color: rgba(255,255,255,0.8); line-height: 1.6; margin: 0.5rem 0;">
+                <li><strong>Native Tree Canopy Census:</strong> Map native shade trees on your home street with a parent.</li>
+                <li><strong>Elder Oral History Recording:</strong> Interview grandparents on traditional water conservation.</li>
+                <li><strong>Community Library Sorting:</strong> Help organize children's reading books at the colony library.</li>
+              </ul>
+              <div style="font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 0.5rem;">
+                ⚠️ Strictly nonpartisan. No political slogans, flags, or confrontational duties permitted.
+              </div>
+            </div>
+
+            <!-- 4. Feedback & Guardian Controls (DPDP Erasure) -->
+            <div class="accountability-card">
+              <h3 style="margin: 0 0 0.75rem;">4. Guardian Controls &amp; Data Rights</h3>
+              <p style="font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.5;">
+                Under India's DPDP Act, 2023, the parent or guardian holds complete authority over this learning data:
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem;">
+                <button type="button" class="button-sm secondary" style="font-size: 0.82rem; text-align: left; padding: 0.5rem;" onclick="prompt('Enter new display nickname for learner:', 'Aarav_Civic')">
+                  ✏️ Edit Display Nickname
+                </button>
+                <button type="button" class="button-sm secondary" style="font-size: 0.82rem; text-align: left; padding: 0.5rem;" onclick="alert('Exporting JSON copy of learning logs to guardian verified email...')">
+                  📥 Download Copy of Learning Records
+                </button>
+                <button type="button" class="button-sm secondary" style="font-size: 0.82rem; text-align: left; padding: 0.5rem; border-color: rgba(239,68,68,0.5); color: #f87171;" id="delete-youth-profile-btn">
+                  🗑️ Permanently Delete All Youth Data (DPDP Right to Erasure)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <a class="brand" href="/">
+        <span class="brand-mark">अ</span>
+        <span>ADHUNIK BHARAT<span class="brand-sub" lang="hi">आधुनिक भारत पार्टी</span></span>
+      </a>
+      <span>Equal dignity. Better public services. Accountable leadership.</span>
+      <div class="footer-links">
+        <a href="/#vision">Our vision</a>
+        <a href="/reporting.html">Citizen reporting</a>
+        <a href="/join.html">Join &amp; grow</a>
+        <a href="/civic-learning.html">Civic learning</a>
+        <a href="/personal.html">Personal area</a>
+        <a href="/feed.html">JanVaani Super-App</a>
+        <a href="/admin">Governance Suite 📊</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Personal Area maintains strict legal segregation between adult membership and nonpartisan youth learning in accordance with India's DPDP Act, 2023.</p>
+    </div>
+  </footer>
+
+  <script src="bhasha.js"></script>
+  <script>
+    // Tab switching between Adult and Youth modes
+    const btnAdult = document.querySelector('#btn-mode-adult');
+    const btnYouth = document.querySelector('#btn-mode-youth');
+    const viewAdult = document.querySelector('#view-adult');
+    const viewYouth = document.querySelector('#view-youth');
+
+    btnAdult.addEventListener('click', () => {
+      btnAdult.classList.add('active');
+      btnAdult.setAttribute('aria-selected', 'true');
+      btnYouth.classList.remove('active');
+      btnYouth.setAttribute('aria-selected', 'false');
+      viewAdult.style.display = 'block';
+      viewYouth.style.display = 'none';
+    });
+
+    btnYouth.addEventListener('click', () => {
+      btnYouth.classList.add('active');
+      btnYouth.setAttribute('aria-selected', 'true');
+      btnAdult.classList.remove('active');
+      btnAdult.setAttribute('aria-selected', 'false');
+      viewAdult.style.display = 'none';
+      viewYouth.style.display = 'block';
+    });
+
+    // Check localStorage for saved sessions
+    const savedAppId = localStorage.getItem('abp_adult_app_id');
+    if (savedAppId) {
+      document.querySelector('#adult-ref-id').textContent = 'Ref: ' + savedAppId;
+    }
+
+    const savedYouthId = localStorage.getItem('abp_youth_learner_id');
+    if (savedYouthId) {
+      document.querySelector('#youth-display-id').textContent = 'Learner: ' + savedYouthId;
+    }
+
+    // Guardian One-Click Permanent Deletion Handler
+    document.querySelector('#delete-youth-profile-btn').addEventListener('click', async () => {
+      const confirmDelete = confirm('DPDP Act 2023 Permanent Erasure: Are you sure you wish to permanently delete this youth learner profile and all associated activity records? This action cannot be undone.');
+      if (!confirmDelete) return;
+
+      try {
+        const res = await fetch('/api/youth/profile', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ learnerId: savedYouthId || 'YTH-2026-041' })
+        });
+        const data = await res.json();
+        if (data.success) {
+          localStorage.removeItem('abp_youth_learner_id');
+          alert('Youth learning records permanently erased from platform servers.');
+          location.reload();
+        } else {
+          alert('Error: ' + data.error);
+        }
+      } catch (e) {
+        alert('Network error while processing deletion request.');
+      }
+    });
+  </script>
+</body>
+</html>

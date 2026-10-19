@@ -1,0 +1,47 @@
+[
+  {
+    "learnerId": "YTH-2026-041",
+    "displayNickname": "Aarav_CivicLearner",
+    "ageBand": "14-17 years",
+    "guardian": {
+      "fullName": "Meenakshi Sundaram",
+      "relationship": "Mother",
+      "contactEmail": "meenakshi.s@gmail.com",
+      "contactPhone": "+91 98200 44123",
+      "consentVerified": true,
+      "consentMethod": "SMS OTP & Signed Electronic Undertaking",
+      "consentTimestamp": "2026-10-10T16:30:00Z",
+      "dpdpNoticeAcknowledged": true
+    },
+    "privacyGuarantees": {
+      "noPublicProfile": true,
+      "noDirectMessaging": true,
+      "noPoliticalScoring": true,
+      "noAutomaticPartyConversionAt18": true,
+      "anonymityDisclaimer": "A nickname and guardian-managed email reduce exposure, but do not provide complete anonymity online. Safe browsing practices remain vital."
+    },
+    "completedActivities": [
+      {
+        "moduleId": "CIV-MOD-01",
+        "title": "Understanding the Three Tiers of Governance",
+        "completedAt": "2026-10-12T11:15:00Z",
+        "reflection": "I learned the difference between municipal ward work (like stormwater drains) and state legislature roles."
+      },
+      {
+        "moduleId": "CIV-MOD-03",
+        "title": "Distinguishing Evidence, Opinion & Allegations",
+        "completedAt": "2026-10-16T15:40:00Z",
+        "reflection": "Practiced checking primary sources when reading news headlines online."
+      }
+    ],
+    "supervisedCommunityActivities": [
+      {
+        "activityId": "SUP-ACT-01",
+        "title": "Neighborhood Tree Canopy & Species Census",
+        "status": "In Progress",
+        "parentSupervisor": "Meenakshi Sundaram",
+        "notes": "Safe daytime mapping of 12 native shade trees on street corner."
+      }
+    ]
+  }
+]

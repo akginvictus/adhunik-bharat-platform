@@ -1,0 +1,94 @@
+{
+  "progressionLadder": [
+    {
+      "step": 1,
+      "name": "Apply",
+      "description": "Adults can apply directly. No government ID is required at the initial application stage. Every application is acknowledged as 'Application received' without synthetic badges.",
+      "eligibility": "Any Indian citizen aged 18 or above who aligns with our commitment to heritage, equality, and public service quality."
+    },
+    {
+      "step": 2,
+      "name": "Contribute",
+      "description": "Engage in practical civic work: neighborhood public service audits, direct farm-to-family linkages, tree plantation drives, or policy consultation working groups.",
+      "eligibility": "Open to all applicants and members; documented contribution establishes eligibility for internal responsibilities."
+    },
+    {
+      "step": 3,
+      "name": "Seek Responsibility",
+      "description": "Apply for published party roles such as Ward Observer, Working Group Coordinator, or Community Helpdesk Lead based on merit and documented participation.",
+      "eligibility": "Documented track record of community contribution, peer review, and adherence to transparent party ethics."
+    },
+    {
+      "step": 4,
+      "name": "Stand for Leadership",
+      "description": "Party members vote to select party executives; citizens vote in public elections to elect representatives. Internal selection is transparent, competitive, and appealable.",
+      "eligibility": "Active membership standing, statutory verification compliance, and publication of asset and grievance disclosures."
+    }
+  ],
+  "publishedRules": {
+    "admissionCode": "Rule 4.1: Admission is open to Indian adults regardless of religion, caste, gender, or wealth. In accordance with Section 29A of the Representation of the People Act, 1951, formal party membership requires statutory verification prior to induction.",
+    "idPolicy": "Rule 4.2: Lack of government ID does not prevent someone from applying or participating in community work. Government ID is requested only when legally mandated before formal admission to the party electoral register.",
+    "noPretensePolicy": "Rule 4.3: We never issue 'verified citizen' badges based on self-declaration. Applications remain clearly marked 'Application received' until formal statutory verification is concluded.",
+    "selectionTransparency": "Rule 6.2: All internal leadership vacancies are published with role specifications, required hours, deadlines, and evaluation rubrics. Selection panels publish aggregate statistics and written reasons for selection decisions.",
+    "appealRoute": "Rule 7.1: Any applicant may request written feedback within 14 days of a selection decision. An independent Appeals Reviewer assesses complaints against the published rubric."
+  },
+  "currentOpenings": [
+    {
+      "id": "OPEN-2026-01",
+      "title": "Ward Civic Observer — Pune Zone 3 (Kothrud & Karve Nagar)",
+      "department": "Public Service Monitoring Cell",
+      "vacancies": 2,
+      "deadline": "2026-11-20",
+      "requirements": [
+        "Residency in Pune Municipal Ward 12 or 13",
+        "Willingness to spend 4 hours weekly surveying municipal footpaths, streetlights, and stormwater drains",
+        "Commitment to factual, nonpartisan incident documentation"
+      ],
+      "selectionProcess": "Documented local civic participation (40%), written situational review (30%), panel interview with local community members (30%)",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN-2026-02",
+      "title": "Direct Farm-to-Consumer Coordinator — Nashik & North Maharashtra",
+      "department": "Kisan-Family Voluntary Partnership Desk",
+      "vacancies": 1,
+      "deadline": "2026-11-30",
+      "requirements": [
+        "Knowledge of APMC market mechanisms and local farmer producer organisations (FPOs)",
+        "Experience in fair pricing models, seasonal logistics, and quality transparency",
+        "Strong interpersonal communication in Marathi and Hindi"
+      ],
+      "selectionProcess": "Past agricultural or cooperative experience (50%), direct grower reference checks (30%), pilot distribution proposal (20%)",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN-2026-03",
+      "title": "DPDP & Civic Digital Rights Reviewer — National Working Group",
+      "department": "Technology, AI & Privacy Policy Cell",
+      "vacancies": 1,
+      "deadline": "2026-12-05",
+      "requirements": [
+        "Understanding of the Digital Personal Data Protection (DPDP) Act, 2023 and child data safeguards",
+        "Background in open-source software, information security, or legal privacy compliance",
+        "Demonstrated commitment to nonpartisan technological sovereignty"
+      ],
+      "selectionProcess": "Review of past technical or legal publications (50%), practical privacy audit scenario (30%), candidate interview (20%)",
+      "status": "OPEN"
+    }
+  ],
+  "unopenedDistrictsNote": "In districts not listed above, formal leadership selection rounds have not yet opened. We publish openings only when genuine roles and support structures exist. We do not manufacture fictitious positions.",
+  "completedRounds": [
+    {
+      "roundId": "PILOT-2026-Q3",
+      "cohortTitle": "Civic Incident Verification Pilot (Western Region)",
+      "period": "July – September 2026",
+      "applicationsReceived": 42,
+      "candidatesScreened": 28,
+      "offersExtended": 8,
+      "offersAccepted": 8,
+      "appealsLodged": 2,
+      "appealsUpheld": 1,
+      "summary": "1 cohort of 8 observers trained on nonpartisan incident documentation and statutory notice drafting. 1 appeal resulted in candidate re-evaluation and placement into the policy working group."
+    }
+  ]
+}

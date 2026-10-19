@@ -1,0 +1,63 @@
+[
+  {
+    "id": "APP-2026-5373",
+    "fullName": "Kavita S. Rao",
+    "email": "kavita.rao@gmail.com",
+    "phone": "+91 98450 11223",
+    "city": "Bengaluru",
+    "pincode": "560001",
+    "state": "Karnataka",
+    "idProvided": false,
+    "idType": "Not provided at this stage",
+    "idNotes": "Adult applicant without government ID at initial application. Allowed under Rule 4.2.",
+    "areasOfContribution": [
+      "Municipal Public Service Audits",
+      "Community Education"
+    ],
+    "motivation": "I want to audit local bus stops and pedestrian crossings in Bengaluru.",
+    "status": "Application received",
+    "appliedAt": "2026-10-19T01:50:45.373Z",
+    "reviewedAt": null,
+    "reviewNotes": "Application received and securely logged. Statutory verification is conducted only when legally required before formal induction."
+  },
+  {
+    "id": "APP-2026-104",
+    "fullName": "Siddharth Verma",
+    "email": "siddharth.v@gmail.com",
+    "phone": "+91 98230 45678",
+    "city": "Pune",
+    "pincode": "411038",
+    "state": "Maharashtra",
+    "idProvided": false,
+    "idNotes": "Adult applicant without government ID upload at application stage. Permitted under Rule 4.2.",
+    "areasOfContribution": [
+      "Municipal Public Service Audits",
+      "Street Infrastructure Surveying"
+    ],
+    "motivation": "I want to help survey our local ward for broken footpaths and non-functional streetlights so senior citizens can walk safely in Kothrud.",
+    "status": "Application received",
+    "appliedAt": "2026-10-18T14:20:00Z",
+    "reviewedAt": null,
+    "reviewNotes": "Initial screening pending. No verified badge displayed until formal checks completed."
+  },
+  {
+    "id": "APP-2026-089",
+    "fullName": "Amina Sheikh",
+    "email": "amina.sheikh@outlook.com",
+    "phone": "+91 97110 98213",
+    "city": "Bhopal",
+    "pincode": "462003",
+    "state": "Madhya Pradesh",
+    "idProvided": true,
+    "idType": "Voter ID (Declared)",
+    "areasOfContribution": [
+      "Community Education",
+      "Kisan Direct Partnerships"
+    ],
+    "motivation": "Working with women self-help groups in Old Bhopal to establish direct grain and vegetable buying from local farmers.",
+    "status": "Under Review",
+    "appliedAt": "2026-10-15T11:45:00Z",
+    "reviewedAt": "2026-10-17T09:30:00Z",
+    "reviewNotes": "Application reviewed by District Coordinator. Applicant invited to participate in the upcoming farm-to-family consultative group."
+  }
+]
