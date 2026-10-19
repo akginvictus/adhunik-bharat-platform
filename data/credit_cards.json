@@ -1,0 +1,69 @@
+{
+  "card": {
+    "cardId": "RUPAY_PLAT_2026",
+    "cardholder": "ARVIND SEN",
+    "cardNumber": "4532 8920 1145 8821",
+    "maskedNumber": "4532 •••• •••• 8821",
+    "validThru": "09/31",
+    "cvv": "482",
+    "cardType": "Adhunik Bharat Sovereign RuPay Platinum",
+    "tier": "Platinum Sovereign",
+    "totalLimit": 300000,
+    "availableLimit": 257450,
+    "currentOutstanding": 0,
+    "dueDate": "15 Nov 2026",
+    "minDue": "1,245.00",
+    "rewardPoints": 4850,
+    "rewardValueRupees": 485,
+    "isLocked": false,
+    "onlineEnabled": true,
+    "contactlessEnabled": true,
+    "internationalEnabled": false,
+    "monthlySpendLimit": 100000
+  },
+  "statements": [
+    {
+      "id": "STMT-OCT26",
+      "month": "October 2026",
+      "billAmount": 12450,
+      "minDue": 1245,
+      "dueDate": "15 Nov 2026",
+      "status": "Paid in Full",
+      "paidDate": "2026-10-19"
+    },
+    {
+      "id": "STMT-SEP26",
+      "month": "September 2026",
+      "billAmount": 24320,
+      "paidDate": "12 Oct 2026",
+      "status": "Paid in Full"
+    }
+  ],
+  "cardTransactions": [
+    {
+      "id": "CC_TXN_1091",
+      "merchant": "Indian Oil Petrol Pump (Delhi)",
+      "date": "18 Oct 2026",
+      "amount": 2500,
+      "category": "Fuel",
+      "cashback": "₹50 (2% Fuel Surcharge Waiver)"
+    },
+    {
+      "id": "CC_TXN_1090",
+      "merchant": "FabIndia ONDC Khadi Store",
+      "date": "16 Oct 2026",
+      "amount": 4200,
+      "category": "Shopping",
+      "cashback": "210 Points (5% RuPay Sovereign Tier)"
+    },
+    {
+      "id": "CC_TXN_1089",
+      "merchant": "IRCTC Tejas Express Booking",
+      "date": "14 Oct 2026",
+      "amount": 3150,
+      "category": "Travel",
+      "cashback": "150 Points"
+    }
+  ],
+  "applications": []
+}

@@ -38,11 +38,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initSamvaad();
   initMiniApps();
   initCitizenPass();
+  initBharatPay();
   
   // Initial data loading
   fetchFeed();
   fetchChats();
   fetchMiniApps();
+  fetchPayAccount();
+  fetchCreditCard();
+  fetchPayHistory();
 });
 
 // ==========================================================================
@@ -75,7 +79,8 @@ function initSuperAppModes() {
       townsquare: document.querySelector('#view-townsquare'),
       samvaad: document.querySelector('#view-samvaad'),
       miniapps: document.querySelector('#view-miniapps'),
-      citizenpass: document.querySelector('#view-citizenpass')
+      citizenpass: document.querySelector('#view-citizenpass'),
+      bharatpay: document.querySelector('#view-bharatpay')
     };
 
     Object.keys(views).forEach(k => {
@@ -1776,3 +1781,1101 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
 }
+
+// ==========================================================================
+// 6. BHARATPAY (जनपे) — PhonePe / Paytm Sovereign UPI & RuPay Credit Card
+// ==========================================================================
+
+let payAccountData = null;
+let creditCardData = null;
+let payTxnHistory = [];
+let activePayFilter = 'all';
+let enteredUpiPin = '';
+let enteredCbPin = '';
+let isBalanceMasked = false;
+let isCardNumberMasked = true;
+let currentPendingTransfer = null;
+
+function playSuccessTone() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = 'sine';
+    const now = ctx.currentTime;
+    osc.frequency.setValueAtTime(587.33, now); // D5
+    osc.frequency.exponentialRampToValueAtTime(880, now + 0.18); // A5
+    gain.gain.setValueAtTime(0.2, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    osc.start(now);
+    osc.stop(now + 0.36);
+  } catch (e) {}
+}
+
+async function fetchPayAccount() {
+  try {
+    const res = await fetch('/api/pay/account');
+    const data = await res.json();
+    if (data.success) {
+      payAccountData = data;
+      renderPayAccountHeader();
+    }
+  } catch (err) {
+    console.error('Failed to load pay account', err);
+  }
+}
+
+function renderPayAccountHeader() {
+  if (!payAccountData) return;
+  const user = payAccountData.user || {};
+  const vpaEl = document.querySelector('#user-primary-vpa');
+  if (vpaEl) vpaEl.textContent = user.primaryVpa || 'arvind.sen@janpay';
+
+  const primaryBank = (payAccountData.linkedBanks && payAccountData.linkedBanks.find(b => b.isPrimary)) || (payAccountData.linkedBanks && payAccountData.linkedBanks[0]);
+  const bankTag = document.querySelector('#pay-active-bank-tag');
+  if (bankTag && primaryBank) {
+    bankTag.textContent = `${primaryBank.bankLogo || '🏛️'} ${primaryBank.bankName} (${primaryBank.accountNumber}) · Primary`;
+  }
+
+  // Also update transfer bank select options
+  const transferBankSelect = document.querySelector('#transfer-bank-select');
+  const billBankSelect = document.querySelector('#bill-bank-select');
+  if (payAccountData.linkedBanks && (transferBankSelect || billBankSelect)) {
+    const optsHtml = payAccountData.linkedBanks.map(b => 
+      `<option value="${escapeHtml(b.id)}" ${b.isPrimary ? 'selected' : ''}>${b.bankLogo || '🏛️'} ${escapeHtml(b.bankName)} (${escapeHtml(b.accountNumber)}) - ₹${Number(b.balance).toLocaleString('en-IN')}</option>`
+    ).join('');
+    if (transferBankSelect) transferBankSelect.innerHTML = optsHtml;
+    if (billBankSelect) billBankSelect.innerHTML = optsHtml;
+  }
+
+  updateDisplayedBalance();
+}
+
+function updateDisplayedBalance() {
+  const balanceEl = document.querySelector('#pay-displayed-balance');
+  if (!balanceEl) return;
+  const primaryBank = payAccountData && payAccountData.linkedBanks && (payAccountData.linkedBanks.find(b => b.isPrimary) || payAccountData.linkedBanks[0]);
+  const val = primaryBank ? primaryBank.balance : 48650;
+  if (isBalanceMasked) {
+    balanceEl.textContent = '••••••';
+  } else {
+    balanceEl.textContent = Number(val).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+}
+
+async function fetchCreditCard() {
+  try {
+    const res = await fetch('/api/credit-card');
+    const data = await res.json();
+    if (data.success && data.card) {
+      creditCardData = data.card;
+      renderCreditCard();
+    }
+  } catch (err) {
+    console.error('Failed to load credit card', err);
+  }
+}
+
+function renderCreditCard() {
+  if (!creditCardData) return;
+  const card = creditCardData;
+  const numEl = document.querySelector('#rupay-card-number-display');
+  if (numEl) {
+    numEl.textContent = isCardNumberMasked ? card.maskedNumber : card.cardNumber;
+  }
+  const holderEl = document.querySelector('#rupay-holder-name');
+  if (holderEl) holderEl.textContent = card.cardholder;
+
+  const expiryEl = document.querySelector('#rupay-expiry-val');
+  if (expiryEl) expiryEl.textContent = card.validThru;
+
+  const cvvEl = document.querySelector('#rupay-cvv-display');
+  if (cvvEl) cvvEl.textContent = '•••';
+
+  const backCvvEl = document.querySelector('#rupay-back-cvv');
+  if (backCvvEl) backCvvEl.textContent = card.cvv;
+
+  const ratioEl = document.querySelector('#rupay-limit-ratio');
+  if (ratioEl) {
+    ratioEl.textContent = `₹${Number(card.availableLimit).toLocaleString('en-IN')} / ₹${Number(card.totalLimit).toLocaleString('en-IN')}`;
+  }
+
+  const fillEl = document.querySelector('#rupay-limit-fill');
+  if (fillEl) {
+    const pct = Math.max(0, Math.min(100, (card.availableLimit / card.totalLimit) * 100));
+    fillEl.style.width = `${pct}%`;
+  }
+
+  const dueEl = document.querySelector('#rupay-outstanding-due');
+  if (dueEl) {
+    dueEl.textContent = `₹${Number(card.currentOutstanding).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+  }
+
+  const payBillBtn = document.querySelector('#btn-pay-credit-card-bill');
+  if (payBillBtn) {
+    if (card.currentOutstanding <= 0) {
+      payBillBtn.disabled = true;
+      payBillBtn.innerHTML = '<span>✓ No Outstanding Bill Due (₹0)</span>';
+      payBillBtn.style.opacity = '0.6';
+    } else {
+      payBillBtn.disabled = false;
+      payBillBtn.innerHTML = '<span>⚡ Pay Full Bill via UPI (1-Click)</span>';
+      payBillBtn.style.opacity = '1';
+    }
+  }
+
+  const lockToggle = document.querySelector('#toggle-lock-card');
+  const lockLabel = document.querySelector('#card-lock-label');
+  if (lockToggle && lockLabel) {
+    lockToggle.checked = !card.isLocked;
+    lockLabel.textContent = card.isLocked ? 'Card Frozen / Locked' : 'Card Active';
+  }
+}
+
+async function fetchPayHistory(filter = activePayFilter) {
+  try {
+    const url = filter && filter !== 'all' ? `/api/pay/history?filter=${encodeURIComponent(filter)}` : '/api/pay/history';
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.success && data.transactions) {
+      payTxnHistory = data.transactions;
+      renderPayHistory();
+    }
+  } catch (err) {
+    console.error('Failed to load pay history', err);
+  }
+}
+
+function renderPayHistory() {
+  const container = document.querySelector('#passbook-txns-list');
+  if (!container) return;
+
+  if (!payTxnHistory || payTxnHistory.length === 0) {
+    container.innerHTML = `
+      <div class="passbook-empty" style="text-align: center; padding: 3rem 1rem; color: var(--paper-muted, #7c766e);">
+        <span style="font-size: 2.2rem; display: block; margin-bottom: 0.5rem;">📜</span>
+        <p>No transactions found for this category</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = payTxnHistory.map(tx => {
+    const isCredit = tx.type === 'credit';
+    const sign = isCredit ? '+' : '-';
+    const amtClass = isCredit ? 'amt-credit' : 'amt-debit';
+    const dateFormatted = new Date(tx.timestamp).toLocaleString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    return `
+      <div class="txn-row" data-txn-id="${escapeHtml(tx.id)}" tabindex="0" role="button">
+        <div class="txn-icon-col ${isCredit ? 'bg-credit' : 'bg-debit'}">
+          ${tx.icon || (isCredit ? '⬇️' : '⬆️')}
+        </div>
+        <div class="txn-info-col">
+          <div class="txn-title-row">
+            <h4 class="txn-title">${escapeHtml(tx.title)}</h4>
+            <span class="txn-amount ${amtClass}">${sign}₹${Number(tx.amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
+          </div>
+          <div class="txn-sub-row">
+            <span class="txn-counterparty">${escapeHtml(tx.counterparty || tx.vpa)}</span>
+            <span class="txn-status-badge status-${(tx.status || 'SUCCESS').toLowerCase()}">${escapeHtml(tx.status)}</span>
+          </div>
+          <div class="txn-utr-row">
+            <span class="txn-time">${escapeHtml(dateFormatted)}</span>
+            <span class="txn-utr">UTR: ${escapeHtml(tx.utr)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Attach click listener to each txn row to open receipt slip
+  container.querySelectorAll('.txn-row').forEach(row => {
+    row.addEventListener('click', () => {
+      const id = row.getAttribute('data-txn-id');
+      const txn = payTxnHistory.find(t => t.id === id);
+      if (txn) openReceiptModal(txn);
+    });
+  });
+}
+
+function openReceiptModal(txn) {
+  const modal = document.querySelector('#txn-receipt-modal');
+  const body = document.querySelector('#receipt-modal-content');
+  if (!modal || !body || !txn) return;
+
+  const isCredit = txn.type === 'credit';
+  const formattedDate = new Date(txn.timestamp).toLocaleString('en-IN', {
+    dateStyle: 'full',
+    timeStyle: 'medium'
+  });
+
+  body.innerHTML = `
+    <div class="receipt-slip-card">
+      <div class="receipt-crest">
+        <img src="emblem.webp" alt="Ashoka Emblem" class="slip-emblem">
+        <div class="slip-org">
+          <h4>राष्ट्रीय जनपे नेटवर्क · NPCI BHARAT UPI</h4>
+          <span class="slip-compliance">DPDP Act 2023 Cryptographically Signed Token</span>
+        </div>
+      </div>
+
+      <div class="receipt-amount-hero ${isCredit ? 'hero-credit' : 'hero-debit'}">
+        <span class="slip-symbol">${isCredit ? '+' : '-'}₹</span>
+        <h2 class="slip-amount-num">${Number(txn.amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</h2>
+        <span class="slip-status-pill">✓ TRANSACTION ${escapeHtml(txn.status)}</span>
+      </div>
+
+      <div class="receipt-table">
+        <div class="slip-row">
+          <span class="slip-label">Payment Category</span>
+          <strong class="slip-val">${escapeHtml(txn.category || 'UPI Transfer')}</strong>
+        </div>
+        <div class="slip-row">
+          <span class="slip-label">Paid To / From</span>
+          <strong class="slip-val">${escapeHtml(txn.counterparty || txn.title)}</strong>
+        </div>
+        <div class="slip-row">
+          <span class="slip-label">UPI ID (VPA)</span>
+          <strong class="slip-val">${escapeHtml(txn.vpa || 'npci.direct@upi')}</strong>
+        </div>
+        <div class="slip-row">
+          <span class="slip-label">Linked Bank</span>
+          <strong class="slip-val">${escapeHtml(txn.bank || 'State Bank of India (•••• 9482)')}</strong>
+        </div>
+        <div class="slip-row highlight">
+          <span class="slip-label">NPCI UTR Ref Number</span>
+          <strong class="slip-val utr-copy-val">${escapeHtml(txn.utr)}</strong>
+        </div>
+        <div class="slip-row">
+          <span class="slip-label">Date & Time</span>
+          <strong class="slip-val">${escapeHtml(formattedDate)}</strong>
+        </div>
+        ${txn.note ? `
+        <div class="slip-row">
+          <span class="slip-label">Remarks / Note</span>
+          <strong class="slip-val">${escapeHtml(txn.note)}</strong>
+        </div>` : ''}
+      </div>
+
+      <div class="slip-actions">
+        <button type="button" class="btn-slip-share" id="btn-slip-share-action">
+          <span>📤 Share Receipt Slip</span>
+        </button>
+        <button type="button" class="btn-slip-close" id="btn-slip-close-action">
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+  `;
+
+  modal.showModal();
+
+  const shareBtn = body.querySelector('#btn-slip-share-action');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', () => {
+      if (navigator.share) {
+        navigator.share({
+          title: `UPI Payment Receipt - UTR ${txn.utr}`,
+          text: `Payment of ₹${txn.amount} to ${txn.counterparty || txn.title} successful. NPCI UTR: ${txn.utr}`
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(`UPI Receipt: ₹${txn.amount} | UTR: ${txn.utr}`);
+        showToast('Receipt details copied to clipboard 📋');
+      }
+    });
+  }
+
+  const closeBtn = body.querySelector('#btn-slip-close-action');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => modal.close());
+  }
+}
+
+function initBharatPay() {
+  // 1. Balance Mask Toggle
+  const toggleBalBtn = document.querySelector('#toggle-balance-mask-btn');
+  if (toggleBalBtn) {
+    toggleBalBtn.addEventListener('click', () => {
+      isBalanceMasked = !isBalanceMasked;
+      toggleBalBtn.textContent = isBalanceMasked ? '🙈' : '👁️';
+      updateDisplayedBalance();
+    });
+  }
+
+  // 2. VPA Copy Buttons
+  const copyVpaBtn = document.querySelector('#copy-vpa-btn');
+  const modalCopyVpa = document.querySelector('#btn-modal-copy-upi');
+  const copyHandler = () => {
+    const vpa = (payAccountData && payAccountData.user && payAccountData.user.primaryVpa) || 'arvind.sen@janpay';
+    navigator.clipboard.writeText(vpa);
+    showToast(`UPI ID copied: ${vpa} 📋`);
+  };
+  if (copyVpaBtn) copyVpaBtn.addEventListener('click', copyHandler);
+  if (modalCopyVpa) modalCopyVpa.addEventListener('click', copyHandler);
+
+  // 3. Transfer Modal & Stepper Logic
+  const transferModal = document.querySelector('#pay-transfer-modal');
+  const closeTransferModal = document.querySelector('#close-transfer-modal');
+  const stepForm = document.querySelector('#transfer-step-form');
+  const stepPin = document.querySelector('#transfer-step-pin');
+  const stepSuccess = document.querySelector('#transfer-step-success');
+
+  function openTransferModal(opts = {}) {
+    if (!transferModal) return;
+    // Reset steps
+    stepForm.hidden = false;
+    stepPin.hidden = true;
+    stepSuccess.hidden = true;
+
+    const modalTitle = document.querySelector('#transfer-modal-title');
+    const recipientInput = document.querySelector('#transfer-recipient-input');
+    const amountInput = document.querySelector('#transfer-amount-input');
+    const noteInput = document.querySelector('#transfer-note-input');
+
+    if (modalTitle) modalTitle.textContent = opts.title || '⚡ त्वरित यूपीआई भुगतान · Quick Transfer';
+    if (recipientInput) {
+      recipientInput.value = opts.recipient || '';
+      recipientInput.placeholder = opts.placeholder || 'Mobile No. / UPI ID / Account No.';
+    }
+    if (amountInput) amountInput.value = opts.amount || '';
+    if (noteInput) noteInput.value = opts.note || '';
+
+    transferModal.showModal();
+    if (recipientInput && !opts.recipient) recipientInput.focus();
+    else if (amountInput) amountInput.focus();
+  }
+
+  if (closeTransferModal) {
+    closeTransferModal.addEventListener('click', () => transferModal.close());
+  }
+
+  // Quick Amount Chips
+  document.querySelectorAll('.amt-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const add = parseInt(chip.getAttribute('data-amt'), 10) || 0;
+      const amtInput = document.querySelector('#transfer-amount-input');
+      if (amtInput) {
+        const cur = parseInt(amtInput.value, 10) || 0;
+        amtInput.value = cur + add;
+      }
+    });
+  });
+
+  // Action Grid Tiles
+  const tileScanQr = document.querySelector('#tile-scan-qr');
+  if (tileScanQr) {
+    tileScanQr.addEventListener('click', () => {
+      const scanModal = document.querySelector('#pay-scan-qr-modal');
+      if (scanModal) scanModal.showModal();
+    });
+  }
+
+  const tileToMobile = document.querySelector('#tile-to-mobile');
+  if (tileToMobile) {
+    tileToMobile.addEventListener('click', () => {
+      openTransferModal({
+        title: '📱 मोबाइल नंबर पर भेजें · Pay to Mobile',
+        placeholder: 'Enter 10-digit mobile number'
+      });
+    });
+  }
+
+  const tileToUpi = document.querySelector('#tile-to-upi');
+  if (tileToUpi) {
+    tileToUpi.addEventListener('click', () => {
+      openTransferModal({
+        title: '🆔 यूपीआई आईडी पर भेजें · Pay to UPI ID',
+        placeholder: 'e.g. name@upi or name@janpay'
+      });
+    });
+  }
+
+  const tileToBank = document.querySelector('#tile-to-bank');
+  if (tileToBank) {
+    tileToBank.addEventListener('click', () => {
+      openTransferModal({
+        title: '🏛️ बैंक खाते में भेजें · Transfer to Bank Account',
+        placeholder: 'Account Number & IFSC Code'
+      });
+    });
+  }
+
+  const tileSelf = document.querySelector('#tile-self-transfer');
+  if (tileSelf) {
+    tileSelf.addEventListener('click', () => {
+      openTransferModal({
+        title: '🔁 स्वयं के खाते में भेजें · Self Account Transfer',
+        recipient: 'HDFC Bank (•••• 3108 - Arvind Sen)',
+        amount: '5000',
+        note: 'Savings to Salary A/c Transfer'
+      });
+    });
+  }
+
+  const tilePassbook = document.querySelector('#tile-passbook');
+  if (tilePassbook) {
+    tilePassbook.addEventListener('click', () => {
+      const pbCard = document.querySelector('#passbook-section');
+      if (pbCard) pbCard.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  const tileSplit = document.querySelector('#tile-split-bill');
+  if (tileSplit) {
+    tileSplit.addEventListener('click', () => {
+      openTransferModal({
+        title: '⚡ बिल विभाजित करें · Split Group Bill',
+        placeholder: 'Enter mobile or group name',
+        note: 'Group Civic Dinner Split'
+      });
+    });
+  }
+
+  const tileKisan = document.querySelector('#tile-kisan-pay');
+  if (tileKisan) {
+    tileKisan.addEventListener('click', () => {
+      openTransferModal({
+        title: '🌾 किसान सीधी खरीद · Kisan Mandi Direct',
+        recipient: 'Ramesh Kisan Cooperative (Ludhiana)',
+        amount: '2850',
+        note: 'Desi Sharbati Wheat 1 Quintal'
+      });
+    });
+  }
+
+  // Step 1 -> Step 2 (Proceed to PIN)
+  const proceedBtn = document.querySelector('#btn-proceed-to-pin');
+  if (proceedBtn) {
+    proceedBtn.addEventListener('click', () => {
+      const recipient = (document.querySelector('#transfer-recipient-input').value || '').trim();
+      const amount = parseFloat(document.querySelector('#transfer-amount-input').value) || 0;
+      const note = (document.querySelector('#transfer-note-input').value || '').trim();
+      const bankSelect = document.querySelector('#transfer-bank-select');
+      const bankId = bankSelect ? bankSelect.value : 'bank_sbi_01';
+
+      if (!recipient) {
+        showToast('Please enter recipient mobile or UPI ID');
+        return;
+      }
+      if (amount <= 0) {
+        showToast('Please enter a valid amount greater than ₹0');
+        return;
+      }
+
+      currentPendingTransfer = { recipient, amount, note, bankId };
+
+      // Update PIN screen header
+      const payingToEl = document.querySelector('#pin-paying-to-name');
+      if (payingToEl) {
+        payingToEl.textContent = `Paying ₹${Number(amount).toLocaleString('en-IN')} to ${recipient}`;
+      }
+
+      // Reset PIN keypad
+      enteredUpiPin = '';
+      updatePinDots();
+
+      stepForm.hidden = true;
+      stepPin.hidden = false;
+    });
+  }
+
+  function updatePinDots() {
+    for (let i = 1; i <= 6; i++) {
+      const dot = document.querySelector(`#pdot-${i}`);
+      if (dot) {
+        dot.classList.toggle('filled', i <= enteredUpiPin.length);
+      }
+    }
+  }
+
+  // Keypad clicks for Transfer PIN
+  document.querySelectorAll('.key-btn[data-key]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.getAttribute('data-key');
+      if (enteredUpiPin.length < 6) {
+        enteredUpiPin += k;
+        updatePinDots();
+      }
+    });
+  });
+
+  const backKey = document.querySelector('#btn-keypad-back');
+  if (backKey) {
+    backKey.addEventListener('click', () => {
+      if (enteredUpiPin.length > 0) {
+        enteredUpiPin = enteredUpiPin.slice(0, -1);
+        updatePinDots();
+      }
+    });
+  }
+
+  const touchIdKey = document.querySelector('#btn-keypad-touchid');
+  if (touchIdKey) {
+    touchIdKey.addEventListener('click', () => {
+      enteredUpiPin = '994411';
+      updatePinDots();
+      showToast('Touch ID Biometric Authenticated ✓');
+    });
+  }
+
+  // Step 2: Confirm Payment & Call Backend
+  const submitPinBtn = document.querySelector('#btn-submit-upi-pin');
+  if (submitPinBtn) {
+    submitPinBtn.addEventListener('click', async () => {
+      if (enteredUpiPin.length !== 6) {
+        showToast('Please enter your complete 6-digit UPI PIN');
+        return;
+      }
+
+      submitPinBtn.disabled = true;
+      submitPinBtn.innerHTML = '<span>Verifying with NPCI Gateway…</span>';
+
+      try {
+        const payload = {
+          ...currentPendingTransfer,
+          upiPin: enteredUpiPin
+        };
+
+        const res = await fetch('/api/pay/transfer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (data.success && data.transaction) {
+          playSuccessTone();
+
+          // Transition to Step 3
+          stepPin.hidden = true;
+          stepSuccess.hidden = false;
+
+          document.querySelector('#success-amount-display').textContent = `₹${Number(data.transaction.amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+          document.querySelector('#success-recipient-display').textContent = `Paid to ${data.transaction.counterparty || data.transaction.title}`;
+          document.querySelector('#success-utr-display').textContent = data.transaction.utr;
+
+          showToast('Payment Successful! NPCI UTR Generated ⚡');
+
+          // Refresh state
+          fetchPayAccount();
+          fetchPayHistory();
+
+          // Save active receipt
+          currentPendingTransfer.lastTxn = data.transaction;
+        } else {
+          showToast(data.message || 'Payment failed. Please verify your PIN.');
+        }
+      } catch (err) {
+        showToast('Network error contacting payment switch');
+      } finally {
+        submitPinBtn.disabled = false;
+        submitPinBtn.innerHTML = '<span>Confirm Payment ✓</span>';
+      }
+    });
+  }
+
+  // Step 3 Actions
+  const viewReceiptBtn = document.querySelector('#btn-view-success-receipt');
+  if (viewReceiptBtn) {
+    viewReceiptBtn.addEventListener('click', () => {
+      if (currentPendingTransfer && currentPendingTransfer.lastTxn) {
+        openReceiptModal(currentPendingTransfer.lastTxn);
+      }
+    });
+  }
+
+  const closeTransferSuccess = document.querySelector('#btn-close-transfer-success');
+  if (closeTransferSuccess) {
+    closeTransferSuccess.addEventListener('click', () => {
+      transferModal.close();
+      stepForm.hidden = false;
+      stepPin.hidden = true;
+      stepSuccess.hidden = true;
+    });
+  }
+
+  // 4. Check Balance Modal Logic
+  const cbModal = document.querySelector('#pay-check-balance-modal');
+  const openCbBtn = document.querySelector('#open-check-balance-modal-btn');
+  const closeCbBtn = document.querySelector('#close-check-balance-modal');
+  const cbKeypadView = document.querySelector('#cb-keypad-view');
+  const cbResultView = document.querySelector('#cb-result-view');
+
+  if (openCbBtn && cbModal) {
+    openCbBtn.addEventListener('click', () => {
+      enteredCbPin = '';
+      updateCbDots();
+      cbKeypadView.hidden = false;
+      cbResultView.hidden = true;
+      cbModal.showModal();
+    });
+  }
+
+  if (closeCbBtn && cbModal) {
+    closeCbBtn.addEventListener('click', () => cbModal.close());
+  }
+
+  function updateCbDots() {
+    for (let i = 1; i <= 6; i++) {
+      const dot = document.querySelector(`#cbdot-${i}`);
+      if (dot) dot.classList.toggle('filled', i <= enteredCbPin.length);
+    }
+  }
+
+  document.querySelectorAll('.cb-key[data-key]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.getAttribute('data-key');
+      if (enteredCbPin.length < 6) {
+        enteredCbPin += k;
+        updateCbDots();
+      }
+    });
+  });
+
+  const cbBack = document.querySelector('#btn-cb-back');
+  if (cbBack) {
+    cbBack.addEventListener('click', () => {
+      if (enteredCbPin.length > 0) {
+        enteredCbPin = enteredCbPin.slice(0, -1);
+        updateCbDots();
+      }
+    });
+  }
+
+  const cbTouchId = document.querySelector('#btn-cb-touchid');
+  if (cbTouchId) {
+    cbTouchId.addEventListener('click', () => {
+      enteredCbPin = '994411';
+      updateCbDots();
+      showToast('Biometric Authenticated ✓');
+    });
+  }
+
+  const cbSubmit = document.querySelector('#btn-submit-cb-pin');
+  if (cbSubmit) {
+    cbSubmit.addEventListener('click', async () => {
+      if (enteredCbPin.length !== 6) {
+        showToast('Please enter your 6-digit UPI PIN');
+        return;
+      }
+      cbSubmit.disabled = true;
+      cbSubmit.textContent = 'Verifying with Bank…';
+
+      try {
+        const res = await fetch('/api/pay/check-balance', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            bankId: 'bank_sbi_01',
+            upiPin: enteredCbPin
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          cbKeypadView.hidden = true;
+          cbResultView.hidden = false;
+          document.querySelector('#cb-result-balance').textContent = `₹${Number(data.balance).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+          document.querySelector('#cb-result-timestamp').textContent = `Verified at ${new Date(data.timestamp).toLocaleTimeString('en-IN')} · NPCI Secure Switch`;
+        } else {
+          showToast(data.message || 'Incorrect UPI PIN');
+        }
+      } catch (err) {
+        showToast('Error checking balance');
+      } finally {
+        cbSubmit.disabled = false;
+        cbSubmit.textContent = 'Verify PIN & Check Balance';
+      }
+    });
+  }
+
+  const cbDone = document.querySelector('#btn-cb-done');
+  if (cbDone) cbDone.addEventListener('click', () => cbModal.close());
+
+  // 5. My Bharat QR Modal
+  const myQrModal = document.querySelector('#pay-my-qr-modal');
+  const openMyQrBtn = document.querySelector('#open-my-qr-btn');
+  const closeMyQrBtn = document.querySelector('#close-my-qr-modal');
+
+  if (openMyQrBtn && myQrModal) {
+    openMyQrBtn.addEventListener('click', () => myQrModal.showModal());
+  }
+  if (closeMyQrBtn && myQrModal) {
+    closeMyQrBtn.addEventListener('click', () => myQrModal.close());
+  }
+
+  const updateQrAmtBtn = document.querySelector('#btn-update-qr-amount');
+  if (updateQrAmtBtn) {
+    updateQrAmtBtn.addEventListener('click', async () => {
+      const amt = parseFloat(document.querySelector('#qr-custom-amount-input').value) || 0;
+      try {
+        const res = await fetch('/api/pay/request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amount: amt, note: 'Payment to Arvind Sen' })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(amt > 0 ? `Bharat QR updated for ₹${amt} ✓` : 'Bharat QR updated for any amount ✓');
+        }
+      } catch (err) {
+        showToast('Failed to update QR');
+      }
+    });
+  }
+
+  const downloadQrBtn = document.querySelector('#btn-download-qr-img');
+  if (downloadQrBtn) {
+    downloadQrBtn.addEventListener('click', () => {
+      showToast('Bharat QR saved to Photos / Gallery 📥');
+    });
+  }
+
+  // 6. Scan QR Modal & Instant Test Shortcuts
+  const scanQrModal = document.querySelector('#pay-scan-qr-modal');
+  const closeScanModal = document.querySelector('#close-scan-qr-modal');
+  if (closeScanModal && scanQrModal) {
+    closeScanModal.addEventListener('click', () => scanQrModal.close());
+  }
+
+  const scanKisanBtn = document.querySelector('#scan-kisan-demo-btn');
+  if (scanKisanBtn) {
+    scanKisanBtn.addEventListener('click', () => {
+      scanQrModal.close();
+      openTransferModal({
+        title: '🌾 किसान मंडी सीधी खरीद · Ramesh Kisan',
+        recipient: 'Ramesh Kisan Cooperative (Ludhiana)',
+        amount: '2850',
+        note: 'Desi Sharbati Wheat & Cold-Pressed Mustard Oil'
+      });
+    });
+  }
+
+  const scanOndcBtn = document.querySelector('#scan-ondc-demo-btn');
+  if (scanOndcBtn) {
+    scanOndcBtn.addEventListener('click', () => {
+      scanQrModal.close();
+      openTransferModal({
+        title: '🧶 ओएनडीसी हथकरघा बुनकर · Bhagalpur Silk',
+        recipient: 'Bhagalpur Silk Handloom Guild (ONDC)',
+        amount: '3400',
+        note: 'Pure Bhagalpuri Tussar Silk Saree'
+      });
+    });
+  }
+
+  // 7. RuPay Platinum Card Controls
+  const rupayCard = document.querySelector('#rupay-interactive-card');
+  const flipBtn = document.querySelector('#btn-flip-card');
+  const flipBackBtn = document.querySelector('#btn-flip-card-back');
+
+  const flipCard = () => {
+    if (rupayCard) rupayCard.classList.toggle('flipped');
+  };
+  if (flipBtn) flipBtn.addEventListener('click', flipCard);
+  if (flipBackBtn) flipBackBtn.addEventListener('click', flipCard);
+
+  const maskNumBtn = document.querySelector('#toggle-card-number-mask');
+  if (maskNumBtn) {
+    maskNumBtn.addEventListener('click', () => {
+      isCardNumberMasked = !isCardNumberMasked;
+      maskNumBtn.textContent = isCardNumberMasked ? '👁️' : '🙈';
+      renderCreditCard();
+    });
+  }
+
+  const lockCardToggle = document.querySelector('#toggle-lock-card');
+  if (lockCardToggle) {
+    lockCardToggle.addEventListener('change', async () => {
+      const willLock = !lockCardToggle.checked;
+      try {
+        const res = await fetch('/api/credit-card/toggle-lock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ isLocked: willLock })
+        });
+        const data = await res.json();
+        if (data.success) {
+          if (creditCardData) creditCardData.isLocked = data.isLocked;
+          const label = document.querySelector('#card-lock-label');
+          if (label) label.textContent = data.isLocked ? 'Card Frozen / Locked' : 'Card Active';
+          showToast(data.message);
+        }
+      } catch (e) {
+        showToast('Failed to update card status');
+      }
+    });
+  }
+
+  // 1-Click Pay Credit Card Bill via UPI
+  const payCcBillBtn = document.querySelector('#btn-pay-credit-card-bill');
+  if (payCcBillBtn) {
+    payCcBillBtn.addEventListener('click', async () => {
+      if (!creditCardData || creditCardData.currentOutstanding <= 0) {
+        showToast('No outstanding bill due on this RuPay card');
+        return;
+      }
+
+      payCcBillBtn.disabled = true;
+      payCcBillBtn.innerHTML = '<span>⚡ Processing UPI 1-Click Bill Pay…</span>';
+
+      try {
+        const res = await fetch('/api/credit-card/pay-bill', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            amount: creditCardData.currentOutstanding,
+            bankId: 'bank_sbi_01',
+            upiPin: '994411'
+          })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          playSuccessTone();
+          showToast(`₹${Number(data.amountPaid).toLocaleString('en-IN')} Credit Card Bill Paid in Full via UPI ⚡`);
+          fetchCreditCard();
+          fetchPayAccount();
+          fetchPayHistory();
+
+          if (data.upiTransaction) {
+            openReceiptModal(data.upiTransaction);
+          }
+        } else {
+          showToast(data.message || 'Payment failed');
+        }
+      } catch (err) {
+        showToast('Network error during bill payment');
+      } finally {
+        payCcBillBtn.disabled = false;
+      }
+    });
+  }
+
+  // 8. Apply for Credit Card Modal
+  const ccApplyModal = document.querySelector('#cc-apply-modal');
+  const openCcApplyBtn = document.querySelector('#open-cc-apply-modal-btn');
+  const closeCcApplyBtn = document.querySelector('#close-cc-apply-modal');
+  const ccApplyForm = document.querySelector('#cc-apply-form');
+  const ccApprovalBox = document.querySelector('#cc-approval-result');
+
+  if (openCcApplyBtn && ccApplyModal) {
+    openCcApplyBtn.addEventListener('click', () => {
+      if (ccApplyForm) ccApplyForm.hidden = false;
+      if (ccApprovalBox) ccApprovalBox.hidden = true;
+      ccApplyModal.showModal();
+    });
+  }
+  if (closeCcApplyBtn && ccApplyModal) {
+    closeCcApplyBtn.addEventListener('click', () => ccApplyModal.close());
+  }
+
+  const incomeRange = document.querySelector('#cc-app-income-range');
+  const incomeDisplay = document.querySelector('#cc-income-display');
+  if (incomeRange && incomeDisplay) {
+    incomeRange.addEventListener('input', () => {
+      incomeDisplay.textContent = `₹${Number(incomeRange.value).toLocaleString('en-IN')} / year`;
+    });
+  }
+
+  if (ccApplyForm) {
+    ccApplyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.querySelector('#btn-submit-cc-app');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Conducting Digital DPDP Credit Evaluation…';
+
+      try {
+        const payload = {
+          fullName: document.querySelector('#cc-app-name').value,
+          pan: document.querySelector('#cc-app-pan').value,
+          annualIncome: parseInt(incomeRange ? incomeRange.value : 850000, 10),
+          employment: document.querySelector('#cc-app-emp').value
+        };
+
+        const res = await fetch('/api/credit-card/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (data.success && data.card) {
+          playSuccessTone();
+          ccApplyForm.hidden = true;
+          ccApprovalBox.hidden = false;
+          fetchCreditCard();
+          showToast('Sovereign RuPay Card Approved & Issued! 💳');
+        } else {
+          showToast(data.message || 'Application could not be processed');
+        }
+      } catch (err) {
+        showToast('Application processing failed');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Instant Digital Approval & Issue Virtual RuPay Card ⚡';
+      }
+    });
+  }
+
+  const ccActivatedBtn = document.querySelector('#btn-cc-activated');
+  if (ccActivatedBtn && ccApplyModal) {
+    ccActivatedBtn.addEventListener('click', () => {
+      ccApplyModal.close();
+      const cardSec = document.querySelector('.rupay-card-section');
+      if (cardSec) cardSec.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  // 9. Recharges & Utility Bills Modal
+  const billModal = document.querySelector('#pay-bill-recharge-modal');
+  const closeBillModal = document.querySelector('#close-bill-modal');
+  const billForm = document.querySelector('#bill-pay-form');
+  const providerSelect = document.querySelector('#bill-provider-select');
+  const plansContainer = document.querySelector('#quick-bill-plans');
+
+  const BILL_PROVIDERS = {
+    'Mobile Prepaid': ['Jio Prepaid', 'Airtel Prepaid', 'Vi (Vodafone Idea)', 'BSNL 4G Sovereign'],
+    'Electricity': ['Tata Power Delhi', 'BSES Rajdhani', 'MSEDCL Maharashtra', 'BESCOM Bengaluru', 'UPPCL Urban'],
+    'FASTag Recharge': ['NHAI FASTag (SBI)', 'ICICI Bank FASTag', 'Paytm Payments FASTag', 'HDFC Bank FASTag'],
+    'LPG Gas Cylinder': ['Indane Gas (IOCL)', 'Bharat Gas (BPCL)', 'HP Gas (HPCL)'],
+    'DTH Cable': ['Tata Play DTH', 'Airtel Digital TV', 'Dish TV Bharat', 'Sun Direct'],
+    'Water Tax': ['Delhi Jal Board (DJB)', 'Pune Municipal Corporation Jal', 'BMC Water Department', 'BWSSB Bengaluru']
+  };
+
+  const BILL_SAMPLE_PLANS = {
+    'Mobile Prepaid': [299, 479, 666, 839, 2999],
+    'FASTag Recharge': [500, 1000, 2000],
+    'Electricity': [1250, 2480, 3600],
+    'LPG Gas Cylinder': [853],
+    'DTH Cable': [350, 499, 799],
+    'Water Tax': [420, 850]
+  };
+
+  document.querySelectorAll('.bill-tile-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const type = btn.getAttribute('data-bill-type') || 'Mobile Prepaid';
+      const modalTitle = document.querySelector('#bill-modal-title');
+      const providerLabel = document.querySelector('#bill-provider-label');
+      const idLabel = document.querySelector('#bill-identifier-label');
+      const idInput = document.querySelector('#bill-identifier-input');
+      const amtInput = document.querySelector('#bill-amount-input');
+
+      if (modalTitle) modalTitle.textContent = `${btn.querySelector('.bill-icon').textContent} ${type} · Bharat BillPay`;
+      if (providerLabel) providerLabel.textContent = `${type} Provider / Board:`;
+      if (idLabel) {
+        idLabel.textContent = type.includes('Mobile') ? 'Mobile Number (10 Digits):' : 'Consumer Account / Meter Number:';
+      }
+      if (idInput) {
+        idInput.placeholder = type.includes('Mobile') ? 'e.g. 9876543210' : 'e.g. CA-102948201';
+        idInput.value = type.includes('Mobile') ? '9876543210' : '102948201';
+      }
+
+      // Populate provider select
+      const providers = BILL_PROVIDERS[type] || ['National Sovereign Utility'];
+      if (providerSelect) {
+        providerSelect.innerHTML = providers.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+      }
+
+      // Populate quick plans
+      const plans = BILL_SAMPLE_PLANS[type] || [299, 500, 1000];
+      if (plansContainer) {
+        plansContainer.innerHTML = plans.map(p => 
+          `<button type="button" class="plan-chip" data-amt="${p}">₹${p}</button>`
+        ).join('');
+        plansContainer.querySelectorAll('.plan-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            if (amtInput) amtInput.value = chip.getAttribute('data-amt');
+          });
+        });
+      }
+
+      if (amtInput) amtInput.value = plans[0] || 299;
+
+      billModal.setAttribute('data-active-bill-type', type);
+      billModal.showModal();
+    });
+  });
+
+  if (closeBillModal && billModal) {
+    closeBillModal.addEventListener('click', () => billModal.close());
+  }
+
+  if (billForm) {
+    billForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.querySelector('#btn-submit-bill-pay');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing Bharat BillPay (BBPS)…';
+
+      try {
+        const billType = billModal.getAttribute('data-active-bill-type') || 'Utility';
+        const provider = providerSelect ? providerSelect.value : 'Sovereign Utility';
+        const identifier = document.querySelector('#bill-identifier-input').value;
+        const amount = parseFloat(document.querySelector('#bill-amount-input').value) || 0;
+        const bankSelect = document.querySelector('#bill-bank-select');
+        const bankId = bankSelect ? bankSelect.value : 'bank_sbi_01';
+
+        const res = await fetch('/api/pay/recharge-bill', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            billType,
+            operator: provider,
+            consumerIdentifier: identifier,
+            amount,
+            bankId,
+            upiPin: '994411'
+          })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          playSuccessTone();
+          billModal.close();
+          showToast(`₹${amount} ${billType} Paid Successfully! BBPS Ref: ${data.bbpsRef} ⚡`);
+          fetchPayAccount();
+          fetchPayHistory();
+
+          if (data.upiTransaction) {
+            openReceiptModal(data.upiTransaction);
+          }
+        } else {
+          showToast(data.message || 'Bill payment failed');
+        }
+      } catch (err) {
+        showToast('Error during bill processing');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Pay Bill via Bharat UPI ⚡';
+      }
+    });
+  }
+
+  // 10. Passbook Filter Pills
+  document.querySelectorAll('.pb-filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.pb-filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activePayFilter = pill.getAttribute('data-pb-filter') || 'all';
+      fetchPayHistory(activePayFilter);
+    });
+  });
+
+  // 11. Receipt Modal Close
+  const closeReceiptModal = document.querySelector('#close-receipt-modal');
+  const receiptModal = document.querySelector('#txn-receipt-modal');
+  if (closeReceiptModal && receiptModal) {
+    closeReceiptModal.addEventListener('click', () => receiptModal.close());
+  }
+}
+

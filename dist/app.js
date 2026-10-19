@@ -8,7 +8,9 @@ const pillars = [
   ['A voice for the next generation','Open minds and meaningful participation.','Give young people, including Gen Z, a meaningful voice in shaping India’s future. Encourage digital literacy, community participation and responsible technology. Use social media to explain ideas, listen to concerns and share progress honestly. Protect privacy and provide human support when automated systems fail.','<path d="M4 4h24v18H15l-8 7v-7H4Z"/><path d="M9 10h14M9 16h9"/>'],
   ['From local grounds to the Olympics','Discover talent. Support dedication. Create opportunity.','Develop more Indian Olympians and medal contenders through school sports, early talent identification, qualified coaches and maintained training facilities. Support promising athletes with nutrition, equipment, competition opportunities and education, regardless of family income.','<path d="M9 4h14v10a7 7 0 0 1-14 0Zm0 3H3v5q0 7 8 7M23 7h6v5q0 7-8 7M16 21v7M9 29h14"/>'],
   ['Homegrown software & AI','Built in India. Useful to India. Ready for the world.','Help Indian developers, researchers and entrepreneurs create globally competitive software, AI products and digital platforms. Strengthen practical technology education, research and access to computing resources, with quality, privacy and security built in. Consider energy use and environmental impact as technology grows.','<rect x="8" y="8" width="16" height="16" rx="2"/><path d="M12 1v7M20 1v7M12 24v7M20 24v7M1 12h7M1 20h7M24 12h7M24 20h7"/><path d="m12 17 4-5 4 5-4 4Z"/>'],
-  ['Discover more of India','Travel across states. Connect across cultures.','Give people compelling reasons to explore other Indian states. Preserve heritage and develop distinctive museums, cultural centres, festivals, nature trails, sporting destinations and family attractions. Pair them with cleanliness, safety, accessibility, transport and maintenance, creating local opportunities while respecting the environment.','<path d="m3 8 9-4 8 4 9-4v23l-9 3-8-4-9 4ZM12 4v22M20 8v22"/>']
+  ['Discover more of India','Travel across states. Connect across cultures.','Give people compelling reasons to explore other Indian states. Preserve heritage and develop distinctive museums, cultural centres, festivals, nature trails, sporting destinations and family attractions. Pair them with cleanliness, safety, accessibility, transport and maintenance, creating local opportunities while respecting the environment.','<path d="m3 8 9-4 8 4 9-4v23l-9 3-8-4-9 4ZM12 4v22M20 8v22"/>'],
+  ['Senior citizens as national assets','Lifelong wisdom, intergenerational mentorship, and elder healthcare dignity.','Reframe elders not as dependents, but as our most respected civilisational resource. Establish national Elder Mentorship Guilds to advise young innovators and schools, guarantee universal geriatric & palliative care under Ayushman-Adhunik clinics, safeguard lifelong pension dignity, and foster intergenerational community hubs where lived wisdom actively guides modern nation-building.','<circle cx="16" cy="10" r="5"/><path d="M7 28c0-5 4-9 9-9s9 4 9 9"/><path d="M12 18h8"/><circle cx="25" cy="14" r="3"/><path d="M21 28c0-3 2-5 5-5s5 2 5 5"/>'],
+  ['Each one, plant one','A billion-tree green canopy for climate resilience, sacred groves, and urban forestry.','Mobilize every citizen, farmer, and student to plant and nurture at least one indigenous tree. Integrate satellite and geotagged tree survival tracking with direct civic incentives and carbon credits for farmers. Restore degraded riverbanks, expand urban Miyawaki forests, and protect sacred groves (Deorais) as living national heritage.','<path d="M16 30V18M16 18c-5-2-9-7-9-12 5 0 9 4 9 12Zm0 0c5-2 9-7 9-12-5 0-9 4-9 12Z"/><circle cx="16" cy="7" r="4"/><path d="M11 26h10"/>']
 ];
 
 // Poll and voted state
@@ -25,7 +27,7 @@ let storageAvailable = true;
 try {
   saved = JSON.parse(localStorage.getItem('abp-priorities') || '[]');
   if (!Array.isArray(saved)) saved = [];
-  saved = saved.filter(n => Number.isInteger(n) && n >= 0 && n < 9);
+  saved = saved.filter(n => Number.isInteger(n) && n >= 0 && n < 11);
 } catch {
   saved = [];
   storageAvailable = false;
@@ -102,7 +104,7 @@ async function loadPolls() {
 function renderPillars() {
   if (!grid) return;
   // Authentic high civic consensus percentages across party pillars
-  const baseEndorsements = [94, 98, 96, 93, 97, 95, 92, 98, 94];
+  const baseEndorsements = [94, 98, 96, 93, 97, 95, 92, 98, 94, 99, 98];
 
   grid.innerHTML = pillars.map((p, i) => {
     const hasVoted = votedPillars.has(i);

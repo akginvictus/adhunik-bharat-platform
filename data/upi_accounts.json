@@ -1,0 +1,37 @@
+{
+  "user": {
+    "name": "Arvind Sen",
+    "phone": "+91 98765 43210",
+    "primaryVpa": "arvind.sen@janpay",
+    "electorId": "DL-2026-X94821",
+    "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80"
+  },
+  "linkedBanks": [
+    {
+      "id": "bank_sbi_01",
+      "bankName": "State Bank of India",
+      "branch": "Parliament Street, New Delhi",
+      "accountNumber": "•••• 9482",
+      "fullAccountNumber": "30492819482",
+      "ifsc": "SBIN0000691",
+      "accountType": "Savings",
+      "balance": 35401,
+      "isPrimary": true,
+      "upiPin": "123456",
+      "bankLogo": "🏛️"
+    },
+    {
+      "id": "bank_hdfc_02",
+      "bankName": "HDFC Bank",
+      "branch": "Connaught Place, New Delhi",
+      "accountNumber": "•••• 3108",
+      "fullAccountNumber": "5010048193108",
+      "ifsc": "HDFC0000452",
+      "accountType": "Salary",
+      "balance": 115200,
+      "isPrimary": false,
+      "upiPin": "123456",
+      "bankLogo": "🏦"
+    }
+  ]
+}

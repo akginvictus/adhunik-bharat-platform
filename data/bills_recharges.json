@@ -1,0 +1,23 @@
+{
+  "mobileOperators": [
+    { "id": "jio", "name": "Reliance Jio", "icon": "📶", "popularPlans": [299, 719, 999] },
+    { "id": "airtel", "name": "Bharti Airtel", "icon": "🔴", "popularPlans": [319, 749, 1099] },
+    { "id": "vi", "name": "Vodafone Idea (Vi)", "icon": "🟡", "popularPlans": [299, 719, 839] }
+  ],
+  "electricityProviders": [
+    { "id": "tatapower", "name": "Tata Power (Delhi / Mumbai)", "icon": "⚡" },
+    { "id": "bses_rajdhani", "name": "BSES Rajdhani (Delhi)", "icon": "💡" },
+    { "id": "bescom", "name": "BESCOM (Bengaluru)", "icon": "🏢" },
+    { "id": "mahadiscom", "name": "MSEDCL Mahavitaran (Maharashtra)", "icon": "⚡" }
+  ],
+  "fastagBanks": [
+    { "id": "sbi_fastag", "name": "SBI FASTag", "icon": "🚗" },
+    { "id": "nhai_fastag", "name": "NHAI IHMCL FASTag", "icon": "🛣️" },
+    { "id": "icici_fastag", "name": "ICICI FASTag", "icon": "🚘" }
+  ],
+  "lpgProviders": [
+    { "id": "indane", "name": "Indane Gas (IOCL)", "icon": "🔥", "refillPrice": 803.0 },
+    { "id": "bharatgas", "name": "Bharat Gas (BPCL)", "icon": "⛽", "refillPrice": 803.0 },
+    { "id": "hpgas", "name": "HP Gas (HPCL)", "icon": "🔵", "refillPrice": 803.0 }
+  ]
+}

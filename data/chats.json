@@ -1,0 +1,130 @@
+[
+  {
+    "id": "conv_pune_south",
+    "name": "Pune South Civic Circle (पुणे दक्षिण मंडल)",
+    "type": "group",
+    "avatar": "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=100&auto=format&fit=crop&q=80",
+    "badge": "Vidhan Sabha 204",
+    "membersCount": 1420,
+    "unread": 2,
+    "description": "Active local constituency group for civic grievances and local governance audits.",
+    "messages": [
+      {
+        "id": "m1",
+        "sender": "Adv. Sneha Kulkarni",
+        "text": "Namaste members, we submitted the Katraj-Kondhwa road audit to the municipal commissioner today.",
+        "time": "10:14 AM",
+        "isUser": false
+      },
+      {
+        "id": "m2",
+        "sender": "Mahesh Patil (Ward Engineer)",
+        "text": "Received the report. Inspection scheduled for tomorrow morning at 9:30 AM.",
+        "time": "10:22 AM",
+        "isUser": false
+      },
+      {
+        "id": "m3",
+        "sender": "Arvind Sen (You)",
+        "text": "Thank you Mahesh ji. Our civic team will be present at the site with the SLA checklists.",
+        "time": "10:28 AM",
+        "isUser": true,
+        "ticks": "✓✓"
+      },
+      {
+        "id": "m4",
+        "sender": "Vikram Gadre",
+        "text": "🎙️ Voice Note on Katraj Drainage Work (0:38)",
+        "time": "10:35 AM",
+        "isUser": false,
+        "isVoiceNote": true,
+        "duration": "0:38"
+      },
+      {
+        "id": "msg_1792362344105",
+        "sender": "Arvind Sen (You)",
+        "handle": "arvind_sen_in",
+        "text": "Testing live message from citizen terminal",
+        "time": "12:25 AM",
+        "isUser": true,
+        "isVoiceNote": false,
+        "duration": "0:18",
+        "ticks": "✓✓"
+      }
+    ]
+  },
+  {
+    "id": "conv_adhunik_broadcast",
+    "name": "Adhunik Bharat Policy Desk (आधिकारिक नीति चैनल)",
+    "type": "channel",
+    "avatar": "emblem.webp",
+    "badge": "Verified Broadcast Channel",
+    "verified": "official",
+    "membersCount": "48.5K Subscribers",
+    "unread": 0,
+    "description": "Official 1-to-many broadcast channel for party manifesto drafts and policy releases.",
+    "messages": [
+      {
+        "id": "b1",
+        "sender": "Adhunik Bharat Policy Cell",
+        "text": "📜 Whitepaper Released: 'Sovereign Compute & Open-Weights Mandate for Bharat'. Public feedback open till Oct 25.",
+        "time": "Yesterday",
+        "isUser": false,
+        "readOnly": true
+      },
+      {
+        "id": "b2",
+        "sender": "Adhunik Bharat Policy Cell",
+        "text": "🌾 Direct Farm Logistics: 4 new FPO corridors activated connecting Ludhiana & Ratnagiri farmers directly with urban societies. Check the Seva Mini-App to order directly.",
+        "time": "9:00 AM",
+        "isUser": false,
+        "readOnly": true
+      }
+    ]
+  },
+  {
+    "id": "conv_dr_vikram",
+    "name": "Dr. Vikram Malhotra (Education Convener)",
+    "type": "direct",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80",
+    "badge": "Verified Citizen Rep",
+    "verified": "citizen",
+    "unread": 1,
+    "description": "National Education Taskforce Convener · Transforming District Polytechnics",
+    "messages": [
+      {
+        "id": "d1",
+        "sender": "Dr. Vikram Malhotra",
+        "text": "Namaste Arvind ji, I reviewed your proposal on district polytechnic apprenticeships.",
+        "time": "Yesterday",
+        "isUser": false
+      },
+      {
+        "id": "d2",
+        "sender": "Dr. Vikram Malhotra",
+        "text": "Can you join our zoom consultation on Thursday 4 PM with manufacturing MSME owners?",
+        "time": "11:05 AM",
+        "isUser": false
+      }
+    ]
+  },
+  {
+    "id": "conv_kisan_direct",
+    "name": "Kisan-Urban Direct Link (किसान-नागरिक मंच)",
+    "type": "group",
+    "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80",
+    "badge": "FPO Direct",
+    "membersCount": 890,
+    "unread": 0,
+    "description": "Farm-to-Society direct deliveries with fair prices and zero middlemen.",
+    "messages": [
+      {
+        "id": "k1",
+        "sender": "Harpreet Singh",
+        "text": "Sat Sri Akal! Tomato and seasonal vegetable dispatch from Ludhiana cooperative reached Pune hub today. Prices locked at ₹24/kg.",
+        "time": "8:30 AM",
+        "isUser": false
+      }
+    ]
+  }
+]

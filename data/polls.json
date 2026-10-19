@@ -1,0 +1,46 @@
+{
+  "0": {
+    "support": 1420,
+    "priority": 1180
+  },
+  "1": {
+    "support": 2890,
+    "priority": 2540
+  },
+  "2": {
+    "support": 2340,
+    "priority": 2010
+  },
+  "3": {
+    "support": 1980,
+    "priority": 1650
+  },
+  "4": {
+    "support": 2450,
+    "priority": 2210
+  },
+  "5": {
+    "support": 2180,
+    "priority": 1890
+  },
+  "6": {
+    "support": 1760,
+    "priority": 1430
+  },
+  "7": {
+    "support": 2720,
+    "priority": 2390
+  },
+  "8": {
+    "support": 1610,
+    "priority": 1320
+  },
+  "9": {
+    "support": 3120,
+    "priority": 2840
+  },
+  "10": {
+    "support": 2950,
+    "priority": 2680
+  }
+}

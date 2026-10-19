@@ -517,4 +517,190 @@
   }
 }
 
+/* ========================================================
+   APPLE / TESLA / GOOGLE INSPIRED SOVEREIGN EMBLEM SHOWCASE
+   ======================================================== */
+.hero {
+  min-height: auto !important;
+  padding-bottom: 50px !important;
+  overflow: visible !important;
+}
+
+.hero-art.sovereign-emblem-stage {
+  position: relative !important;
+  min-height: 520px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 30px 20px 20px !important;
+  margin: 0 auto !important;
+  max-width: 540px !important;
+  width: 100% !important;
+}
+
+.emblem-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -56%);
+  width: min(88vw, 420px);
+  height: min(88vw, 420px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 119, 38, 0.12) 0%, rgba(41, 87, 67, 0.05) 50%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.emblem-ring-outer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -56%);
+  width: min(92vw, 440px);
+  height: min(92vw, 440px);
+  border-radius: 50%;
+  border: 1px dashed rgba(41, 87, 67, 0.28);
+  pointer-events: none;
+  z-index: 1;
+  animation: slowOrbitSpin 140s linear infinite;
+}
+
+.emblem-ring-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -56%);
+  width: min(84vw, 395px);
+  height: min(84vw, 395px);
+  border-radius: 50%;
+  border: 1px solid rgba(212, 119, 38, 0.22);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes slowOrbitSpin {
+  from { transform: translate(-50%, -56%) rotate(0deg); }
+  to { transform: translate(-50%, -56%) rotate(360deg); }
+}
+
+.hero-art .emblem-disc {
+  width: min(78vw, 350px) !important;
+  height: min(78vw, 350px) !important;
+  aspect-ratio: 1 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 3 !important;
+  background: #ffffff !important;
+  box-shadow: 
+    0 24px 60px rgba(16, 46, 59, 0.12),
+    0 4px 16px rgba(16, 46, 59, 0.06),
+    0 0 0 1px rgba(217, 221, 211, 0.8),
+    0 0 0 8px rgba(255, 255, 255, 0.8) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 20px !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.hero-art .emblem-disc:hover {
+  transform: scale(1.025);
+  box-shadow: 
+    0 32px 75px rgba(16, 46, 59, 0.18),
+    0 6px 20px rgba(212, 119, 38, 0.1),
+    0 0 0 1px rgba(212, 119, 38, 0.4),
+    0 0 0 10px rgba(255, 255, 255, 0.95) !important;
+}
+
+.hero-art .emblem-disc img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  mix-blend-mode: normal !important;
+  padding: 6px;
+}
+
+.emblem-orbit-caption {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  z-index: 3;
+  background: rgba(248, 245, 237, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.emblem-orbit-caption.top-caption {
+  margin-bottom: 12px;
+}
+
+.emblem-orbit-caption.bottom-caption {
+  margin-top: -4px;
+  margin-bottom: 14px;
+  font-size: 10px;
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+.emblem-pedestal-card {
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(217, 221, 211, 0.95);
+  padding: 10px 22px;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 28px rgba(16, 46, 59, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.emblem-pedestal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(16, 46, 59, 0.1);
+}
+
+.pedestal-spark {
+  font-size: 16px;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.pedestal-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.pedestal-text strong {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.pedestal-text span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.principle-band {
+  margin-top: 15px !important;
+  position: relative !important;
+  z-index: 5 !important;
+  box-shadow: 0 10px 30px rgba(16, 46, 59, 0.08) !important;
+}
+
 

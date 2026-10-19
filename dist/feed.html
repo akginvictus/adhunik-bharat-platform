@@ -56,16 +56,25 @@
             <span class="nav-label">पहचान <small class="nav-label-sub">Citizen Pass</small></span>
           </button>
 
+          <!-- 5. BharatPay / जनपे (UPI & RuPay Card) -->
+          <button type="button" class="nav-item" data-app-mode="bharatpay">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <span class="badge-dot-live"></span>
+            </div>
+            <span class="nav-label">जनपे (UPI) <small class="nav-label-sub">UPI एवं रूपे कार्ड</small></span>
+          </button>
+
           <!-- Explore -->
           <button type="button" class="nav-item" data-action="explore">
             <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             <span class="nav-label">Explore Bharat</span>
           </button>
 
-          <!-- 9 Pillars Policy -->
+          <!-- 11 Pillars Policy -->
           <button type="button" class="nav-item" data-action="pillars-filter">
             <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-            <span class="nav-label">Nine Pillars</span>
+            <span class="nav-label">Eleven Pillars</span>
           </button>
 
           <!-- Theme Toggle -->
@@ -191,6 +200,14 @@
             <span class="mode-text">
               <span class="primary">पहचान</span>
               <span class="secondary">Pass</span>
+            </span>
+          </button>
+
+          <button type="button" class="mode-tab-btn" data-target-mode="bharatpay" role="tab" aria-selected="false">
+            <span class="mode-icon">⚡</span>
+            <span class="mode-text">
+              <span class="primary">जनपे</span>
+              <span class="secondary">UPI & Card</span>
             </span>
           </button>
         </div>
@@ -794,6 +811,304 @@
         </div>
       </section>
 
+      <!-- ================================================================
+           VIEW 5: BHARATPAY (जनपे) — PhonePe / Paytm Sovereign UPI & RuPay Credit Card
+           ================================================================ -->
+      <section id="view-bharatpay" class="app-view-container" hidden aria-label="BharatPay UPI & Sovereign RuPay Credit Card">
+        <div class="bharatpay-scroll-wrapper">
+
+          <!-- 1. Top Sovereign Wallet & Account Header -->
+          <div class="pay-wallet-hero">
+            <div class="pay-wallet-top">
+              <div class="pay-user-badge">
+                <div class="pay-avatar-ring">
+                  <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80" alt="Arvind Sen" class="pay-avatar-img">
+                  <span class="pay-verified-check">✓</span>
+                </div>
+                <div>
+                  <h3 class="pay-user-name">ARVIND SEN</h3>
+                  <div class="pay-vpa-row">
+                    <span class="pay-vpa" id="user-primary-vpa">arvind.sen@janpay</span>
+                    <button type="button" class="pay-copy-btn" id="copy-vpa-btn" title="Copy UPI ID">📋 Copy</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pay-npci-badge">
+                <span class="npci-flag">🇮🇳</span>
+                <span>NPCI BHARAT UPI</span>
+              </div>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="pay-balance-display-card">
+              <div class="balance-meta">
+                <span class="balance-bank-tag" id="pay-active-bank-tag">🏛️ State Bank of India (•••• 9482) · Primary</span>
+                <span class="balance-type-tag">Instant UPI 2.0</span>
+              </div>
+              <div class="balance-amount-row">
+                <span class="balance-currency">₹</span>
+                <span class="balance-value" id="pay-displayed-balance">48,650.00</span>
+                <button type="button" class="balance-toggle-btn" id="toggle-balance-mask-btn" title="Show/Hide Balance">👁️</button>
+              </div>
+              <div class="balance-action-row">
+                <button type="button" class="btn-check-balance-pin" id="open-check-balance-modal-btn">
+                  <span>🔒 Check Live Balance (UPI PIN)</span>
+                </button>
+                <button type="button" class="btn-add-bank" id="open-my-qr-btn">
+                  <span>📥 My Bharat QR</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Transfer Money 4x2 Grid (PhonePe / Paytm Iconic Core Grid) -->
+          <div class="pay-section-card">
+            <div class="pay-section-title">
+              <h3>धन अंतरण · Transfer Money</h3>
+              <span class="sec-tag">Zero Merchant Fee</span>
+            </div>
+            <div class="pay-action-grid">
+              <button type="button" class="pay-action-tile" id="tile-scan-qr">
+                <div class="tile-icon-bubble bg-purple">📷</div>
+                <span class="tile-label">Scan Any QR</span>
+              </button>
+              <button type="button" class="pay-action-tile" id="tile-to-mobile">
+                <div class="tile-icon-bubble bg-blue">📱</div>
+                <span class="tile-label">To Mobile</span>
+              </button>
+              <button type="button" class="pay-action-tile" id="tile-to-upi">
+                <div class="tile-icon-bubble bg-indigo">🆔</div>
+                <span class="tile-label">To UPI ID</span>
+              </button>
+              <button type="button" class="pay-action-tile" id="tile-to-bank">
+                <div class="tile-icon-bubble bg-teal">🏛️</div>
+                <span class="tile-label">To Bank A/c</span>
+              </button>
+              <button type="button" class="pay-action-tile" id="tile-self-transfer">
+                <div class="tile-icon-bubble bg-green">🔁</div>
+                <span class="tile-label">Self Transfer</span>
+              </button>
+              <button type="button" class="pay-action-tile" id="tile-passbook">
+                <div class="tile-icon-bubble bg-orange">📜</div>
+                <span class="tile-label">UPI Passbook</span>
+              </button>
+              <button type="button" class="pay-action-tile" id="tile-split-bill">
+                <div class="tile-icon-bubble bg-amber">⚡</div>
+                <span class="tile-label">Split Bill</span>
+              </button>
+              <button type="button" class="pay-action-tile" id="tile-kisan-pay">
+                <div class="tile-icon-bubble bg-emerald">🌾</div>
+                <span class="tile-label">Kisan Direct</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Adhunik Bharat Sovereign RuPay Platinum Credit Card Showcase -->
+          <div class="pay-section-card rupay-card-section">
+            <div class="pay-section-title">
+              <div class="rupay-title-group">
+                <span class="rupay-badge">💳 SOVEREIGN RWE RETAIL</span>
+                <h3>राष्ट्रीय रूपे प्लेटिनम क्रेडिट कार्ड (RuPay Platinum)</h3>
+              </div>
+              <button type="button" class="btn-apply-credit-card" id="open-cc-apply-modal-btn">
+                <span>+ Apply New Card (Free)</span>
+              </button>
+            </div>
+
+            <!-- Tactile 3D Metal Card Display -->
+            <div class="rupay-card-visual-wrapper">
+              <div class="rupay-metal-card" id="rupay-interactive-card">
+                <!-- Card Front -->
+                <div class="rupay-card-front">
+                  <div class="card-crest-watermark">
+                    <img src="emblem.webp" alt="Ashoka Emblem Watermark" class="crest-watermark-img">
+                  </div>
+                  <div class="card-top-row">
+                    <div class="card-issuer">
+                      <span class="issuer-flag">🇮🇳</span>
+                      <span class="issuer-title">REPUBLIC OF BHARAT · SOVEREIGN RUPAY</span>
+                    </div>
+                    <div class="card-network-logo">
+                      <span class="rupay-text">RuPay</span>
+                      <span class="plat-tag">PLATINUM</span>
+                    </div>
+                  </div>
+
+                  <div class="card-chip-row">
+                    <div class="emv-gold-chip">
+                      <div class="chip-line"></div>
+                      <div class="chip-line"></div>
+                      <div class="chip-line"></div>
+                    </div>
+                    <div class="contactless-wave">
+                      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 16.5a5 5 0 0 1 0-7M12 19a9 9 0 0 0 0-14M15.5 21.5a13 13 0 0 0 0-21"/></svg>
+                    </div>
+                  </div>
+
+                  <div class="card-number-row">
+                    <span class="card-num-text" id="rupay-card-number-display">4532 •••• •••• 8821</span>
+                    <button type="button" class="card-unmask-btn" id="toggle-card-number-mask" title="Show / Hide Number">👁️</button>
+                  </div>
+
+                  <div class="card-bottom-row">
+                    <div class="card-holder-col">
+                      <label>CARDHOLDER</label>
+                      <span class="holder-name" id="rupay-holder-name">ARVIND SEN</span>
+                    </div>
+                    <div class="card-expiry-col">
+                      <label>VALID THRU</label>
+                      <span class="expiry-val" id="rupay-expiry-val">09/31</span>
+                    </div>
+                    <div class="card-cvv-col">
+                      <label>CVV</label>
+                      <span class="cvv-val" id="rupay-cvv-display">•••</span>
+                    </div>
+                    <button type="button" class="btn-flip-card" id="btn-flip-card" title="Flip Card to View CVV">🔄 Flip</button>
+                  </div>
+                </div>
+
+                <!-- Card Back -->
+                <div class="rupay-card-back">
+                  <div class="card-magstripe"></div>
+                  <div class="card-signature-panel">
+                    <div class="sign-lines">Authorized Sovereign Elector Signature</div>
+                    <div class="cvv-box" id="rupay-back-cvv">482</div>
+                  </div>
+                  <div class="card-back-disclaimer">
+                    This sovereign digital credential is issued under the authority of Adhunik Bharat National Council & DPDP Act 2023. Accepted at all 10+ Million NPCI UPI and POS merchant terminals across Bharat.
+                  </div>
+                  <button type="button" class="btn-flip-card-back" id="btn-flip-card-back">🔄 Front</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Limits & Bill Pay Actions -->
+            <div class="rupay-metrics-grid">
+              <div class="card-metric-box">
+                <div class="metric-head">
+                  <span>उपलब्ध क्रेडिट सीमा (Available Limit)</span>
+                  <strong class="limit-ratio" id="rupay-limit-ratio">₹2,45,000 / ₹3,00,000</strong>
+                </div>
+                <div class="card-limit-progress-bar">
+                  <div class="limit-fill-bar" id="rupay-limit-fill" style="width: 81.6%;"></div>
+                </div>
+              </div>
+
+              <!-- Outstanding Bill Card -->
+              <div class="card-due-box">
+                <div class="due-info">
+                  <span class="due-label">वर्तमान बकाया (Current Outstanding Bill)</span>
+                  <div class="due-amount-row">
+                    <span class="due-amount" id="rupay-outstanding-due">₹12,450.00</span>
+                    <span class="due-date-pill">Due 15 Nov 2026</span>
+                  </div>
+                  <span class="due-sub">न्यूनतम देय: ₹1,245.00 · ₹0 विलंब शुल्क</span>
+                </div>
+                <button type="button" class="btn-pay-bill-upi" id="btn-pay-credit-card-bill">
+                  <span>⚡ Pay Full Bill via UPI (1-Click)</span>
+                </button>
+              </div>
+
+              <!-- Sovereign Rewards & Security Controls -->
+              <div class="card-controls-row">
+                <div class="rewards-pill">
+                  <span class="reward-spark">🎁</span>
+                  <div>
+                    <strong>4,850 Rashtriya Seva Points</strong>
+                    <small>₹485 Value · Redeem on ONDC Handloom & Kisan Produce</small>
+                  </div>
+                </div>
+
+                <div class="card-toggles-group">
+                  <label class="switch-control" title="Freeze / Lock Card Instantly">
+                    <input type="checkbox" id="toggle-lock-card">
+                    <span class="slider round"></span>
+                    <span class="switch-label" id="card-lock-label">Card Active</span>
+                  </label>
+                  <label class="switch-control" title="Online E-commerce Payments">
+                    <input type="checkbox" id="toggle-online-card" checked>
+                    <span class="slider round"></span>
+                    <span class="switch-label">Online</span>
+                  </label>
+                  <label class="switch-control" title="Contactless Tap-to-Pay">
+                    <input type="checkbox" id="toggle-tap-card" checked>
+                    <span class="slider round"></span>
+                    <span class="switch-label">Tap & Pay</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Recharges & Utility Bills Hub (Paytm Style) -->
+          <div class="pay-section-card">
+            <div class="pay-section-title">
+              <h3>रिचार्ज एवं बिल भुगतान · Bills & Recharges</h3>
+              <span class="sec-tag">Bharat BillPay (BBPS)</span>
+            </div>
+            <div class="bills-action-grid">
+              <button type="button" class="bill-tile-btn" data-bill-type="Mobile Prepaid">
+                <div class="bill-icon">📱</div>
+                <span class="bill-name">Mobile Recharge</span>
+                <small class="bill-sub">Jio, Airtel, Vi</small>
+              </button>
+              <button type="button" class="bill-tile-btn" data-bill-type="Electricity">
+                <div class="bill-icon">⚡</div>
+                <span class="bill-name">Electricity Bill</span>
+                <small class="bill-sub">Tata, BSES, State</small>
+              </button>
+              <button type="button" class="bill-tile-btn" data-bill-type="FASTag Recharge">
+                <div class="bill-icon">🚗</div>
+                <span class="bill-name">FASTag Toll</span>
+                <small class="bill-sub">NHAI, SBI, ICICI</small>
+              </button>
+              <button type="button" class="bill-tile-btn" data-bill-type="LPG Gas Cylinder">
+                <div class="bill-icon">🔥</div>
+                <span class="bill-name">LPG Cylinder</span>
+                <small class="bill-sub">Indane, HP, Bharat</small>
+              </button>
+              <button type="button" class="bill-tile-btn" data-bill-type="DTH Cable">
+                <div class="bill-icon">📺</div>
+                <span class="bill-name">DTH TV</span>
+                <small class="bill-sub">Tata Play, Airtel</small>
+              </button>
+              <button type="button" class="bill-tile-btn" data-bill-type="Water Tax">
+                <div class="bill-icon">💧</div>
+                <span class="bill-name">Water Bill</span>
+                <small class="bill-sub">Municipal Jal Board</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. Real-Time Passbook & UPI Statement Ledger -->
+          <div class="pay-section-card passbook-card" id="passbook-section">
+            <div class="passbook-header-row">
+              <div>
+                <h3>लेखा-बही एवं पासबुक · UPI Statement & Passbook</h3>
+                <p>NPCI Cryptographically Signed Double-Entry Sovereign Ledger</p>
+              </div>
+              <a href="/api/pay/export-ledger" download="bharatpay-sovereign-ledger.json" class="btn-export-ledger" title="Export Ledger for DPDP Audit">
+                <span>⬇️ Export Audit Ledger</span>
+              </a>
+            </div>
+
+            <!-- Passbook Filter Tabs -->
+            <div class="passbook-filter-tabs">
+              <button type="button" class="pb-filter-pill active" data-pb-filter="all">All Transactions</button>
+              <button type="button" class="pb-filter-pill" data-pb-filter="debit">Paid (डेबिट)</button>
+              <button type="button" class="pb-filter-pill" data-pb-filter="credit">Received (क्रेडिट)</button>
+              <button type="button" class="pb-filter-pill" data-pb-filter="bills">Bills & Recharges</button>
+            </div>
+
+            <!-- Passbook List Container -->
+            <div class="passbook-list" id="passbook-txns-list">
+              <!-- Rendered dynamically by feed.js -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
     </main>
 
     <!-- ====================================================================
@@ -1150,6 +1465,396 @@
     </div>
   </dialog>
 
+  <!-- ====================================================================
+       BHARATPAY INTERACTIVE FINTECH MODALS (UPI & CREDIT CARD)
+       ==================================================================== -->
+  <!-- 1. Send Money / Transfer Modal -->
+  <dialog id="pay-transfer-modal" class="x-modal">
+    <div class="modal-box pay-transfer-box">
+      <div class="modal-header">
+        <button type="button" id="close-pay-transfer-modal" class="modal-close">×</button>
+        <span class="modal-title">⚡ NPCI Bharat UPI · धन अंतरण (Send Money)</span>
+      </div>
+      <div class="modal-body" id="pay-transfer-modal-body">
+        <!-- Step 1: Enter Recipient & Amount -->
+        <div id="transfer-step-form">
+          <div class="pay-modal-input-group">
+            <label for="transfer-recipient-input">भेजें (To Mobile / UPI ID / Bank A/c):</label>
+            <input type="text" id="transfer-recipient-input" placeholder="e.g. 9876543210 or kisan.ramesh@upi" required>
+            <!-- Quick Contacts rail -->
+            <div class="quick-contacts-rail">
+              <button type="button" class="quick-contact-pill" data-vpa="kisan.ramesh@upi" data-name="Ramesh Kisan (Ludhiana)">🌾 Ramesh Kisan</button>
+              <button type="button" class="quick-contact-pill" data-vpa="sunita.edu@okhdfcbank" data-name="Dr. Sunita (Pune)">🎓 Dr. Sunita</button>
+              <button type="button" class="quick-contact-pill" data-vpa="tatapower.delhi@billdesk" data-name="Tata Power Delhi">⚡ Tata Power</button>
+            </div>
+          </div>
+
+          <div class="pay-modal-input-group">
+            <label for="transfer-amount-input">राशि (Amount in ₹):</label>
+            <div class="amount-input-wrapper">
+              <span class="currency-symbol">₹</span>
+              <input type="number" id="transfer-amount-input" placeholder="500" min="1" max="100000" required>
+            </div>
+            <!-- Quick Amount Chips -->
+            <div class="quick-amount-chips">
+              <button type="button" class="amt-chip" data-amt="500">+₹500</button>
+              <button type="button" class="amt-chip" data-amt="1000">+₹1,000</button>
+              <button type="button" class="amt-chip" data-amt="2500">+₹2,500</button>
+              <button type="button" class="amt-chip" data-amt="5000">+₹5,000</button>
+            </div>
+          </div>
+
+          <div class="pay-modal-input-group">
+            <label for="transfer-note-input">टिप्पणी (Add a note - optional):</label>
+            <input type="text" id="transfer-note-input" placeholder="e.g. Organic Wheat Order / Policy Support">
+          </div>
+
+          <div class="pay-modal-input-group">
+            <label>डेबिट खाता (Debit From Linked Bank):</label>
+            <select id="transfer-bank-select" class="pay-select">
+              <option value="bank_sbi_01" selected>🏛️ State Bank of India (•••• 9482) - Avail: ₹48,650</option>
+              <option value="bank_hdfc_02">🏦 HDFC Bank (•••• 3108) - Avail: ₹1,15,200</option>
+            </select>
+          </div>
+
+          <button type="button" class="pay-primary-submit-btn" id="btn-proceed-to-pin">
+            <span>Proceed to Secure Pay 🔒</span>
+          </button>
+        </div>
+
+        <!-- Step 2: 6-Digit UPI PIN Keypad -->
+        <div id="transfer-step-pin" hidden>
+          <div class="pin-verify-header">
+            <span class="pin-bank-name" id="pin-paying-to-name">Paying ₹500 to Ramesh Kisan</span>
+            <span class="pin-account-tag">State Bank of India (•••• 9482)</span>
+            <div class="pin-dots-row">
+              <span class="pin-dot" id="pdot-1"></span>
+              <span class="pin-dot" id="pdot-2"></span>
+              <span class="pin-dot" id="pdot-3"></span>
+              <span class="pin-dot" id="pdot-4"></span>
+              <span class="pin-dot" id="pdot-5"></span>
+              <span class="pin-dot" id="pdot-6"></span>
+            </div>
+            <p class="pin-prompt">ENTER 6-DIGIT UPI PIN</p>
+          </div>
+
+          <!-- Numeric Keypad -->
+          <div class="upi-keypad-grid">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-biometric" id="btn-keypad-touchid" title="Use Touch ID">👆 TouchID</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn key-backspace" id="btn-keypad-back">⌫</button>
+          </div>
+
+          <button type="button" class="btn-pin-submit" id="btn-submit-upi-pin">
+            <span>Confirm Payment ✓</span>
+          </button>
+        </div>
+
+        <!-- Step 3: Success Screen with Animation -->
+        <div id="transfer-step-success" hidden class="pay-success-screen">
+          <div class="success-checkmark-circle">
+            <span class="check-symbol">✓</span>
+          </div>
+          <h3 class="success-title">Payment Successful!</h3>
+          <div class="success-amount" id="success-amount-display">₹500.00</div>
+          <div class="success-recipient" id="success-recipient-display">Paid to Ramesh Kisan</div>
+          <div class="success-utr-box">
+            <span>NPCI UPI UTR:</span>
+            <strong id="success-utr-display">629104882194</strong>
+          </div>
+          <div class="success-actions-row">
+            <button type="button" class="btn-view-receipt-slip" id="btn-view-success-receipt">
+              <span>🧾 View & Share Receipt</span>
+            </button>
+            <button type="button" class="btn-done-transfer" id="btn-close-transfer-success">
+              <span>Done</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. Check Balance Modal -->
+  <dialog id="pay-check-balance-modal" class="x-modal">
+    <div class="modal-box check-balance-box">
+      <div class="modal-header">
+        <button type="button" id="close-check-balance-modal" class="modal-close">×</button>
+        <span class="modal-title">🔒 UPI Balance Check · बैंक खाता शेष</span>
+      </div>
+      <div class="modal-body">
+        <div id="cb-keypad-view">
+          <div class="cb-bank-banner">
+            <span class="cb-icon">🏛️</span>
+            <div>
+              <strong id="cb-bank-name">State Bank of India</strong>
+              <small>Account No: •••• 9482</small>
+            </div>
+          </div>
+          <p class="cb-prompt">Enter 6-digit UPI PIN to view live balance:</p>
+          <div class="cb-dots-row">
+            <span class="cb-dot" id="cbdot-1"></span>
+            <span class="cb-dot" id="cbdot-2"></span>
+            <span class="cb-dot" id="cbdot-3"></span>
+            <span class="cb-dot" id="cbdot-4"></span>
+            <span class="cb-dot" id="cbdot-5"></span>
+            <span class="cb-dot" id="cbdot-6"></span>
+          </div>
+          <!-- Numeric Keypad -->
+          <div class="upi-keypad-grid">
+            <button type="button" class="cb-key" data-key="1">1</button>
+            <button type="button" class="cb-key" data-key="2">2</button>
+            <button type="button" class="cb-key" data-key="3">3</button>
+            <button type="button" class="cb-key" data-key="4">4</button>
+            <button type="button" class="cb-key" data-key="5">5</button>
+            <button type="button" class="cb-key" data-key="6">6</button>
+            <button type="button" class="cb-key" data-key="7">7</button>
+            <button type="button" class="cb-key" data-key="8">8</button>
+            <button type="button" class="cb-key" data-key="9">9</button>
+            <button type="button" class="cb-key cb-touchid" id="btn-cb-touchid">👆 Biometric</button>
+            <button type="button" class="cb-key" data-key="0">0</button>
+            <button type="button" class="cb-key cb-back" id="btn-cb-back">⌫</button>
+          </div>
+          <button type="button" class="btn-cb-submit" id="btn-submit-cb-pin">Verify PIN & Check Balance</button>
+        </div>
+
+        <div id="cb-result-view" hidden class="cb-result-box">
+          <div class="cb-balance-badge">
+            <span class="label">उपलब्ध खाता शेष (Available Balance)</span>
+            <h2 class="balance-val" id="cb-result-balance">₹48,650.00</h2>
+            <span class="time-tag" id="cb-result-timestamp">Verified at 12:45 PM · NPCI Gateway</span>
+          </div>
+          <button type="button" class="btn-cb-done" id="btn-cb-done">Done</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. My Bharat QR Modal -->
+  <dialog id="pay-my-qr-modal" class="x-modal">
+    <div class="modal-box my-qr-box">
+      <div class="modal-header">
+        <button type="button" id="close-my-qr-modal" class="modal-close">×</button>
+        <span class="modal-title">🇮🇳 My Bharat QR · व्यक्तिगत क्यूआर कोड</span>
+      </div>
+      <div class="modal-body my-qr-body">
+        <div class="my-qr-card-plate">
+          <div class="qr-plate-header">
+            <img src="emblem.webp" alt="Ashoka Emblem" class="qr-emblem">
+            <div>
+              <h3>ARVIND SEN</h3>
+              <span class="qr-vpa">arvind.sen@janpay</span>
+            </div>
+          </div>
+          <!-- Dynamic SVG QR Code -->
+          <div class="qr-svg-holder" id="my-qr-code-holder">
+            <svg viewBox="0 0 100 100" class="bharat-qr-svg">
+              <rect width="100" height="100" fill="#ffffff" rx="6"/>
+              <!-- QR Patterns -->
+              <rect x="8" y="8" width="28" height="28" fill="#102e3b"/>
+              <rect x="12" y="12" width="20" height="20" fill="#ffffff"/>
+              <rect x="16" y="16" width="12" height="12" fill="#102e3b"/>
+              <rect x="64" y="8" width="28" height="28" fill="#102e3b"/>
+              <rect x="68" y="12" width="20" height="20" fill="#ffffff"/>
+              <rect x="72" y="16" width="12" height="12" fill="#102e3b"/>
+              <rect x="8" y="64" width="28" height="28" fill="#102e3b"/>
+              <rect x="12" y="68" width="20" height="20" fill="#ffffff"/>
+              <rect x="16" y="72" width="12" height="12" fill="#102e3b"/>
+              <!-- Data dots -->
+              <rect x="42" y="14" width="8" height="8" fill="#d47726"/>
+              <rect x="52" y="24" width="8" height="8" fill="#102e3b"/>
+              <rect x="42" y="44" width="16" height="16" rx="2" fill="#295743"/>
+              <rect x="64" y="52" width="8" height="8" fill="#102e3b"/>
+              <rect x="78" y="64" width="8" height="12" fill="#d47726"/>
+              <rect x="44" y="72" width="12" height="8" fill="#102e3b"/>
+            </svg>
+          </div>
+          <div class="qr-plate-footer">
+            <span class="qr-npci-tag">✦ NPCI BHARAT QR · ACCEPT ALL UPI APPS ✦</span>
+          </div>
+        </div>
+
+        <div class="qr-amount-requester">
+          <label>Add amount to request (optional):</label>
+          <div class="qr-req-row">
+            <span class="curr">₹</span>
+            <input type="number" id="qr-custom-amount-input" placeholder="0 (any amount)">
+            <button type="button" class="btn-update-qr" id="btn-update-qr-amount">Update QR</button>
+          </div>
+        </div>
+
+        <div class="qr-btn-row">
+          <button type="button" class="btn-copy-upi" id="btn-modal-copy-upi">📋 Copy UPI ID</button>
+          <button type="button" class="btn-download-qr" id="btn-download-qr-img">⬇️ Save QR</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. Scan Any QR Modal -->
+  <dialog id="pay-scan-qr-modal" class="x-modal">
+    <div class="modal-box scan-qr-box">
+      <div class="modal-header">
+        <button type="button" id="close-scan-qr-modal" class="modal-close">×</button>
+        <span class="modal-title">📷 क्यूआर स्कैन करें · Scan Any Bharat QR</span>
+      </div>
+      <div class="modal-body scan-qr-body">
+        <div class="scanner-viewfinder-frame">
+          <div class="scanner-laser-line"></div>
+          <div class="scanner-corner tl"></div>
+          <div class="scanner-corner tr"></div>
+          <div class="scanner-corner bl"></div>
+          <div class="scanner-corner br"></div>
+          <span class="scanner-hint">Align Bharat QR Code within frame</span>
+        </div>
+
+        <div class="scan-demo-shortcuts">
+          <span class="shortcuts-title">⚡ Instant Test Scan Shortcuts:</span>
+          <button type="button" class="scan-shortcut-pill" id="scan-kisan-demo-btn">
+            🌾 Scan Kisan Mandi QR (₹2,850 · Ramesh Kisan)
+          </button>
+          <button type="button" class="scan-shortcut-pill" id="scan-ondc-demo-btn">
+            🧶 Scan ONDC Handloom QR (₹3,400 · Bhagalpur Silk)
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 5. Apply for Sovereign RuPay Platinum Credit Card Modal -->
+  <dialog id="cc-apply-modal" class="x-modal">
+    <div class="modal-box cc-apply-box">
+      <div class="modal-header">
+        <button type="button" id="close-cc-apply-modal" class="modal-close">×</button>
+        <span class="modal-title">💳 राष्ट्रीय रूपे प्लेटिनम क्रेडिट कार्ड आवेदन</span>
+      </div>
+      <div class="modal-body">
+        <div class="cc-benefits-banner">
+          <div class="ben-item">
+            <span class="ben-icon">✨</span>
+            <div><strong>₹0 Joining Fee</strong><small>Lifetime free for verified voters</small></div>
+          </div>
+          <div class="ben-item">
+            <span class="ben-icon">🌾</span>
+            <div><strong>5% Direct Cashback</strong><small>ONDC Handloom & Kisan produce</small></div>
+          </div>
+          <div class="ben-item">
+            <span class="ben-icon">⛽</span>
+            <div><strong>2% Fuel Surcharge Waiver</strong><small>All Indian Oil & BPCL pumps</small></div>
+          </div>
+        </div>
+
+        <form id="cc-apply-form" class="cc-form">
+          <div class="form-field">
+            <label>आवेदक का पूरा नाम (Full Name as per PAN):</label>
+            <input type="text" id="cc-app-name" value="ARVIND SEN" required>
+          </div>
+          <div class="form-field-row">
+            <div class="form-field">
+              <label>पैन संख्या (PAN Number):</label>
+              <input type="text" id="cc-app-pan" value="ABCDE1234F" maxlength="10" required>
+            </div>
+            <div class="form-field">
+              <label>रोजगार का प्रकार (Employment):</label>
+              <select id="cc-app-emp" class="pay-select">
+                <option value="Salaried">Salaried Professional</option>
+                <option value="SelfEmployed">Self Employed / MSME</option>
+                <option value="Farmer">Farmer / Annadata</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>वार्षिक आय (Annual Income in ₹):</label>
+            <input type="range" id="cc-app-income-range" min="300000" max="2500000" step="50000" value="850000">
+            <div class="income-slider-label">
+              <span>Selected Income: <strong id="cc-income-display">₹8,50,000 / year</strong></span>
+              <span class="pre-approved-tag">Pre-Approved Limit: ₹3,00,000</span>
+            </div>
+          </div>
+
+          <div class="dpdp-consent-box">
+            <input type="checkbox" id="cc-consent-check" checked required>
+            <label for="cc-consent-check">I consent to secure digital credit scoring under DPDP Act 2023 principles. Zero physical documentation required.</label>
+          </div>
+
+          <button type="submit" class="btn-submit-cc-application" id="btn-submit-cc-app">
+            <span>Instant Digital Approval & Issue Virtual RuPay Card ⚡</span>
+          </button>
+        </form>
+
+        <div id="cc-approval-result" hidden class="cc-approval-box">
+          <div class="approval-badge">🎉 CONGRATULATIONS! INSTANTLY APPROVED</div>
+          <h3>Adhunik Bharat Sovereign RuPay Platinum Card</h3>
+          <p>Credit Limit Approved: <strong>₹3,00,000.00</strong></p>
+          <div class="virtual-card-preview-mini">
+            <span>Virtual Card: 4532 8920 1145 8821</span>
+            <span>Valid: 09/31 · CVV: 482</span>
+          </div>
+          <button type="button" class="btn-cc-activated" id="btn-cc-activated">Active in BharatPay App ✓</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 6. Mobile Recharge & Utility Bill Modal -->
+  <dialog id="pay-bill-recharge-modal" class="x-modal">
+    <div class="modal-box bill-recharge-box">
+      <div class="modal-header">
+        <button type="button" id="close-bill-modal" class="modal-close">×</button>
+        <span class="modal-title" id="bill-modal-title">📱 मोबाइल रिचार्ज एवं बिल भुगतान</span>
+      </div>
+      <div class="modal-body">
+        <form id="bill-pay-form" class="bill-form">
+          <div class="form-field">
+            <label id="bill-provider-label">ऑपरेटर / प्रदाता (Select Provider):</label>
+            <select id="bill-provider-select" class="pay-select" required></select>
+          </div>
+          <div class="form-field">
+            <label id="bill-identifier-label">मोबाइल नंबर / उपभोक्ता संख्या (Identifier):</label>
+            <input type="text" id="bill-identifier-input" placeholder="e.g. 9876543210 or Consumer No." required>
+          </div>
+          <div class="form-field">
+            <label>भुगतान राशि (Amount in ₹):</label>
+            <input type="number" id="bill-amount-input" placeholder="299" min="10" required>
+            <div class="quick-bill-plans" id="quick-bill-plans"></div>
+          </div>
+          <div class="form-field">
+            <label>भुगतान खाता (Pay via UPI):</label>
+            <select id="bill-bank-select" class="pay-select">
+              <option value="bank_sbi_01" selected>🏛️ State Bank of India (•••• 9482) - ₹48,650</option>
+              <option value="bank_hdfc_02">🏦 HDFC Bank (•••• 3108) - ₹1,15,200</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-submit-bill-pay" id="btn-submit-bill-pay">
+            <span>Pay Bill via Bharat UPI ⚡</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 7. Official NPCI UPI Transaction Receipt Slip Modal -->
+  <dialog id="txn-receipt-modal" class="x-modal">
+    <div class="modal-box receipt-box">
+      <div class="modal-header">
+        <button type="button" id="close-receipt-modal" class="modal-close">×</button>
+        <span class="modal-title">🧾 आधिकारिक यूपीआई भुगतान रसीद (Payment Slip)</span>
+      </div>
+      <div class="modal-body receipt-body" id="receipt-modal-content">
+        <!-- Rendered dynamically by feed.js -->
+      </div>
+    </div>
+  </dialog>
+
   <!-- Toast Notification Bar -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
@@ -1171,6 +1876,10 @@
     <button type="button" class="mob-nav-btn" data-app-mode="citizenpass" title="पहचान">
       <span class="mob-icon">🪪</span>
       <span class="mob-label">पहचान</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-app-mode="bharatpay" title="जनपे">
+      <span class="mob-icon">⚡</span>
+      <span class="mob-label">जनपे</span>
     </button>
   </nav>
 

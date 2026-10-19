@@ -1,0 +1,294 @@
+{
+  "kisan_market": [
+    {
+      "id": "km_1",
+      "name": "Farm-Fresh Tomatoes",
+      "origin": "Ludhiana Kisan FPO, Punjab",
+      "fpoPrice": "₹24 / kg",
+      "retailPrice": "₹45 / kg",
+      "savings": "46% Saved",
+      "availableKg": 1200,
+      "rating": "4.9 ★"
+    },
+    {
+      "id": "km_2",
+      "name": "Alphonso Hapus Mangoes",
+      "origin": "Ratnagiri Farmers Collective, Maharashtra",
+      "fpoPrice": "₹480 / dozen",
+      "retailPrice": "₹750 / dozen",
+      "savings": "36% Saved",
+      "availableKg": 450,
+      "rating": "5.0 ★"
+    },
+    {
+      "id": "km_3",
+      "name": "A2 Gir Cow Desi Ghee",
+      "origin": "Anand Organic Dairy Cooperative, Gujarat",
+      "fpoPrice": "₹750 / 500ml",
+      "retailPrice": "₹1,100 / 500ml",
+      "savings": "32% Saved",
+      "availableKg": 320,
+      "rating": "4.9 ★"
+    },
+    {
+      "id": "km_4",
+      "name": "Organic Jaggery / Gur",
+      "origin": "Kolhapur Sugarcane Collective, Maharashtra",
+      "fpoPrice": "₹65 / kg",
+      "retailPrice": "₹95 / kg",
+      "savings": "31% Saved",
+      "availableKg": 800,
+      "rating": "4.8 ★"
+    },
+    {
+      "id": "km_5",
+      "name": "Traditional Basmati Rice",
+      "origin": "Amritsar Farmers Union, Punjab",
+      "fpoPrice": "₹85 / kg",
+      "retailPrice": "₹130 / kg",
+      "savings": "35% Saved",
+      "availableKg": 2400,
+      "rating": "4.9 ★"
+    }
+  ],
+  "infra_audit": [
+    {
+      "id": "ia_1792362350008",
+      "asset": "Deep pothole cluster near Bibvewadi Chowk",
+      "contractor": "Zonal Infra Engineers",
+      "bondAmount": "₹15,00,000",
+      "slaHoursRemaining": 48,
+      "location": "Pune South Ward 22",
+      "status": "Under Audit · Notice Dispatched"
+    },
+    {
+      "id": "ia_1",
+      "asset": "Sinhagad Road Pothole Cluster & Resurfacing",
+      "contractor": "ABC Infratech Pvt Ltd",
+      "bondAmount": "₹18,50,000",
+      "slaHoursRemaining": 34,
+      "location": "Pune South (Ward 24)",
+      "status": "Active SLA · Contractor Mobilized"
+    },
+    {
+      "id": "ia_2",
+      "asset": "District Maternity Hospital Ward 3 HVAC & Power",
+      "contractor": "Delta Civic Engineering",
+      "bondAmount": "₹24,00,000",
+      "slaHoursRemaining": 72,
+      "location": "New Delhi (Central)",
+      "status": "Under Repair · 72h Penalty Clause"
+    },
+    {
+      "id": "ia_3",
+      "asset": "Municipal Primary School Solar Microgrid",
+      "contractor": "Surya Shakti Renewable MSME",
+      "bondAmount": "₹12,00,000",
+      "slaHoursRemaining": 0,
+      "location": "Varanasi, UP",
+      "status": "Audited & Completed ✓"
+    }
+  ],
+  "mp_scorecard": [
+    {
+      "name": "Shri Supriya Sule",
+      "constituency": "Baramati, Maharashtra",
+      "attendance": "91%",
+      "questionsAsked": 482,
+      "debates": 84,
+      "fundUtilized": "94%"
+    },
+    {
+      "name": "Dr. Shashi Tharoor",
+      "constituency": "Thiruvananthapuram, Kerala",
+      "attendance": "88%",
+      "questionsAsked": 512,
+      "debates": 110,
+      "fundUtilized": "96%"
+    },
+    {
+      "name": "Shri Tejasvi Surya",
+      "constituency": "Bengaluru South, Karnataka",
+      "attendance": "86%",
+      "questionsAsked": 340,
+      "debates": 72,
+      "fundUtilized": "91%"
+    },
+    {
+      "name": "Shri Manoj Tiwari",
+      "constituency": "North East Delhi, Delhi",
+      "attendance": "82%",
+      "questionsAsked": 280,
+      "debates": 64,
+      "fundUtilized": "85%"
+    }
+  ],
+  "manifesto_tracker": [
+    {
+      "pillar": "Homegrown software & AI",
+      "progress": 68,
+      "status": "Draft Whitepaper in Public Review",
+      "bills": "AI Sovereignty Bill 2026"
+    },
+    {
+      "pillar": "Education that opens doors",
+      "progress": 74,
+      "status": "Apprentice Model Deployed in 4 Districts",
+      "bills": "Vocational Parity Act"
+    },
+    {
+      "pillar": "Families meet farmers",
+      "progress": 82,
+      "status": "14 Direct FPO Hubs Active",
+      "bills": "Direct Market Protection Act"
+    },
+    {
+      "pillar": "Women with agency",
+      "progress": 62,
+      "status": "Industrial Creches Pilot Approved",
+      "bills": "Universal Care & Creche Charter"
+    },
+    {
+      "pillar": "Quality that lasts",
+      "progress": 54,
+      "status": "Contractor Escrow Bond Model Drafted",
+      "bills": "Public Asset SLA Act"
+    },
+    {
+      "pillar": "From local grounds to the Olympics",
+      "progress": 70,
+      "status": "Tehsil Athlete Nutrition Stipends Initiated",
+      "bills": "National Grassroots Sports Charter"
+    }
+  ],
+  "marketplace": [
+    {
+      "id": "mk_1",
+      "category": "vehicles",
+      "categoryName": "🚗 Vehicles & Cars",
+      "title": "2023 Tata Nexon EV Prime (Single Owner, Delhi RTO)",
+      "description": "Pristine condition, 18,500 km driven, 30.2 kWh high-capacity battery with 98% health report, fast-charging enabled. Clean Delhi registration, zero accident record, comprehensive insurance.",
+      "price": "₹9,40,000",
+      "priceNum": 940000,
+      "location": "Vasant Kunj, New Delhi (Ward 14)",
+      "seller": "Rahul Verma",
+      "sellerAadhaar": "Verified Citizen (DL-01) ✓",
+      "upiId": "rahul.ev@okaxis",
+      "tag": "EV Vehicle",
+      "image": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500&auto=format&fit=crop&q=80",
+      "postedAt": "2 hours ago"
+    },
+    {
+      "id": "mk_2",
+      "category": "electronics",
+      "categoryName": "📱 Electronics & Laptops",
+      "title": "ThinkPad T14 Gen 3 (AMD Ryzen 7 PRO, 32GB RAM, 1TB SSD)",
+      "description": "Official Lenovo enterprise laptop. 14-inch IPS matte display (400 nits low power), backlit keyboard, fingerprint reader + IR Windows Hello camera. 14 months premier on-site warranty remaining. Battery health 96%.",
+      "price": "₹52,000",
+      "priceNum": 52000,
+      "location": "Indiranagar, Bengaluru (Ward 82)",
+      "seller": "Ananya Rao",
+      "sellerAadhaar": "Verified Citizen (KA-03) ✓",
+      "upiId": "ananya.rao@icici",
+      "tag": "Certified Tech",
+      "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500&auto=format&fit=crop&q=80",
+      "postedAt": "4 hours ago"
+    },
+    {
+      "id": "mk_3",
+      "category": "property",
+      "categoryName": "🏡 Rentals & Housing",
+      "title": "Spacious 2BHK Sunlit Flat in Malviya Nagar (Zero Brokerage)",
+      "description": "Direct owner listing. 1,150 sq.ft, 2 bedrooms with attached balconies, modular kitchen, piped gas connection, dedicated reserved car parking. 300m from Malviya Nagar Metro Station. Direct tenant agreement.",
+      "price": "₹28,000 / mo",
+      "priceNum": 28000,
+      "location": "Malviya Nagar, South Delhi",
+      "seller": "Vikram Malhotra",
+      "sellerAadhaar": "Verified Landlord (DL-02) ✓",
+      "upiId": "vikram.malhotra@okhdfcbank",
+      "tag": "Direct Owner · No Broker",
+      "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500&auto=format&fit=crop&q=80",
+      "postedAt": "6 hours ago"
+    },
+    {
+      "id": "mk_4",
+      "category": "ondc",
+      "categoryName": "🧶 ONDC Handloom & Crafts",
+      "title": "Authentic Bhagalpur Tussar Silk Saree (Direct Weaver Collective)",
+      "description": "100% pure organic wild silk woven on traditional pit looms by Bhagalpur artisans. Certified Silk Mark India tag included. Supports rural weaver cooperative directly under ONDC Open Commerce protocol.",
+      "price": "₹3,400",
+      "priceNum": 3400,
+      "location": "Bhagalpur Weaver Guild, Bihar",
+      "seller": "Kisan & Bunkar Samiti",
+      "sellerAadhaar": "ONDC Certified MSME ✓",
+      "upiId": "bihar.bunkar@sbi",
+      "tag": "ONDC Verified Protocol",
+      "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80",
+      "postedAt": "1 day ago"
+    },
+    {
+      "id": "mk_5",
+      "category": "needs",
+      "categoryName": "📢 'I Need This' / Wanted",
+      "title": "URGENT: Need 5 KVA Silent Diesel Generator for 3-Day Community Wedding",
+      "description": "Community welfare association requires a 5 KVA generator on rental basis from Friday to Sunday at Sector 9 Community Hall, Rohini. Fair fuel and daily rental paid upfront via UPI escrow.",
+      "price": "₹4,500 / day budget",
+      "priceNum": 4500,
+      "location": "Rohini Sector 9, North West Delhi",
+      "seller": "Sunita Sharma (RWA Secretary)",
+      "sellerAadhaar": "Verified Ward Rep ✓",
+      "upiId": "sunita.rwa@paytm",
+      "tag": "Community Need / Wanted",
+      "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=500&auto=format&fit=crop&q=80",
+      "postedAt": "3 hours ago"
+    },
+    {
+      "id": "mk_6",
+      "category": "needs",
+      "categoryName": "📢 'I Need This' / Wanted",
+      "title": "Wanted: 50 Bags Organic Vermicompost for Community Terrace Farm",
+      "description": "Citizen rooftop urban gardening collective looking for 50 bags (25kg each) of certified neem-treated vermicompost or cow dung manure. Ready for same-day delivery and UPI payment.",
+      "price": "₹250 / bag budget",
+      "priceNum": 250,
+      "location": "Kothrud, Pune, Maharashtra",
+      "seller": "Pooja Sundaram (Eco-Hub)",
+      "sellerAadhaar": "Verified Citizen (MH-12) ✓",
+      "upiId": "pooja.ecofarm@upi",
+      "tag": "Urban Agri Need",
+      "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=500&auto=format&fit=crop&q=80",
+      "postedAt": "5 hours ago"
+    },
+    {
+      "id": "mk_7",
+      "category": "vehicles",
+      "categoryName": "🚗 Vehicles & Cars",
+      "title": "Hero Electric Optima CX Scooter (2022, Dual Battery, 85km Range)",
+      "description": "Zero emission green city commuter. Removable lithium-ion batteries with portable charger. Complete service records, single owner, Pune RTO registration. Helmet and rain cover free.",
+      "price": "₹46,000",
+      "priceNum": 46000,
+      "location": "Kalyani Nagar, Pune, Maharashtra",
+      "seller": "Amit Joshi",
+      "sellerAadhaar": "Verified Citizen (MH-12) ✓",
+      "upiId": "amit.joshi@ybl",
+      "tag": "EV Commuter",
+      "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=500&auto=format&fit=crop&q=80",
+      "postedAt": "1 day ago"
+    },
+    {
+      "id": "mk_8",
+      "category": "kisan",
+      "categoryName": "🌾 Kisan Produce",
+      "title": "Alphonso Hapus Mangoes (Direct Ratnagiri Devgad Export Grade)",
+      "description": "Naturally ripened on tree without chemical carbide. GI-tagged Devgad Alphonso directly from cooperative cold-chain hub. Sweet aroma, rich saffron pulp.",
+      "price": "₹480 / dozen",
+      "priceNum": 480,
+      "location": "Ratnagiri Farmers Collective, MH",
+      "seller": "Ratnagiri Kisan FPO",
+      "sellerAadhaar": "FPO Sovereign Certified ✓",
+      "upiId": "ratnagiri.hapus@barodampay",
+      "tag": "GI Tagged Produce",
+      "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?w=500&auto=format&fit=crop&q=80",
+      "postedAt": "Just now"
+    }
+  ]
+}

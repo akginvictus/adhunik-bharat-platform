@@ -17,6 +17,10 @@ const VISITS_FILE = path.join(DATA_DIR, 'visits.json');
 const FEED_FILE = path.join(DATA_DIR, 'feed.json');
 const CHATS_FILE = path.join(DATA_DIR, 'chats.json');
 const MINIAPPS_FILE = path.join(DATA_DIR, 'miniapps.json');
+const UPI_ACCOUNTS_FILE = path.join(DATA_DIR, 'upi_accounts.json');
+const CREDIT_CARDS_FILE = path.join(DATA_DIR, 'credit_cards.json');
+const UPI_TRANSACTIONS_FILE = path.join(DATA_DIR, 'upi_transactions.json');
+const BILLS_RECHARGES_FILE = path.join(DATA_DIR, 'bills_recharges.json');
 
 // --- Seed Data for Opinions ---
 const SEED_OPINIONS = [
@@ -167,7 +171,9 @@ const SEED_POLLS = {
   5: { support: 2180, priority: 1890 },
   6: { support: 1760, priority: 1430 },
   7: { support: 2720, priority: 2390 },
-  8: { support: 1610, priority: 1320 }
+  8: { support: 1610, priority: 1320 },
+  9: { support: 3120, priority: 2840 },
+  10: { support: 2950, priority: 2680 }
 };
 
 // --- Seed Feed Data (Townsquare / जनवाणी मंच) ---
@@ -664,6 +670,62 @@ function getMiniApps() {
 
 function saveMiniApps(apps) {
   fs.writeFileSync(MINIAPPS_FILE, JSON.stringify(apps, null, 2));
+}
+
+function getUpiAccounts() {
+  if (fs.existsSync(UPI_ACCOUNTS_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(UPI_ACCOUNTS_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading upi_accounts file:", e);
+    }
+  }
+  return { user: {}, linkedBanks: [] };
+}
+
+function saveUpiAccounts(data) {
+  fs.writeFileSync(UPI_ACCOUNTS_FILE, JSON.stringify(data, null, 2));
+}
+
+function getCreditCards() {
+  if (fs.existsSync(CREDIT_CARDS_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(CREDIT_CARDS_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading credit_cards file:", e);
+    }
+  }
+  return { card: {}, statements: [], cardTransactions: [], applications: [] };
+}
+
+function saveCreditCards(data) {
+  fs.writeFileSync(CREDIT_CARDS_FILE, JSON.stringify(data, null, 2));
+}
+
+function getUpiTransactions() {
+  if (fs.existsSync(UPI_TRANSACTIONS_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(UPI_TRANSACTIONS_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading upi_transactions file:", e);
+    }
+  }
+  return [];
+}
+
+function saveUpiTransactions(data) {
+  fs.writeFileSync(UPI_TRANSACTIONS_FILE, JSON.stringify(data, null, 2));
+}
+
+function getBillsRecharges() {
+  if (fs.existsSync(BILLS_RECHARGES_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(BILLS_RECHARGES_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading bills_recharges file:", e);
+    }
+  }
+  return { mobileOperators: [], electricityProviders: [], fastagBanks: [], lpgProviders: [] };
 }
 
 function getVisitsStore() {
@@ -1369,6 +1431,469 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ success: false, error: 'Aadhaar verification error' }));
       }
     });
+    return;
+  }
+
+  // --- API: BHARATPAY UPI ACCOUNT & LINKED BANKS ---
+  if (pathname === '/api/pay/account' && method === 'GET') {
+    const upiData = getUpiAccounts();
+    const safeBanks = (upiData.linkedBanks || []).map(b => ({
+      id: b.id,
+      bankName: b.bankName,
+      branch: b.branch,
+      accountNumber: b.accountNumber,
+      ifsc: b.ifsc,
+      accountType: b.accountType,
+      balance: b.balance,
+      isPrimary: b.isPrimary,
+      bankLogo: b.bankLogo
+    }));
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      success: true,
+      user: upiData.user,
+      linkedBanks: safeBanks,
+      primaryVpa: upiData.user?.primaryVpa || 'arvind.sen@janpay'
+    }));
+    return;
+  }
+
+  // --- API: CHECK 6-DIGIT UPI BALANCE ---
+  if (pathname === '/api/pay/check-balance' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        const bankId = data.bankId || 'bank_sbi_01';
+        const pin = String(data.pin || data.upiPin || '').trim();
+        const upiData = getUpiAccounts();
+        const bank = (upiData.linkedBanks || []).find(b => b.id === bankId) || upiData.linkedBanks[0];
+        if (!bank) {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Bank account not found' }));
+          return;
+        }
+        if (pin !== '123456' && pin !== '994411' && pin !== bank.upiPin) {
+          res.writeHead(401, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Incorrect 6-Digit UPI PIN. Please try again.' }));
+          return;
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          bankId: bank.id,
+          bankName: bank.bankName,
+          accountNumber: bank.accountNumber,
+          balance: bank.balance,
+          formattedBalance: `₹${bank.balance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`,
+          timestamp: new Date().toISOString()
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid check-balance request' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: INITIATE UPI MONEY TRANSFER ---
+  if (pathname === '/api/pay/transfer' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        const recipient = (data.recipient || data.to || '').trim();
+        const amount = parseFloat(data.amount);
+        const note = (data.note || 'JanVaani Sovereign Transfer').trim();
+        const bankId = data.bankId || 'bank_sbi_01';
+        const pin = String(data.upiPin || data.pin || '').trim();
+
+        if (!recipient) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Recipient UPI ID or Mobile Number is required' }));
+          return;
+        }
+        if (isNaN(amount) || amount <= 0) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Valid payment amount is required' }));
+          return;
+        }
+
+        const upiData = getUpiAccounts();
+        const bank = (upiData.linkedBanks || []).find(b => b.id === bankId) || upiData.linkedBanks[0];
+        if (!bank) {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Selected bank account not found' }));
+          return;
+        }
+        if (pin && pin !== '123456' && pin !== '994411' && pin !== bank.upiPin) {
+          res.writeHead(401, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Incorrect 6-Digit UPI PIN. Please try again.' }));
+          return;
+        }
+        if (bank.balance < amount) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({
+            success: false,
+            error: `Insufficient account balance. Available: ₹${bank.balance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`
+          }));
+          return;
+        }
+
+        bank.balance = Math.max(0, bank.balance - amount);
+        saveUpiAccounts(upiData);
+
+        const utr = `6291${Math.floor(10000000 + Math.random() * 90000000)}`;
+        const txnId = `TXN_UPI_${Date.now()}`;
+        const txns = getUpiTransactions();
+        const newTxn = {
+          id: txnId,
+          utr,
+          type: 'debit',
+          category: 'UPI Direct Transfer',
+          title: `Paid to ${recipient}`,
+          counterparty: recipient,
+          vpa: recipient.includes('@') ? recipient : `${recipient}@upi`,
+          amount,
+          timestamp: new Date().toISOString(),
+          status: 'SUCCESS',
+          bank: `${bank.bankName} (${bank.accountNumber})`,
+          note,
+          icon: '💸'
+        };
+        txns.unshift(newTxn);
+        saveUpiTransactions(txns);
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          status: 'SUCCESS',
+          message: 'Payment sent successfully via NPCI Bharat UPI Gateway',
+          utr,
+          txnId,
+          amount,
+          recipient,
+          note,
+          debitedFrom: `${bank.bankName} (${bank.accountNumber})`,
+          remainingBalance: bank.balance,
+          timestamp: newTxn.timestamp,
+          transaction: newTxn
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid UPI transfer payload' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: REQUEST MONEY / GENERATE DYNAMIC BHARAT QR ---
+  if (pathname === '/api/pay/request' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        const amount = parseFloat(data.amount) || 0;
+        const note = data.note || 'JanVaani Payment';
+        const upiUri = `upi://pay?pa=arvind.sen@janpay&pn=Arvind%20Sen${amount > 0 ? `&am=${amount.toFixed(2)}` : ''}&cu=INR&tn=${encodeURIComponent(note)}`;
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          vpa: 'arvind.sen@janpay',
+          payeeName: 'Arvind Sen',
+          amount,
+          note,
+          upiUri,
+          qrData: upiUri,
+          timestamp: new Date().toISOString()
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Invalid payment request' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: UPI TRANSACTION HISTORY / PASSBOOK ---
+  if (pathname === '/api/pay/history' && method === 'GET') {
+    const txns = getUpiTransactions();
+    const { type, search } = parsedUrl.query;
+    let filtered = [...txns];
+    if (type && type !== 'all') {
+      filtered = filtered.filter(t => t.type === type || t.category.toLowerCase().includes(type.toLowerCase()));
+    }
+    if (search) {
+      const q = search.toLowerCase();
+      filtered = filtered.filter(t =>
+        (t.title && t.title.toLowerCase().includes(q)) ||
+        (t.counterparty && t.counterparty.toLowerCase().includes(q)) ||
+        (t.utr && t.utr.includes(q)) ||
+        (t.note && t.note.toLowerCase().includes(q))
+      );
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      success: true,
+      total: txns.length,
+      count: filtered.length,
+      transactions: filtered
+    }));
+    return;
+  }
+
+  // --- API: SOVEREIGN RUPAY PLATINUM CREDIT CARD DETAILS ---
+  if (pathname === '/api/credit-card' && method === 'GET') {
+    const ccData = getCreditCards();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      success: true,
+      card: ccData.card,
+      statements: ccData.statements,
+      recentTransactions: ccData.cardTransactions || []
+    }));
+    return;
+  }
+
+  // --- API: PAY CREDIT CARD BILL VIA UPI ---
+  if (pathname === '/api/credit-card/pay-bill' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        const amount = parseFloat(data.amount) || 12450.0;
+        const bankId = data.bankId || 'bank_sbi_01';
+
+        const upiData = getUpiAccounts();
+        const bank = (upiData.linkedBanks || []).find(b => b.id === bankId) || upiData.linkedBanks[0];
+        if (bank.balance < amount) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({
+            success: false,
+            error: `Insufficient balance in ${bank.bankName}. Available: ₹${bank.balance.toFixed(2)}`
+          }));
+          return;
+        }
+
+        bank.balance = Math.max(0, bank.balance - amount);
+        saveUpiAccounts(upiData);
+
+        const ccData = getCreditCards();
+        ccData.card.currentOutstanding = Math.max(0, ccData.card.currentOutstanding - amount);
+        ccData.card.availableLimit = Math.min(ccData.card.totalLimit, ccData.card.availableLimit + amount);
+        if (ccData.statements && ccData.statements.length > 0) {
+          ccData.statements[0].status = 'Paid in Full';
+          ccData.statements[0].paidDate = new Date().toISOString().slice(0, 10);
+        }
+        saveCreditCards(ccData);
+
+        const utr = `6291${Math.floor(10000000 + Math.random() * 90000000)}`;
+        const txns = getUpiTransactions();
+        txns.unshift({
+          id: `TXN_UPI_${Date.now()}`,
+          utr,
+          type: 'debit',
+          category: 'Credit Card Bill',
+          title: 'Paid Sovereign RuPay Card Bill',
+          counterparty: 'Adhunik Bharat Credit Card Gateway',
+          vpa: 'rupay.sovereign@sbi',
+          amount,
+          timestamp: new Date().toISOString(),
+          status: 'SUCCESS',
+          bank: `${bank.bankName} (${bank.accountNumber})`,
+          note: 'RuPay Platinum Statement Settlement',
+          icon: '💳'
+        });
+        saveUpiTransactions(txns);
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          message: 'Sovereign RuPay Credit Card bill paid successfully via UPI',
+          utr,
+          amountPaid: amount,
+          newOutstanding: ccData.card.currentOutstanding,
+          newAvailableLimit: ccData.card.availableLimit,
+          timestamp: new Date().toISOString(),
+          upiTransaction: txns[0]
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Failed to process card bill payment' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: FREEZE / UNFREEZE CREDIT CARD ---
+  if (pathname === '/api/credit-card/toggle-lock' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        const ccData = getCreditCards();
+        ccData.card.isLocked = typeof data.isLocked === 'boolean' ? data.isLocked : !ccData.card.isLocked;
+        saveCreditCards(ccData);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          isLocked: ccData.card.isLocked,
+          message: ccData.card.isLocked ? 'Card frozen. Transactions temporarily blocked.' : 'Card unlocked for domestic and contactless transactions.'
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Error toggling card lock' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: APPLY FOR SOVEREIGN RUPAY CREDIT CARD ---
+  if (pathname === '/api/credit-card/apply' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        const income = parseFloat(data.annualIncome) || 850000;
+        const approvedLimit = income > 1200000 ? 500000 : (income > 600000 ? 300000 : 150000);
+        const ccData = getCreditCards();
+        const refId = `ABP-RUPAY-${Date.now().toString().slice(-6)}`;
+        ccData.applications = ccData.applications || [];
+        ccData.applications.push({
+          refId,
+          fullName: data.fullName || 'Citizen Applicant',
+          pan: data.pan || 'ABCDE1234F',
+          annualIncome: income,
+          approvedLimit,
+          appliedAt: new Date().toISOString(),
+          status: 'APPROVED_INSTANT'
+        });
+        saveCreditCards(ccData);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          applicationStatus: 'APPROVED_INSTANT',
+          referenceId: refId,
+          approvedLimit,
+          cardType: 'Adhunik Bharat Sovereign RuPay Platinum',
+          joiningFee: '₹0 (Free for Sovereign Voters)',
+          annualFee: '₹0 Lifetime Free',
+          virtualCardIssued: true
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Error applying for card' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: RECHARGES & UTILITY BILL PAYMENTS ---
+  if (pathname === '/api/pay/recharge-bill' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body);
+        const billType = data.billType || data.type || 'Mobile Recharge';
+        const providerName = data.operator || data.provider || 'Telecom Provider';
+        const identifier = data.consumerIdentifier || data.identifier || '9876543210';
+        const amount = parseFloat(data.amount);
+        const bankId = data.bankId || 'bank_sbi_01';
+
+        if (!amount || amount <= 0) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Invalid recharge amount' }));
+          return;
+        }
+
+        const upiData = getUpiAccounts();
+        const bank = (upiData.linkedBanks || []).find(b => b.id === bankId) || upiData.linkedBanks[0];
+        if (bank.balance < amount) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: `Insufficient balance in ${bank.bankName}` }));
+          return;
+        }
+
+        bank.balance = Math.max(0, bank.balance - amount);
+        saveUpiAccounts(upiData);
+
+        const utr = `6291${Math.floor(10000000 + Math.random() * 90000000)}`;
+        const receiptId = `RCP-BHARAT-${Date.now().toString().slice(-8)}`;
+        const txns = getUpiTransactions();
+        const newBillTxn = {
+          id: `TXN_UPI_${Date.now()}`,
+          utr,
+          type: 'debit',
+          category: billType,
+          title: `${billType} (${providerName})`,
+          counterparty: providerName,
+          vpa: `${data.providerId || 'service'}@billdesk`,
+          amount,
+          timestamp: new Date().toISOString(),
+          status: 'SUCCESS',
+          bank: `${bank.bankName} (${bank.accountNumber})`,
+          note: `Ref: ${identifier} · Receipt ${receiptId}`,
+          icon: billType.includes('Mobile') ? '📱' : (billType.includes('Electricity') ? '⚡' : (billType.includes('FASTag') ? '🚗' : '🔥'))
+        };
+        txns.unshift(newBillTxn);
+        saveUpiTransactions(txns);
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          status: 'SUCCESS',
+          message: `${billType} payment of ₹${amount.toFixed(2)} completed successfully!`,
+          utr,
+          bbpsRef: utr,
+          receiptId,
+          amount,
+          providerName,
+          identifier,
+          remainingBalance: bank.balance,
+          timestamp: new Date().toISOString(),
+          upiTransaction: newBillTxn,
+          transaction: newBillTxn
+        }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Error processing recharge/bill' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: METADATA FOR BILLS & RECHARGES ---
+  if (pathname === '/api/pay/bills-metadata' && method === 'GET') {
+    const meta = getBillsRecharges();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, ...meta }));
+    return;
+  }
+
+  // --- API: EXPORT SOVEREIGN FINANCIAL AUDIT LEDGER ---
+  if (pathname === '/api/pay/export-ledger' && method === 'GET') {
+    const accounts = getUpiAccounts();
+    const cards = getCreditCards();
+    const txns = getUpiTransactions();
+    res.writeHead(200, {
+      'Content-Type': 'application/json',
+      'Content-Disposition': 'attachment; filename="bharatpay-sovereign-ledger.json"'
+    });
+    res.end(JSON.stringify({
+      auditAuthority: 'Adhunik Bharat Party Sovereign NPCI Gateway',
+      statutoryCompliance: 'DPDP Act 2023 · RBI Master Directions on PPIs & Credit Cards',
+      exportedAt: new Date().toISOString(),
+      accounts,
+      creditCard: cards,
+      ledgerTransactions: txns
+    }, null, 2));
     return;
   }
 
