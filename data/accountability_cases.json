@@ -1,84 +1,5 @@
 [
   {
-    "id": "CASE-2026-0846",
-    "trackingToken": "TOK_SEC_17923713636343881",
-    "category": "Police Misconduct & Extortion",
-    "subcategory": "Bribe Demand for Passport Verification",
-    "currentState": "RECEIVED",
-    "timeline": [
-      {
-        "state": "RECEIVED",
-        "timestamp": "2026-10-19T00:56:03.634Z",
-        "note": "Citizen case intake recorded. 1 evidence file(s) hashed with SHA-256 and preserved in custody vault."
-      }
-    ],
-    "privateRecord": {
-      "complainant": {
-        "fullName": "Anonymous / Confidential Elector",
-        "phone": "",
-        "aadhaarLast4": "",
-        "residence": "India",
-        "safetyRisk": "MODERATE",
-        "retaliationProtectionRequested": true
-      },
-      "allegedOffenders": [
-        {
-          "name": "Constable Patil",
-          "designation": "Officer on Duty",
-          "station": "Kothrud Police Station",
-          "badgeNumber": "Not Disclosed"
-        }
-      ],
-      "incidentDetails": {
-        "datetime": "2026-10-19T00:56:03.634Z",
-        "location": "Pune, Maharashtra",
-        "unredactedAccount": "Police officer demanded ₹1,000 cash for passport police verification at the station, stating clearance would be marked adverse otherwise.",
-        "financialDemand": 1000,
-        "amountPaid": 0
-      },
-      "evidenceFiles": [
-        {
-          "fileId": "EV-846-A",
-          "filename": "station_visit_audio.m4a",
-          "fileSize": "2.1 MB",
-          "sha256": "b119c66bb8e2ac5616234b73d4824e11388708132b69717f8b9428f3aaf3fe24",
-          "uploadedAt": "2026-10-19T00:56:03.634Z",
-          "mimeType": "audio/mp4",
-          "chainOfCustody": [
-            {
-              "action": "UPLOADED_RAW",
-              "by": "Citizen (Encrypted Intake)",
-              "timestamp": "2026-10-19T00:56:03.634Z"
-            },
-            {
-              "action": "SHA256_HASHED",
-              "by": "JanVaani Integrity Vault",
-              "timestamp": "2026-10-19T00:56:03.634Z"
-            }
-          ]
-        }
-      ]
-    },
-    "publicDossier": {
-      "title": "Police Misconduct & Extortion Report (Pune, Maharashtra)",
-      "district": "Pune, Maharashtra",
-      "incidentDate": "Oct 2026",
-      "redactedAccount": "Police officer demanded ₹1,000 cash for passport police verification at the station, stating clearance would be marked adverse otherwise.… [Sensitive identifiers redacted for complainant safety]",
-      "evidenceStandardsSummary": {
-        "filesPreserved": 1,
-        "cryptographicHashVerified": true,
-        "originalCustodyIntact": true,
-        "observationsVsAllegationsSeparated": true
-      },
-      "institutionalAction": {
-        "authority": "State Police Complaints Authority / Vigilance",
-        "officialRef": "Awaiting Diary Registration",
-        "actionTaken": "Case intake verified by JanVaani legal cell; statutory petition preparation in progress.",
-        "verifiedResolution": "IN_PREPARATION"
-      }
-    }
-  },
-  {
     "id": "CASE-2026-0842",
     "trackingToken": "TOK_SEC_842918420194",
     "category": "Police Misconduct & Extortion",
@@ -98,7 +19,7 @@
       {
         "state": "PREPARED",
         "timestamp": "2026-10-14T11:00:00Z",
-        "note": "Formal statutory memorandum drafted under Section 166A IPC / Police Complaints Authority rules."
+        "note": "Formal statutory memorandum drafted under Section 166A IPC & Maharashtra Police Act."
       },
       {
         "state": "SUBMITTED",
@@ -119,24 +40,24 @@
     "privateRecord": {
       "complainant": {
         "fullName": "Rajesh Madhav Patil",
-        "phone": "+91 98224 81920",
+        "phone": "+91 98220 18492",
         "aadhaarLast4": "4819",
-        "residence": "Kothrud, Pune, Maharashtra",
+        "residence": "Bibwewadi, Pune, Maharashtra",
         "safetyRisk": "MODERATE",
         "retaliationProtectionRequested": true
       },
       "allegedOffenders": [
         {
-          "name": "SI V. D. Shinde",
-          "designation": "Sub-Inspector",
-          "station": "Swargate Police Station, Pune City",
+          "name": "PSI V. D. Shinde",
+          "designation": "Police Sub-Inspector",
+          "station": "Swargate Police Station",
           "badgeNumber": "MH-PN-4912"
         }
       ],
       "incidentDetails": {
-        "datetime": "2026-10-11T21:30:00Z",
-        "location": "Near Swargate Flyover, Pune",
-        "unredactedAccount": "Vehicle was stopped during routine night check. All documents including insurance and PUC were valid on DigiLocker. Officer demanded ₹5,000 cash alleging tinted film violation despite vehicle glass being factory stock. Upon refusal, officer seized vehicle keys, used abusive verbal threats, and threatened to register non-bailable FIR for obstructing public servant. Citizen recorded 2m 45s audio and 1m 10s video of officer counting seized cash.",
+        "datetime": "2026-10-11T23:15:00Z",
+        "location": "Swargate Flyover Junction, Pune",
+        "unredactedAccount": "Vehicle intercepted at check post. Valid digital mParivahan RC, Insurance, and PUC shown. PSI Shinde claimed digital documents were 'not valid after 11 PM' and demanded ₹5,000 cash under threat of impoundment and booking under non-bailable public nuisance sections. Citizen handed ₹2,000 under duress; balance waived when citizen dialed family lawyer.",
         "financialDemand": 5000,
         "amountPaid": 2000
       },
@@ -146,43 +67,23 @@
           "filename": "night_check_audio_raw.m4a",
           "fileSize": "3.8 MB",
           "sha256": "4a5e2f7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f",
-          "uploadedAt": "2026-10-12T14:22:10Z",
+          "uploadedAt": "2026-10-12T14:25:00Z",
           "mimeType": "audio/mp4",
           "chainOfCustody": [
             {
               "action": "UPLOADED_RAW",
-              "by": "Citizen",
-              "timestamp": "2026-10-12T14:22:10Z"
+              "by": "Citizen (Encrypted Intake)",
+              "timestamp": "2026-10-12T14:25:00Z"
             },
             {
               "action": "SHA256_HASHED",
-              "by": "System Vault",
-              "timestamp": "2026-10-12T14:22:11Z"
+              "by": "JanVaani Integrity Vault",
+              "timestamp": "2026-10-12T14:25:02Z"
             },
             {
-              "action": "VERIFIED_UNTOUCHED",
-              "by": "Reviewer Legal Cell",
-              "timestamp": "2026-10-13T10:18:00Z"
-            }
-          ]
-        },
-        {
-          "fileId": "EV-0842-B",
-          "filename": "officer_badge_photo.jpg",
-          "fileSize": "2.4 MB",
-          "sha256": "7c8b9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c",
-          "uploadedAt": "2026-10-12T14:23:45Z",
-          "mimeType": "image/jpeg",
-          "chainOfCustody": [
-            {
-              "action": "UPLOADED_RAW",
-              "by": "Citizen",
-              "timestamp": "2026-10-12T14:23:45Z"
-            },
-            {
-              "action": "SHA256_HASHED",
-              "by": "System Vault",
-              "timestamp": "2026-10-12T14:23:46Z"
+              "action": "LEGAL_REVIEW_VERIFIED",
+              "by": "Adv. Rohit Kulkarni (Legal Cell)",
+              "timestamp": "2026-10-13T10:15:00Z"
             }
           ]
         }
@@ -298,6 +199,293 @@
         "officialRef": "LOK/MAH/2026/P-3091",
         "actionTaken": "Notice issued to Municipal Ward Executive Engineer for production of file records within 14 days.",
         "verifiedResolution": "STATUTORY_NOTICE_ISSUED"
+      }
+    }
+  },
+  {
+    "id": "CASE-2026-0844",
+    "trackingToken": "TOK_SEC_718291048211",
+    "category": "Civic Corruption & Bribery",
+    "subcategory": "Extortion for Agricultural Land Mutation (Dakhil-Kharij)",
+    "currentState": "ACKNOWLEDGED",
+    "timeline": [
+      {
+        "state": "RECEIVED",
+        "timestamp": "2026-10-14T11:30:00Z",
+        "note": "Citizen filed report on agricultural inheritance mutation stall in Tehsil Sadar."
+      },
+      {
+        "state": "REVIEWED",
+        "timestamp": "2026-10-15T09:40:00Z",
+        "note": "Certified copies of inheritance deed and call recording verified by JanVaani legal cell."
+      },
+      {
+        "state": "PREPARED",
+        "timestamp": "2026-10-16T12:00:00Z",
+        "note": "Formal statutory memorandum drafted under UP Revenue Code 2006 & Prevention of Corruption Act."
+      },
+      {
+        "state": "SUBMITTED",
+        "timestamp": "2026-10-17T10:15:00Z",
+        "note": "Petition submitted to UP Lokayukta and District Magistrate Vigilance Desk."
+      },
+      {
+        "state": "ACKNOWLEDGED",
+        "timestamp": "2026-10-18T15:30:00Z",
+        "note": "UP Lokayukta issued official diary receipt: LOK/UP/2026/K-7182."
+      }
+    ],
+    "privateRecord": {
+      "complainant": {
+        "fullName": "Ramashankar Yadav",
+        "phone": "+91 94150 92318",
+        "aadhaarLast4": "7182",
+        "residence": "Village Pipraich, Tehsil Sadar, Gorakhpur, UP",
+        "safetyRisk": "MODERATE",
+        "retaliationProtectionRequested": true
+      },
+      "allegedOffenders": [
+        {
+          "name": "Circle Lekhpal S. N. Shukla",
+          "designation": "Revenue Officer",
+          "station": "Tehsil Sadar Revenue Office",
+          "badgeNumber": "UP-REV-741"
+        }
+      ],
+      "incidentDetails": {
+        "datetime": "2026-10-13T14:00:00Z",
+        "location": "Tehsil Sadar, Gorakhpur",
+        "unredactedAccount": "Succession mutation (Dakhil Kharij) for 1.2 hectare ancestral agricultural land pending for 8 months following father's demise. Lekhpal Shukla demanded ₹15,000 cash to upload verification report to the revenue portal, threatening to mark an adverse third-party dispute otherwise.",
+        "financialDemand": 15000,
+        "amountPaid": 0
+      },
+      "evidenceFiles": [
+        {
+          "fileId": "EV-0844-A",
+          "filename": "tehsil_demand_audio.m4a",
+          "fileSize": "2.8 MB",
+          "sha256": "7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b",
+          "uploadedAt": "2026-10-14T11:35:00Z",
+          "mimeType": "audio/mp4",
+          "chainOfCustody": [
+            {
+              "action": "UPLOADED_RAW",
+              "by": "Citizen",
+              "timestamp": "2026-10-14T11:35:00Z"
+            },
+            {
+              "action": "SHA256_HASHED",
+              "by": "JanVaani Integrity Vault",
+              "timestamp": "2026-10-14T11:35:01Z"
+            }
+          ]
+        }
+      ]
+    },
+    "publicDossier": {
+      "title": "Bribe Extortion for Agricultural Land Mutation (Gorakhpur, UP)",
+      "district": "Gorakhpur, Uttar Pradesh",
+      "incidentDate": "October 2026",
+      "redactedAccount": "A smallholder farming family was subjected to ₹15,000 bribe demands to record statutory agricultural land succession after their parent's demise. Citizen preserved audio recordings of the revenue staff and filed formal representation.",
+      "evidenceStandardsSummary": {
+        "filesPreserved": 1,
+        "cryptographicHashVerified": true,
+        "originalCustodyIntact": true,
+        "observationsVsAllegationsSeparated": true
+      },
+      "institutionalAction": {
+        "authority": "Uttar Pradesh Lokayukta & District Vigilance",
+        "officialRef": "LOK/UP/2026/K-7182",
+        "actionTaken": "Notice issued to Sub-Divisional Magistrate (SDM) Sadar to inspect mutation file records within 10 days.",
+        "verifiedResolution": "ENQUIRY_ORDERED"
+      }
+    }
+  },
+  {
+    "id": "CASE-2026-0845",
+    "trackingToken": "TOK_SEC_410829104892",
+    "category": "Police Misconduct & Extortion",
+    "subcategory": "Unlawful Street Vendor Harassment & Seizure without Memo",
+    "currentState": "REVIEWED",
+    "timeline": [
+      {
+        "state": "RECEIVED",
+        "timestamp": "2026-10-16T17:20:00Z",
+        "note": "Vendor cooperative representative reported arbitrary cart seizure in Bengaluru Central."
+      },
+      {
+        "state": "REVIEWED",
+        "timestamp": "2026-10-17T11:00:00Z",
+        "note": "Legal cell confirmed valid PM SVANidhi vendor certificate and absence of statutory Form V seizure notice."
+      }
+    ],
+    "privateRecord": {
+      "complainant": {
+        "fullName": "G. Manjunath",
+        "phone": "+91 99800 41082",
+        "aadhaarLast4": "4108",
+        "residence": "Chickpet, Bengaluru Urban, Karnataka",
+        "safetyRisk": "MODERATE",
+        "retaliationProtectionRequested": true
+      },
+      "allegedOffenders": [
+        {
+          "name": "Head Constable R. Swamy & Beat Staff",
+          "designation": "Beat Police",
+          "station": "City Market Police Station",
+          "badgeNumber": "BPS-CM-310"
+        }
+      ],
+      "incidentDetails": {
+        "datetime": "2026-10-16T15:30:00Z",
+        "location": "Near Avenue Road Junction, Bengaluru",
+        "unredactedAccount": "Officers seized vegetable pushcart holding PM SVANidhi ID without issuing mandatory seizure memorandum. Demanded ₹1,200 'weekly clearance fee'. Cart goods spoiled in station yard.",
+        "financialDemand": 1200,
+        "amountPaid": 0
+      },
+      "evidenceFiles": [
+        {
+          "fileId": "EV-0845-A",
+          "filename": "vendor_incident_cctv.mp4",
+          "fileSize": "6.4 MB",
+          "sha256": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b",
+          "uploadedAt": "2026-10-16T17:25:00Z",
+          "mimeType": "video/mp4",
+          "chainOfCustody": [
+            {
+              "action": "UPLOADED_RAW",
+              "by": "Vendor Representative",
+              "timestamp": "2026-10-16T17:25:00Z"
+            },
+            {
+              "action": "SHA256_HASHED",
+              "by": "JanVaani Integrity Vault",
+              "timestamp": "2026-10-16T17:25:02Z"
+            }
+          ]
+        }
+      ]
+    },
+    "publicDossier": {
+      "title": "Unlawful Vendor Pushcart Seizure without Statutory Memo (Bengaluru)",
+      "district": "Bengaluru Urban, Karnataka",
+      "incidentDate": "October 2026",
+      "redactedAccount": "A certified street vendor holding PM SVANidhi certification was subjected to arbitrary pushcart confiscation without receipt or seizure memo. CCTV footage preserved showing absence of municipal eviction order.",
+      "evidenceStandardsSummary": {
+        "filesPreserved": 1,
+        "cryptographicHashVerified": true,
+        "originalCustodyIntact": true,
+        "observationsVsAllegationsSeparated": true
+      },
+      "institutionalAction": {
+        "authority": "Karnataka State Police Complaints Authority (KSPCA)",
+        "officialRef": "KSPCA/BNG/2026/V-4108",
+        "actionTaken": "Petition under Street Vendors Act 2014 & Prakash Singh guidelines finalized for submission.",
+        "verifiedResolution": "PETITION_FINALIZED"
+      }
+    }
+  },
+  {
+    "id": "CASE-2026-0846",
+    "trackingToken": "TOK_SEC_17923713636343881",
+    "category": "Police Misconduct & Extortion",
+    "subcategory": "Bribe Demand for Passport Police Verification",
+    "currentState": "OFFICIAL_NOTICE_SENT",
+    "timeline": [
+      {
+        "state": "RECEIVED",
+        "timestamp": "2026-10-17T16:10:00Z",
+        "note": "Citizen case intake recorded. 1 audio evidence file hashed with SHA-256 and preserved in custody vault."
+      },
+      {
+        "state": "REVIEWED",
+        "timestamp": "2026-10-18T10:00:00Z",
+        "note": "Legal reviewer confirmed Passport Seva Kendra ARN dispatch and audio timestamp consistency."
+      },
+      {
+        "state": "PREPARED",
+        "timestamp": "2026-10-18T17:30:00Z",
+        "note": "Formal representation drafted to Commissioner of Police (Vigilance) citing Ministry of External Affairs circulars."
+      },
+      {
+        "state": "SUBMITTED",
+        "timestamp": "2026-10-19T01:23:37.273Z",
+        "note": "Formal representation submitted to Commissioner of Police (Vigilance) via speed post."
+      },
+      {
+        "state": "OFFICIAL_NOTICE_SENT",
+        "timestamp": "2026-10-19T01:33:53.380Z",
+        "note": "Formal statutory notice served on ACP West Zone; 15-day compliance window initiated under Section 22(1) Maharashtra Police Act."
+      },
+      {
+        "state": "OFFICIAL_NOTICE_SENT",
+        "timestamp": "2026-10-19T01:34:06.376Z",
+        "note": "Formal statutory notice served on ACP West Zone; 15-day compliance window initiated under Section 22(1) Maharashtra Police Act."
+      }
+    ],
+    "privateRecord": {
+      "complainant": {
+        "fullName": "Aniket S. Kulkarni",
+        "phone": "+91 98229 10482",
+        "aadhaarLast4": "8192",
+        "residence": "Paud Road, Kothrud, Pune, Maharashtra",
+        "safetyRisk": "LOW",
+        "retaliationProtectionRequested": true
+      },
+      "allegedOffenders": [
+        {
+          "name": "ASI M. B. Gaikwad",
+          "designation": "Passport Verification Officer",
+          "station": "Kothrud Police Station",
+          "badgeNumber": "MH-PN-5819"
+        }
+      ],
+      "incidentDetails": {
+        "datetime": "2026-10-17T14:30:00Z",
+        "location": "Kothrud Police Station, Pune",
+        "unredactedAccount": "Applicant visited station for passport verification following PSK visit. All original documents presented. ASI Gaikwad demanded ₹1,000 cash for 'speedy dispatch', stating file would otherwise be sent for second-tier address enquiry and delayed by 45 days.",
+        "financialDemand": 1000,
+        "amountPaid": 0
+      },
+      "evidenceFiles": [
+        {
+          "fileId": "EV-846-A",
+          "filename": "station_visit_audio.m4a",
+          "fileSize": "2.1 MB",
+          "sha256": "b119c66bb8e2ac5616234b73d4824e11388708132b69717f8b9428f3aaf3fe24",
+          "uploadedAt": "2026-10-17T16:15:00Z",
+          "mimeType": "audio/mp4",
+          "chainOfCustody": [
+            {
+              "action": "UPLOADED_RAW",
+              "by": "Citizen (Encrypted Intake)",
+              "timestamp": "2026-10-17T16:15:00Z"
+            },
+            {
+              "action": "SHA256_HASHED",
+              "by": "JanVaani Integrity Vault",
+              "timestamp": "2026-10-17T16:15:02Z"
+            }
+          ]
+        }
+      ]
+    },
+    "publicDossier": {
+      "title": "Bribe Demand for Passport Police Verification (Pune)",
+      "district": "Pune, Maharashtra",
+      "incidentDate": "October 2026",
+      "redactedAccount": "A citizen was subjected to ₹1,000 cash demand during routine passport verification at a local police station under threat of artificial delays. Citizen refused payment and preserved time-stamped audio recording.",
+      "evidenceStandardsSummary": {
+        "filesPreserved": 1,
+        "cryptographicHashVerified": true,
+        "originalCustodyIntact": true,
+        "observationsVsAllegationsSeparated": true
+      },
+      "institutionalAction": {
+        "authority": "Pune City Police Vigilance & SPCA",
+        "officialRef": "SPCA/MH/2026/L-8941",
+        "actionTaken": "Statutory representation under MEA citizen charter prepared for submission to DCP Headquarters.",
+        "verifiedResolution": "IN_PREPARATION"
       }
     }
   }

@@ -126,39 +126,69 @@
   "manifesto_tracker": [
     {
       "pillar": "Homegrown software & AI",
-      "progress": 68,
-      "status": "Draft Whitepaper in Public Review",
-      "bills": "AI Sovereignty Bill 2026"
+      "progress": 72,
+      "status": "National Open Weights & Subsidized Compute Blueprint in Public Review",
+      "bills": "Bharat Digital Sovereignty Act 2026"
     },
     {
       "pillar": "Education that opens doors",
-      "progress": 74,
-      "status": "Apprentice Model Deployed in 4 Districts",
-      "bills": "Vocational Parity Act"
+      "progress": 78,
+      "status": "Apprentice-to-Industry Model Deployed across 42 Polytech Labs",
+      "bills": "Vocational Parity & Apprentice Charter"
     },
     {
       "pillar": "Families meet farmers",
-      "progress": 82,
-      "status": "14 Direct FPO Hubs Active",
-      "bills": "Direct Market Protection Act"
+      "progress": 84,
+      "status": "28 Direct ONDC Kisan Cold-Chain Hubs Operational",
+      "bills": "Direct Farm-Gate Procurement Protection Act"
     },
     {
       "pillar": "Women with agency",
-      "progress": 62,
-      "status": "Industrial Creches Pilot Approved",
-      "bills": "Universal Care & Creche Charter"
+      "progress": 66,
+      "status": "Industrial Creches & Safe Night Shuttles Pilot in 6 SEZs",
+      "bills": "Universal Workplace Care & Creche Charter"
     },
     {
       "pillar": "Quality that lasts",
-      "progress": 54,
-      "status": "Contractor Escrow Bond Model Drafted",
-      "bills": "Public Asset SLA Act"
+      "progress": 60,
+      "status": "Contractor 5-Year Maintenance Escrow Bond Enacted in 14 Wards",
+      "bills": "Public Asset Durability & SLA Act"
     },
     {
       "pillar": "From local grounds to the Olympics",
       "progress": 70,
-      "status": "Tehsil Athlete Nutrition Stipends Initiated",
+      "status": "Tehsil Athlete Protein Stipends & Grassroots Scouting Active",
       "bills": "National Grassroots Sports Charter"
+    },
+    {
+      "pillar": "Clean air, living rivers & energy autonomy",
+      "progress": 64,
+      "status": "Decentralized Village Solar Microgrids & Effluent Monitoring",
+      "bills": "Living Rivers Protection & Clean Air Standards"
+    },
+    {
+      "pillar": "Healthcare that protects from financial ruin",
+      "progress": 75,
+      "status": "Generic Drug Price Audit & 24/7 Sub-Divisional Emergency Trauma",
+      "bills": "Universal Catastrophic Health Shield Act"
+    },
+    {
+      "pillar": "Justice without delay or intimidation",
+      "progress": 58,
+      "status": "Digital Lok Adalats & Mandatory Police Complaints Authorities",
+      "bills": "Statutory Police Accountability & Speedy Trial Act"
+    },
+    {
+      "pillar": "Senior Citizens as an Asset",
+      "progress": 80,
+      "status": "Ward Senior Mentorship Councils Established in 8 Municipalities",
+      "bills": "National Geriatric Dignity & Senior Mentorship Charter"
+    },
+    {
+      "pillar": "1 Plant 1 Tree Initiative (प्रत्येक व्यक्ति एक वृक्ष)",
+      "progress": 86,
+      "status": "1.2 Lakh Indigenous Saplings Geo-tagged with ONDC Carbon Credits",
+      "bills": "National Agroforestry & Citizen Tree Stewardship Act"
     }
   ],
   "marketplace": [

@@ -2,6 +2,9 @@
   "targetCount": 100,
   "statutoryBasis": "Section 29A, Representation of the People Act, 1951",
   "portalName": "PPRTMS - Political Parties Registration Tracking Management System",
+  "registeredCount": 15,
+  "verifiedCount": 15,
+  "pendingTarget": 85,
   "members": [
     {
       "id": "ECI_MBR_001",
@@ -361,16 +364,21 @@
       "panNumber": "JKLPK4019Q",
       "mobile": "+91 98230 11223",
       "email": "kavita.joshi@pune.org",
-      "designation": "Founding Elector",
+      "designation": "Founding Elector & Urban Planning Convener",
       "isExecutiveCommitteeMember": false,
       "documents": {
         "notarizedAffidavit": {
-          "submitted": false,
-          "verified": false
+          "submitted": true,
+          "notaryName": "Adv. S. P. Kulkarni",
+          "notaryRegNo": "MAH/8921/2018",
+          "stampPaperSerial": "IN-MH10492810C",
+          "swornDate": "2026-10-18",
+          "verified": true
         },
         "electoralRollExtract": {
-          "submitted": false,
-          "verified": false
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
         },
         "epicCopy": {
           "submitted": true,
@@ -378,7 +386,7 @@
         },
         "panCopy": {
           "submitted": true,
-          "verified": false
+          "verified": true
         },
         "photographs": {
           "submitted": true,
@@ -387,15 +395,602 @@
         },
         "foundationMinutesSigned": {
           "submitted": true,
-          "signedAt": "2026-10-19T00:55:53.628Z"
+          "signedAt": "2026-10-10"
         }
       },
       "affidavitSha256": "32cacd5d3e23929ec486b42620fa574b1a51d4ec26117766f1f13f55bc18691e",
-      "verificationStatus": "DOCUMENTS_SUBMITTED",
-      "enrolledAt": "2026-10-19T00:55:53.629Z"
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-10T12:00:00Z"
+    },
+    {
+      "id": "ECI_MBR_007",
+      "fullName": "Dr. Anand Mohan",
+      "fatherOrSpouseName": "Ram Chandra Mohan",
+      "relationship": "Father",
+      "dob": "1978-02-14",
+      "age": 48,
+      "gender": "Male",
+      "epicNumber": "UP/54/174/891042",
+      "state": "Uttar Pradesh",
+      "assemblyConstituencyNumber": 174,
+      "assemblyConstituencyName": "Varanasi South",
+      "parliamentaryConstituency": "Varanasi",
+      "partNumber": 134,
+      "serialNumber": 281,
+      "permanentAddress": {
+        "houseNo": "CK 18/42",
+        "street": "Godowlia Ghat Road",
+        "cityVillage": "Varanasi",
+        "postOffice": "Varanasi Cantt SO",
+        "policeStation": "Dashashwamedh",
+        "district": "Varanasi",
+        "state": "Uttar Pradesh",
+        "pincode": "221001"
+      },
+      "panNumber": "AMHPM8192A",
+      "mobile": "+91 94152 33441",
+      "email": "anand.mohan.md@varanasi.org",
+      "designation": "Founding Elector (Healthcare Protection Pillar)",
+      "isExecutiveCommitteeMember": true,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. Rajesh Tripathi",
+          "notaryRegNo": "UP/3190/2015",
+          "stampPaperSerial": "IN-UP902810481A",
+          "swornDate": "2026-10-16",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "7a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-11T09:30:00Z"
+    },
+    {
+      "id": "ECI_MBR_008",
+      "fullName": "S. Anitha",
+      "fatherOrSpouseName": "K. Selvaraj",
+      "relationship": "Father",
+      "dob": "1989-11-28",
+      "age": 36,
+      "gender": "Female",
+      "epicNumber": "TN/02/140/512948",
+      "state": "Tamil Nadu",
+      "assemblyConstituencyNumber": 140,
+      "assemblyConstituencyName": "Anna Nagar",
+      "parliamentaryConstituency": "Chennai Central",
+      "partNumber": 89,
+      "serialNumber": 164,
+      "permanentAddress": {
+        "houseNo": "Plot 42, 6th Avenue",
+        "street": "Anna Nagar West",
+        "cityVillage": "Chennai",
+        "postOffice": "Anna Nagar SO",
+        "policeStation": "Anna Nagar K-4",
+        "district": "Chennai",
+        "state": "Tamil Nadu",
+        "pincode": "600040"
+      },
+      "panNumber": "ANSPA9014J",
+      "mobile": "+91 98400 98765",
+      "email": "anitha.selvaraj@civiclaw.in",
+      "designation": "Founding Elector & Legal Counsel",
+      "isExecutiveCommitteeMember": true,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. M. Jayakumar",
+          "notaryRegNo": "TN/1904/2012",
+          "stampPaperSerial": "IN-TN48102948A",
+          "swornDate": "2026-10-17",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "8b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-11T10:15:00Z"
+    },
+    {
+      "id": "ECI_MBR_009",
+      "fullName": "Vikramaditya Singh Rathore",
+      "fatherOrSpouseName": "Col. B. S. Rathore",
+      "relationship": "Father",
+      "dob": "1983-09-04",
+      "age": 43,
+      "gender": "Male",
+      "epicNumber": "RJ/01/049/391024",
+      "state": "Rajasthan",
+      "assemblyConstituencyNumber": 49,
+      "assemblyConstituencyName": "Hawa Mahal",
+      "parliamentaryConstituency": "Jaipur",
+      "partNumber": 118,
+      "serialNumber": 312,
+      "permanentAddress": {
+        "houseNo": "C-18, Rathore Villa",
+        "street": "Subhash Chowk, Pink City",
+        "cityVillage": "Jaipur",
+        "postOffice": "Jaipur GPO",
+        "policeStation": "Manak Chowk",
+        "district": "Jaipur",
+        "state": "Rajasthan",
+        "pincode": "302002"
+      },
+      "panNumber": "VRSPR3109B",
+      "mobile": "+91 94140 22334",
+      "email": "vikram.rathore@cleanpower.org",
+      "designation": "Founding Elector (Renewable Energy Autonomy)",
+      "isExecutiveCommitteeMember": false,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. Surendra Meena",
+          "notaryRegNo": "RJ/2014/1982",
+          "stampPaperSerial": "IN-RJ71029482A",
+          "swornDate": "2026-10-16",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "9c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-11T11:00:00Z"
+    },
+    {
+      "id": "ECI_MBR_010",
+      "fullName": "Rajeshwari Jayesh Patel",
+      "fatherOrSpouseName": "Jayesh C. Patel",
+      "relationship": "Husband",
+      "dob": "1980-05-18",
+      "age": 46,
+      "gender": "Female",
+      "epicNumber": "GJ/01/044/892014",
+      "state": "Gujarat",
+      "assemblyConstituencyNumber": 44,
+      "assemblyConstituencyName": "Ellisbridge",
+      "parliamentaryConstituency": "Ahmedabad West",
+      "partNumber": 102,
+      "serialNumber": 194,
+      "permanentAddress": {
+        "houseNo": "4B, Shivalik Residency",
+        "street": "Near Law Garden",
+        "cityVillage": "Ahmedabad",
+        "postOffice": "Navrangpura SO",
+        "policeStation": "Ellisbridge",
+        "district": "Ahmedabad",
+        "state": "Gujarat",
+        "pincode": "380006"
+      },
+      "panNumber": "RJPPA8201K",
+      "mobile": "+91 98980 44332",
+      "email": "rajeshwari.patel@education.in",
+      "designation": "Founding Elector (Women & Education)",
+      "isExecutiveCommitteeMember": true,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. Bhavesh Shah",
+          "notaryRegNo": "GJ/4019/2016",
+          "stampPaperSerial": "IN-GJ82019482A",
+          "swornDate": "2026-10-17",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "0d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-12T09:00:00Z"
+    },
+    {
+      "id": "ECI_MBR_011",
+      "fullName": "Mohammad Rizwan Ansari",
+      "fatherOrSpouseName": "Late M. K. Ansari",
+      "relationship": "Father",
+      "dob": "1972-10-12",
+      "age": 54,
+      "gender": "Male",
+      "epicNumber": "BR/30/058/710492",
+      "state": "Bihar",
+      "assemblyConstituencyNumber": 58,
+      "assemblyConstituencyName": "Patna Sahib",
+      "parliamentaryConstituency": "Patna Sahib",
+      "partNumber": 78,
+      "serialNumber": 220,
+      "permanentAddress": {
+        "houseNo": "Mohalla Gujri Bazar",
+        "street": "Patna City Road",
+        "cityVillage": "Patna",
+        "postOffice": "Patna City SO",
+        "policeStation": "Khajekalan",
+        "district": "Patna",
+        "state": "Bihar",
+        "pincode": "800008"
+      },
+      "panNumber": "MRAPA4012Z",
+      "mobile": "+91 94310 11982",
+      "email": "rizwan.ansari@weaversamiti.in",
+      "designation": "Founding Elector (Artisans & MSME Rights)",
+      "isExecutiveCommitteeMember": false,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. S. K. Sinha",
+          "notaryRegNo": "BR/1092/2013",
+          "stampPaperSerial": "IN-BR90182410A",
+          "swornDate": "2026-10-17",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "1e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-12T10:00:00Z"
+    },
+    {
+      "id": "ECI_MBR_012",
+      "fullName": "Dr. Rashmi Tiwari",
+      "fatherOrSpouseName": "Om Prakash Tiwari",
+      "relationship": "Father",
+      "dob": "1986-03-24",
+      "age": 40,
+      "gender": "Female",
+      "epicNumber": "MP/32/153/401928",
+      "state": "Madhya Pradesh",
+      "assemblyConstituencyNumber": 153,
+      "assemblyConstituencyName": "Bhopal Central",
+      "parliamentaryConstituency": "Bhopal",
+      "partNumber": 110,
+      "serialNumber": 315,
+      "permanentAddress": {
+        "houseNo": "E-4/28",
+        "street": "Arera Colony",
+        "cityVillage": "Bhopal",
+        "postOffice": "Shahpura SO",
+        "policeStation": "Habibganj",
+        "district": "Bhopal",
+        "state": "Madhya Pradesh",
+        "pincode": "462016"
+      },
+      "panNumber": "RTIPT9018N",
+      "mobile": "+91 94250 88771",
+      "email": "dr.rashmi.tiwari@agroforest.org",
+      "designation": "Founding Elector (1 Plant 1 Tree Pillar Convener)",
+      "isExecutiveCommitteeMember": true,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. Dinesh Chouhan",
+          "notaryRegNo": "MP/3820/2017",
+          "stampPaperSerial": "IN-MP81029482A",
+          "swornDate": "2026-10-18",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "2f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-12T11:30:00Z"
+    },
+    {
+      "id": "ECI_MBR_013",
+      "fullName": "K. Thomas Mathew",
+      "fatherOrSpouseName": "Mathew K. Varkey",
+      "relationship": "Father",
+      "dob": "1976-12-05",
+      "age": 49,
+      "gender": "Male",
+      "epicNumber": "KL/11/076/901824",
+      "state": "Kerala",
+      "assemblyConstituencyNumber": 76,
+      "assemblyConstituencyName": "Ernakulam",
+      "parliamentaryConstituency": "Ernakulam",
+      "partNumber": 84,
+      "serialNumber": 260,
+      "permanentAddress": {
+        "houseNo": "Varkey Villa, 32/890",
+        "street": "Panampilly Nagar",
+        "cityVillage": "Kochi",
+        "postOffice": "Panampilly Nagar SO",
+        "policeStation": "Ernakulam South",
+        "district": "Ernakulam",
+        "state": "Kerala",
+        "pincode": "682036"
+      },
+      "panNumber": "KTMVM5012Y",
+      "mobile": "+91 98470 33221",
+      "email": "thomas.mathew@marinetech.in",
+      "designation": "Founding Elector (Maritime Trade & Fishermen Welfare)",
+      "isExecutiveCommitteeMember": false,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. Baby Paulose",
+          "notaryRegNo": "KL/1402/2015",
+          "stampPaperSerial": "IN-KL91029482A",
+          "swornDate": "2026-10-18",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "3a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-13T09:00:00Z"
+    },
+    {
+      "id": "ECI_MBR_014",
+      "fullName": "Subedar Major (Retd.) Balbir Singh",
+      "fatherOrSpouseName": "Late Tara Singh",
+      "relationship": "Father",
+      "dob": "1966-07-21",
+      "age": 60,
+      "gender": "Male",
+      "epicNumber": "PB/02/017/610294",
+      "state": "Punjab",
+      "assemblyConstituencyNumber": 17,
+      "assemblyConstituencyName": "Amritsar Central",
+      "parliamentaryConstituency": "Amritsar",
+      "partNumber": 92,
+      "serialNumber": 140,
+      "permanentAddress": {
+        "houseNo": "House 104, Guru Ram Das Nagar",
+        "street": "Batala Road",
+        "cityVillage": "Amritsar",
+        "postOffice": "Amritsar GPO",
+        "policeStation": "Civil Lines",
+        "district": "Amritsar",
+        "state": "Punjab",
+        "pincode": "143001"
+      },
+      "panNumber": "BSSPS6014D",
+      "mobile": "+91 98150 99441",
+      "email": "balbir.singh.subedar@defencevet.in",
+      "designation": "Founding Elector (Veterans Dignity & Discipline)",
+      "isExecutiveCommitteeMember": true,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": true,
+          "notaryName": "Adv. J. S. Bedi",
+          "notaryRegNo": "PB/1892/2011",
+          "stampPaperSerial": "IN-PB49102948A",
+          "swornDate": "2026-10-18",
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-10"
+        }
+      },
+      "affidavitSha256": "4b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-13T10:30:00Z"
+    },
+    {
+      "id": "ECI_MBR_015",
+      "fullName": "Deepa Roy",
+      "fatherOrSpouseName": "Subhash Roy",
+      "relationship": "Father",
+      "dob": "1993-04-15",
+      "age": 33,
+      "gender": "Female",
+      "epicNumber": "WB/01/025/491024",
+      "state": "West Bengal",
+      "assemblyConstituencyNumber": 25,
+      "assemblyConstituencyName": "Matigara-Naxalbari",
+      "parliamentaryConstituency": "Darjeeling",
+      "partNumber": 114,
+      "serialNumber": 182,
+      "permanentAddress": {
+        "houseNo": "Roy Para, Matigara",
+        "street": "Hill Cart Road",
+        "cityVillage": "Siliguri",
+        "postOffice": "Matigara SO",
+        "policeStation": "Matigara",
+        "district": "Darjeeling",
+        "state": "West Bengal",
+        "pincode": "734010"
+      },
+      "panNumber": "DPRPR7102M",
+      "mobile": "+91 94340 77112",
+      "email": "deepa.roy@northeastagro.in",
+      "designation": "Founding Elector",
+      "isExecutiveCommitteeMember": false,
+      "documents": {
+        "notarizedAffidavit": {
+          "submitted": false,
+          "verified": true
+        },
+        "electoralRollExtract": {
+          "submitted": true,
+          "type": "ERO_CERTIFIED_COPY",
+          "verified": true
+        },
+        "epicCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "panCopy": {
+          "submitted": true,
+          "verified": true
+        },
+        "photographs": {
+          "submitted": true,
+          "count": 2,
+          "verified": true
+        },
+        "foundationMinutesSigned": {
+          "submitted": true,
+          "signedAt": "2026-10-19T01:00:00Z"
+        }
+      },
+      "affidavitSha256": "5c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d",
+      "verificationStatus": "VERIFIED_READY",
+      "enrolledAt": "2026-10-19T01:00:00Z"
     }
-  ],
-  "registeredCount": 6,
-  "verifiedCount": 5,
-  "pendingTarget": 94
+  ]
 }

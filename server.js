@@ -26,6 +26,8 @@ const ECI_MEMBERS_FILE = path.join(DATA_DIR, 'eci_members.json');
 const ACCOUNTABILITY_CASES_FILE = path.join(DATA_DIR, 'accountability_cases.json');
 const RESPONSIBILITY_MAP_FILE = path.join(DATA_DIR, 'responsibility_map.json');
 const NEWS_MEDIA_FILE = path.join(DATA_DIR, 'news_media.json');
+const TEAM_ADMINS_FILE = path.join(DATA_DIR, 'team_admins.json');
+const AUDIT_LOGS_FILE = path.join(DATA_DIR, 'audit_logs.json');
 
 // --- Seed Data for Opinions ---
 const SEED_OPINIONS = [
@@ -784,6 +786,51 @@ function getNewsMedia() {
   }
   return [];
 }
+
+function getTeamAdmins() {
+  if (fs.existsSync(TEAM_ADMINS_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(TEAM_ADMINS_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading team_admins file:", e);
+    }
+  }
+  return [];
+}
+
+function saveTeamAdmins(data) {
+  fs.writeFileSync(TEAM_ADMINS_FILE, JSON.stringify(data, null, 2));
+}
+
+function getAuditLogs() {
+  if (fs.existsSync(AUDIT_LOGS_FILE)) {
+    try {
+      return JSON.parse(fs.readFileSync(AUDIT_LOGS_FILE, 'utf-8'));
+    } catch (e) {
+      console.error("Error reading audit_logs file:", e);
+    }
+  }
+  return [];
+}
+
+function recordAuditLog(actor, role, action, target, details, ip = '127.0.0.1 (Local Session)') {
+  const logs = getAuditLogs();
+  const entry = {
+    id: `AUD-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+    timestamp: new Date().toISOString(),
+    actor: actor || 'Admin Desk',
+    role: role || 'admin',
+    action: action || 'ACTION',
+    target: target || 'Platform',
+    details: details || '',
+    ip
+  };
+  logs.unshift(entry);
+  if (logs.length > 250) logs.pop();
+  fs.writeFileSync(AUDIT_LOGS_FILE, JSON.stringify(logs, null, 2));
+  return entry;
+}
+
 
 function generateEciAffidavitText(member) {
   const addr = member.permanentAddress || {};
@@ -2363,6 +2410,220 @@ const server = http.createServer((req, res) => {
       } catch (e) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: false, error: 'Invalid login request' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: ROLE SWITCHER (SUPER ADMIN VS TEAM ADMIN) ---
+  if (pathname === '/api/auth/switch-role' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        const role = payload.role === 'admin' ? 'admin' : 'super_admin';
+        const user = role === 'super_admin'
+          ? {
+              id: 'ADM-001',
+              fullName: 'Arvind Sen',
+              email: 'arvind.sen@janvaani.in',
+              role: 'super_admin',
+              designation: 'National Party President & Platform Owner',
+              department: 'National Convener Secretariat',
+              isSuperAdmin: true,
+              canOutsource: true
+            }
+          : {
+              id: 'ADM-003',
+              fullName: 'Adv. Rohit Kulkarni',
+              email: 'rohit.legal@janvaani.in',
+              role: 'admin',
+              designation: 'ECI Compliance & Elector Verification Officer',
+              department: 'Legal & Statutory Compliance Cell',
+              isSuperAdmin: false,
+              canOutsource: false
+            };
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, role, user }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed switch payload' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: OUTSOURCED TEAM ADMINS DIRECTORY (SUPER ADMIN GOVERNANCE) ---
+  if (pathname === '/api/admin/team' && method === 'GET') {
+    const team = getTeamAdmins();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, count: team.length, team }));
+    return;
+  }
+
+  if (pathname === '/api/admin/team/invite' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body);
+        const team = getTeamAdmins();
+        const id = 'ADM-' + String(Date.now()).slice(-4);
+        const member = {
+          id,
+          fullName: payload.fullName || 'Site Manager',
+          email: payload.email,
+          role: payload.role || 'admin',
+          designation: payload.designation || 'Civic Operations Manager',
+          department: payload.department || 'Outsourced Operations',
+          phone: payload.phone || '+91 98000 00000',
+          status: 'ACTIVE',
+          joinedAt: new Date().toISOString(),
+          lastLogin: new Date().toISOString(),
+          avatar: payload.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
+          permissions: payload.permissions || {
+            manage_team: false,
+            master_vault_override: false,
+            lock_eci_dossier: false,
+            moderate_content: true,
+            verify_eci_electors: true,
+            triage_grievances: true,
+            audit_escrow: false,
+            view_audit_logs: false
+          }
+        };
+        team.push(member);
+        saveTeamAdmins(team);
+        recordAuditLog('Arvind Sen (Super Admin)', 'super_admin', 'TEAM_MEMBER_INVITED', `${member.fullName} (${member.id})`, `Role: ${member.role}, Dept: ${member.department}`);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, member, message: `Staff member ${member.fullName} onboarded successfully.` }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed invite payload' }));
+      }
+    });
+    return;
+  }
+
+  if (pathname === '/api/admin/team' && method === 'PATCH') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body);
+        const team = getTeamAdmins();
+        const targetId = payload.id || payload.memberId;
+        const idx = team.findIndex(m => m.id === targetId);
+        if (idx === -1) {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Member not found' }));
+          return;
+        }
+        if (payload.status) team[idx].status = payload.status;
+        if (payload.role) team[idx].role = payload.role;
+        if (payload.permissions) team[idx].permissions = { ...team[idx].permissions, ...payload.permissions };
+        saveTeamAdmins(team);
+        recordAuditLog('Arvind Sen (Super Admin)', 'super_admin', 'TEAM_MEMBER_UPDATED', `${team[idx].fullName} (${team[idx].id})`, `Status: ${team[idx].status}, Role: ${team[idx].role}`);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, member: team[idx] }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed update payload' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: PLATFORM AUDIT TRAIL LOGS ---
+  if (pathname === '/api/admin/audit-logs' && method === 'GET') {
+    const logs = getAuditLogs();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, count: logs.length, logs }));
+    return;
+  }
+
+  // --- API: ADMIN ECI ELECTOR DOCUMENT VERIFICATION ---
+  if (pathname === '/api/admin/eci/verify-doc' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body);
+        const data = getEciMembers();
+        const members = data.members || [];
+        const targetMemberId = payload.memberId || payload.electorId;
+        const targetDocKey = payload.docKey || payload.docType;
+        const member = members.find(m => m.id === targetMemberId);
+        if (!member) {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Elector not found' }));
+          return;
+        }
+        if (!member.documents) member.documents = {};
+        if (!member.documents[targetDocKey]) member.documents[targetDocKey] = { submitted: true };
+        member.documents[targetDocKey].verified = Boolean(payload.verified !== undefined ? payload.verified : true);
+
+        const docs = member.documents;
+        const allVerified = docs.notarizedAffidavit?.verified && docs.electoralRollExtract?.verified && docs.epicCopy?.verified && docs.panCopy?.verified && docs.photographs?.verified;
+        if (allVerified) {
+          member.verificationStatus = 'VERIFIED_READY';
+        } else {
+          member.verificationStatus = 'DOCUMENTS_SUBMITTED';
+        }
+
+        data.verifiedCount = members.filter(m => m.verificationStatus === 'VERIFIED_READY').length;
+        saveEciMembers(data);
+        recordAuditLog(payload.actorName || 'Adv. Rohit Kulkarni', payload.actorRole || 'admin', 'ECI_DOCUMENT_VERIFIED', `${member.fullName} (${member.id})`, `Document '${payload.docKey}' marked ${payload.verified ? 'VERIFIED' : 'PENDING'}`);
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, member, verifiedCount: data.verifiedCount }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed verification payload' }));
+      }
+    });
+    return;
+  }
+
+  // --- API: ADMIN ACCOUNTABILITY STATE TRANSITION ---
+  if (pathname === '/api/admin/accountability/transition-state' && method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body);
+        const cases = getAccountabilityCases();
+        const caseItem = cases.find(c => c.id === payload.caseId);
+        if (!caseItem) {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Case not found' }));
+          return;
+        }
+        const oldState = caseItem.currentState;
+        caseItem.currentState = payload.newState;
+        if (!caseItem.timeline) caseItem.timeline = [];
+        caseItem.timeline.push({
+          state: payload.newState,
+          timestamp: new Date().toISOString(),
+          note: payload.note || `State transitioned from ${oldState} to ${payload.newState} by legal review desk.`
+        });
+        if (!caseItem.publicDossier) caseItem.publicDossier = {};
+        if (!caseItem.publicDossier.institutionalAction) caseItem.publicDossier.institutionalAction = {};
+        if (payload.officialRef) {
+          caseItem.publicDossier.institutionalAction.officialRef = payload.officialRef;
+        }
+        if (payload.actionTaken) {
+          caseItem.publicDossier.institutionalAction.actionTaken = payload.actionTaken;
+        }
+        saveAccountabilityCases(cases);
+        recordAuditLog(payload.actorName || 'Dr. Sunita Deshmukh', payload.actorRole || 'admin', 'ACCOUNTABILITY_STATE_ADVANCED', `${caseItem.id} (${oldState} ➔ ${payload.newState})`, payload.note || 'State updated on statutory ladder');
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, case: caseItem }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Malformed transition payload' }));
       }
     });
     return;

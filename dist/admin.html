@@ -3,226 +3,600 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adhunik Bharat Party | Civic Opinion & Policy Analytics Suite</title>
+  <title>Adhunik Bharat Party | Central Governance & Outsourced Site Management Suite</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="admin.css">
 </head>
 <body class="admin-body">
+  <!-- Top Global Admin Bar -->
   <header class="admin-header">
     <div class="admin-brand">
       <a href="/" class="brand" aria-label="Adhunik Bharat Party home">
         <span class="brand-mark" aria-hidden="true">अ</span>
-        <span>ADHUNIK BHARAT<span class="brand-sub">Civic Analytics Suite</span></span>
+        <span>ADHUNIK BHARAT<span class="brand-sub">Governance &amp; Site Management</span></span>
       </a>
-      <span class="admin-badge">POLICY & SENTIMENT INTELLIGENCE</span>
+      <span class="admin-badge" id="header-role-badge">👑 SUPER ADMIN</span>
     </div>
-    <div class="admin-nav-actions">
-      <button id="refresh-btn" class="button-sm secondary">⟳ Refresh Data</button>
-      <a href="/api/export?format=csv" class="button-sm primary">📥 Export CSV</a>
-      <a href="/api/export?format=json" class="button-sm secondary">Export JSON</a>
-      <a href="/" class="text-link">← Return to Website</a>
+
+    <!-- Active User Profile & Outsourcing Role Switcher -->
+    <div class="admin-session-panel">
+      <div class="session-user-info">
+        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="session-avatar" id="session-avatar-img">
+        <div>
+          <strong class="session-user-name" id="session-user-name">Arvind Sen</strong>
+          <span class="session-role-title" id="session-role-title">National Party President &amp; Platform Owner</span>
+        </div>
+      </div>
+
+      <div class="role-switcher-box">
+        <label for="role-select" class="role-switch-label">Acting Mode:</label>
+        <select id="role-select" class="role-select-dropdown" aria-label="Switch User Role">
+          <option value="super_admin">👑 Super Admin (Full Control &amp; Team Management)</option>
+          <option value="admin">🛡️ Team Admin (Outsourced Site Operations)</option>
+        </select>
+      </div>
+
+      <div class="admin-nav-actions">
+        <button id="refresh-btn" class="button-sm secondary" title="Reload live data">⟳ Refresh</button>
+        <a href="/api/export?format=csv" class="button-sm primary" title="Export opinions to CSV">📥 Export CSV</a>
+        <a href="/" class="text-link">← Website</a>
+        <a href="/feed" class="text-link">🇮🇳 JanVaani</a>
+      </div>
     </div>
   </header>
 
+  <!-- Secondary Navigation: Management Console Modules -->
+  <nav class="admin-subnav" aria-label="Admin Navigation Tabs">
+    <div class="admin-subnav-inner">
+      <button type="button" class="admin-tab-btn active" data-tab="analytics">
+        <span>📊 Sentiment &amp; Growth Analytics</span>
+      </button>
+      <button type="button" class="admin-tab-btn" data-tab="opinions">
+        <span>📋 Citizen Opinions &amp; Pipeline</span>
+      </button>
+      <button type="button" class="admin-tab-btn" data-tab="eci">
+        <span>🗳️ ECI 100 Electors Verification Desk</span>
+      </button>
+      <button type="button" class="admin-tab-btn" data-tab="accountability">
+        <span>⚖️ Grievance &amp; Accountability Desk</span>
+      </button>
+      <button type="button" class="admin-tab-btn" data-tab="team">
+        <span>👥 Outsourced Team &amp; Roles <span class="super-badge">👑 Super</span></span>
+      </button>
+      <button type="button" class="admin-tab-btn" data-tab="audit">
+        <span>🔒 Security Audit Trail <span class="super-badge">👑 Super</span></span>
+      </button>
+    </div>
+  </nav>
+
   <main class="admin-main">
-    <!-- Top Summary Banner -->
-    <div class="dashboard-hero">
-      <div>
-        <div class="eyebrow"><span class="live-dot pulse"></span> REAL-TIME DEMOCRATIC SENTIMENT MONITOR</div>
-        <h1>Citizen Insights & Opinion Analytics</h1>
-        <p class="admin-lead">Aggregated feedback, regional priorities, and day-by-day public engagement across India.</p>
+
+    <!-- ===================================================================
+         TAB 1: POLICY ANALYTICS & SENTIMENT DASHBOARD
+         =================================================================== -->
+    <div id="view-analytics" class="admin-view-pane active">
+      <!-- Top Summary Banner -->
+      <div class="dashboard-hero">
+        <div>
+          <div class="eyebrow"><span class="live-dot pulse"></span> REAL-TIME DEMOCRATIC SENTIMENT MONITOR</div>
+          <h1>Citizen Insights &amp; Opinion Analytics</h1>
+          <p class="admin-lead">Aggregated feedback, regional priorities, and day-by-day public engagement across India.</p>
+        </div>
+        <div class="live-status-pill">
+          <span>System Status: <strong>Live Tracking Active</strong></span>
+          <span id="last-updated" class="status-time">Updated just now</span>
+        </div>
       </div>
-      <div class="live-status-pill">
-        <span>System Status: <strong>Live Tracking Active</strong></span>
-        <span id="last-updated" class="status-time">Updated just now</span>
+
+      <!-- KPI Metric Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">TOTAL ENGAGED CITIZENS</span>
+            <span class="growth-pill" id="kpi-growth">+14.8% / wk</span>
+          </div>
+          <div class="kpi-value" id="kpi-visitors">--</div>
+          <div class="kpi-footer">
+            <span>📈 Today: <strong id="kpi-today-visitors">--</strong></span>
+            <span class="kpi-sub">Day-by-day gradual increase</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">OPINIONS &amp; IDEAS SUBMITTED</span>
+            <span class="kpi-icon">💬</span>
+          </div>
+          <div class="kpi-value" id="kpi-opinions">--</div>
+          <div class="kpi-footer">
+            <span>🎯 Active Policy Pipeline: <strong id="kpi-pipeline-count">--</strong></span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">POSITIVE / CONSTRUCTIVE SENTIMENT</span>
+            <span class="kpi-icon">✦</span>
+          </div>
+          <div class="kpi-value" id="kpi-sentiment">--%</div>
+          <div class="kpi-footer">
+            <span id="kpi-sentiment-breakdown">Constructive &amp; solution-oriented</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">TOP ENGAGED PILLAR</span>
+            <span class="kpi-icon">🏛️</span>
+          </div>
+          <div class="kpi-value text-truncate" id="kpi-top-pillar">--</div>
+          <div class="kpi-footer">
+            <span>Leading citizen priority</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">GEOGRAPHIC FOOTPRINT</span>
+            <span class="kpi-icon">🇮🇳</span>
+          </div>
+          <div class="kpi-value" id="kpi-states">-- States</div>
+          <div class="kpi-footer">
+            <span>Pan-India participation</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row 1: Daily Trajectory & Pillar Breakdown -->
+      <section class="charts-row">
+        <div class="chart-card wide-card">
+          <div class="card-title-row">
+            <div>
+              <h3>Day-by-Day Visitor Growth &amp; Engagement Trajectory</h3>
+              <p class="card-subtitle">Cumulative daily increase and citizen reach over the last 14 days</p>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><span class="legend-color visits-color"></span> Daily Visitors</span>
+              <span class="legend-item"><span class="legend-color subs-color"></span> Opinions</span>
+            </div>
+          </div>
+          <div class="chart-container" id="trajectory-chart"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="card-title-row">
+            <div>
+              <h3>Opinions by Policy Pillar (11 Pillars)</h3>
+              <p class="card-subtitle">Volume of citizen proposals across all 11 core national priorities</p>
+            </div>
+          </div>
+          <div class="bar-chart-container" id="pillar-chart"></div>
+        </div>
+      </section>
+
+      <!-- Charts Row 2: Regional Spread, Feedback Categories, Demographics -->
+      <section class="charts-row three-col">
+        <div class="chart-card">
+          <div class="card-title-row">
+            <div>
+              <h3>Regional Distribution (Top States)</h3>
+              <p class="card-subtitle">Citizen voices across India</p>
+            </div>
+          </div>
+          <div class="state-distribution-list" id="state-chart"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="card-title-row">
+            <div>
+              <h3>Feedback Categories</h3>
+              <p class="card-subtitle">Distribution of input types</p>
+            </div>
+          </div>
+          <div class="category-distribution-container" id="category-chart"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="card-title-row">
+            <div>
+              <h3>Demographic Representation</h3>
+              <p class="card-subtitle">Participant background breakdown</p>
+            </div>
+          </div>
+          <div class="role-distribution-list" id="role-chart"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         TAB 2: CITIZEN OPINIONS & POLICY PIPELINE (OUTSOURCED CONTENT DESK)
+         =================================================================== -->
+    <div id="view-opinions" class="admin-view-pane" hidden>
+      <section class="explorer-section">
+        <div class="explorer-header">
+          <div>
+            <h2>Citizen Opinion Explorer &amp; Policy Pipeline</h2>
+            <p class="card-subtitle">Review, categorize, star, and draft party policies from citizen submissions</p>
+          </div>
+          <div class="explorer-tools">
+            <input type="text" id="opinion-search" placeholder="🔍 Search text, city, role, or keywords…" aria-label="Search opinions">
+            <select id="pillar-filter" aria-label="Filter by Pillar">
+              <option value="">All 11 Pillars</option>
+            </select>
+            <select id="category-filter" aria-label="Filter by Category">
+              <option value="">All Categories</option>
+              <option value="Policy Idea">Policy Idea</option>
+              <option value="Constructive Suggestion">Constructive Suggestion</option>
+              <option value="Concern / Critique">Concern / Critique</option>
+              <option value="Appreciation">Appreciation</option>
+            </select>
+            <select id="status-filter" aria-label="Filter by Status">
+              <option value="">All Statuses</option>
+              <option value="new">New</option>
+              <option value="starred">Starred (Manifesto)</option>
+              <option value="pipeline">Policy Pipeline</option>
+              <option value="reviewed">Reviewed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="opinions-table-wrap">
+          <table class="opinions-table">
+            <thead>
+              <tr>
+                <th>ID &amp; Date</th>
+                <th>Citizen &amp; Location</th>
+                <th>Pillar &amp; Category</th>
+                <th>Opinion / Proposal</th>
+                <th>Rating</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="opinions-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+        <div id="table-empty" class="table-empty" hidden>No opinions match the selected filters.</div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         TAB 3: ECI 100 ELECTORS VERIFICATION DESK (OUTSOURCED LEGAL DESK)
+         =================================================================== -->
+    <div id="view-eci" class="admin-view-pane" hidden>
+      <div class="desk-header-hero">
+        <div class="hero-text">
+          <span class="statutory-tag">⚖️ ECI SECTION 29A RPA 1951 VERIFICATION DESK</span>
+          <h2>100 संस्थापक मतदाता सत्यापन एवं अभिलेख जांच</h2>
+          <p>Outsourced administrative desk to audit and verify individual voter roll extracts, notarized affidavits, EPIC cards, and foundation minutes.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="/api/eci/export-dossier" download="eci-100-electors-dossier.json" class="btn-hero-action primary">
+            <span>⬇️ Export ECI PPRTMS Manifest</span>
+          </a>
+          <button type="button" class="btn-hero-action super-action" id="btn-lock-eci-dossier" title="Super Admin Digital Signature Seal">
+            <span>🔒 Seal Final ECI Application</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ECI Metric Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header"><span class="kpi-title">TARGET ELECTORS</span><span class="kpi-icon">🎯</span></div>
+          <div class="kpi-value">100</div>
+          <div class="kpi-footer"><span>Statutory requirement per Sec 29A(4)</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header"><span class="kpi-title">ENROLLED IN DATABASE</span><span class="kpi-icon">📝</span></div>
+          <div class="kpi-value" id="eci-admin-enrolled">15</div>
+          <div class="kpi-footer"><span>Founding electors registered</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header"><span class="kpi-title">VERIFIED WITH 6/6 DOCS</span><span class="kpi-icon">✓</span></div>
+          <div class="kpi-value" id="eci-admin-verified">15</div>
+          <div class="kpi-footer"><span style="color: #166534; font-weight: 700;">100% Notarized &amp; ERO Validated</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-header"><span class="kpi-title">STATES REPRESENTED</span><span class="kpi-icon">🇮🇳</span></div>
+          <div class="kpi-value">12 States</div>
+          <div class="kpi-footer"><span>Pan-India national representation</span></div>
+        </div>
+      </div>
+
+      <!-- Electors Verification Table -->
+      <div class="admin-card-section">
+        <div class="section-top-bar">
+          <div>
+            <h3>Founding Electors Statutory Ledger</h3>
+            <p class="card-subtitle">Click document pills to toggle verified status or review printed affidavits.</p>
+          </div>
+          <div class="search-wrap">
+            <input type="text" id="eci-elector-search" placeholder="🔍 Search elector name, EPIC, or state…" class="admin-input-sm">
+          </div>
+        </div>
+
+        <div class="opinions-table-wrap">
+          <table class="opinions-table">
+            <thead>
+              <tr>
+                <th>No &amp; Name</th>
+                <th>Constituency &amp; State</th>
+                <th>EPIC &amp; Part</th>
+                <th>Designation</th>
+                <th>6 Statutory Documents Verification Status</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="eci-admin-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
 
-    <!-- KPI Metric Cards -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-title">TOTAL ENGAGED CITIZENS</span>
-          <span class="growth-pill" id="kpi-growth">+14.8% / wk</span>
+    <!-- ===================================================================
+         TAB 4: CITIZEN ACCOUNTABILITY & GRIEVANCE TRIAGE (LEGAL DESK)
+         =================================================================== -->
+    <div id="view-accountability" class="admin-view-pane" hidden>
+      <div class="desk-header-hero">
+        <div class="hero-text">
+          <span class="statutory-tag">⚖️ DUAL-RECORD GRIEVANCE TRIAGE &amp; STATUTORY PIPELINE</span>
+          <h2>नागरिक जवाबदेही एवं पुलिस दुर्व्यवहार शिकायत प्रबंधन</h2>
+          <p>Review cryptographic evidence hashes, maintain complainant safety, and advance grievances through the 7-state statutory pipeline.</p>
         </div>
-        <div class="kpi-value" id="kpi-visitors">--</div>
-        <div class="kpi-footer">
-          <span>📈 Today: <strong id="kpi-today-visitors">--</strong></span>
-          <span class="kpi-sub">Day-by-day gradual increase</span>
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-title">OPINIONS & IDEAS SUBMITTED</span>
-          <span class="kpi-icon">💬</span>
-        </div>
-        <div class="kpi-value" id="kpi-opinions">--</div>
-        <div class="kpi-footer">
-          <span>🎯 Active Policy Pipeline: <strong id="kpi-pipeline-count">--</strong></span>
+        <div class="hero-actions">
+          <button type="button" class="btn-hero-action super-action" id="btn-master-vault-override" title="Super Admin Confidential Override">
+            <span>🔑 Master Vault Oversight</span>
+          </button>
         </div>
       </div>
 
-      <div class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-title">POSITIVE / CONSTRUCTIVE SENTIMENT</span>
-          <span class="kpi-icon">✦</span>
-        </div>
-        <div class="kpi-value" id="kpi-sentiment">--%</div>
-        <div class="kpi-footer">
-          <span id="kpi-sentiment-breakdown">Constructive & solution-oriented</span>
-        </div>
+      <!-- Grievance Pipeline Stages Summary -->
+      <div class="pipeline-summary-strip">
+        <div class="pipe-summary-pill"><span class="p-num" id="count-received">0</span> RECEIVED</div>
+        <div class="pipe-summary-pill"><span class="p-num" id="count-reviewed">1</span> REVIEWED</div>
+        <div class="pipe-summary-pill"><span class="p-num" id="count-prepared">0</span> PREPARED</div>
+        <div class="pipe-summary-pill"><span class="p-num" id="count-submitted">2</span> SUBMITTED</div>
+        <div class="pipe-summary-pill"><span class="p-num" id="count-acknowledged">1</span> ACKNOWLEDGED</div>
+        <div class="pipe-summary-pill"><span class="p-num" id="count-response">1</span> RESPONSE RECEIVED</div>
       </div>
 
-      <div class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-title">TOP ENGAGED PILLAR</span>
-          <span class="kpi-icon">🏛️</span>
-        </div>
-        <div class="kpi-value text-truncate" id="kpi-top-pillar">--</div>
-        <div class="kpi-footer">
-          <span>Leading citizen priority</span>
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-title">GEOGRAPHIC FOOTPRINT</span>
-          <span class="kpi-icon">🇮🇳</span>
-        </div>
-        <div class="kpi-value" id="kpi-states">-- States</div>
-        <div class="kpi-footer">
-          <span>Pan-India participation</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Charts Row 1: Daily Trajectory & Pillar Breakdown -->
-    <section class="charts-row">
-      <div class="chart-card wide-card">
-        <div class="card-title-row">
+      <!-- Cases Moderation Table -->
+      <div class="admin-card-section">
+        <div class="section-top-bar">
           <div>
-            <h3>Day-by-Day Visitor Growth & Engagement Trajectory</h3>
-            <p class="card-subtitle">Cumulative daily increase and citizen reach over the last 14 days</p>
-          </div>
-          <div class="legend">
-            <span class="legend-item"><span class="legend-color visits-color"></span> Daily Visitors</span>
-            <span class="legend-item"><span class="legend-color subs-color"></span> Opinions</span>
+            <h3>Active Grievance &amp; Accountability Pipeline</h3>
+            <p class="card-subtitle">Advance statutory stages, attach SPCA / Lokayukta diary references, and monitor institutional action.</p>
           </div>
         </div>
-        <div class="chart-container" id="trajectory-chart">
-          <!-- Rendered by admin.js -->
+
+        <div class="opinions-table-wrap">
+          <table class="opinions-table">
+            <thead>
+              <tr>
+                <th>Case ID</th>
+                <th>Category &amp; District</th>
+                <th>Incident Synopsis</th>
+                <th>Evidence Preserved</th>
+                <th>Current Statutory State</th>
+                <th>Institutional Authority &amp; Ref</th>
+                <th>Stage Advance Actions</th>
+              </tr>
+            </thead>
+            <tbody id="cases-admin-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
         </div>
       </div>
+    </div>
 
-      <div class="chart-card">
-        <div class="card-title-row">
-          <div>
-            <h3>Opinions by Policy Pillar</h3>
-            <p class="card-subtitle">Volume of citizen proposals across the nine pillars</p>
-          </div>
-        </div>
-        <div class="bar-chart-container" id="pillar-chart">
-          <!-- Rendered by admin.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Charts Row 2: Regional Spread, Feedback Categories, Demographics -->
-    <section class="charts-row three-col">
-      <div class="chart-card">
-        <div class="card-title-row">
-          <div>
-            <h3>Regional Distribution (Top States)</h3>
-            <p class="card-subtitle">Citizen voices across India</p>
-          </div>
-        </div>
-        <div class="state-distribution-list" id="state-chart">
-          <!-- Rendered by admin.js -->
-        </div>
-      </div>
-
-      <div class="chart-card">
-        <div class="card-title-row">
-          <div>
-            <h3>Feedback Categories</h3>
-            <p class="card-subtitle">Distribution of input types</p>
-          </div>
-        </div>
-        <div class="category-distribution-container" id="category-chart">
-          <!-- Rendered by admin.js -->
-        </div>
-      </div>
-
-      <div class="chart-card">
-        <div class="card-title-row">
-          <div>
-            <h3>Demographic Representation</h3>
-            <p class="card-subtitle">Participant background breakdown</p>
-          </div>
-        </div>
-        <div class="role-distribution-list" id="role-chart">
-          <!-- Rendered by admin.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Filterable Opinions Explorer & Moderation Table -->
-    <section class="explorer-section">
-      <div class="explorer-header">
+    <!-- ===================================================================
+         TAB 5: OUTSOURCED TEAM & ROLES (👑 SUPER ADMIN EXCLUSIVE)
+         =================================================================== -->
+    <div id="view-team" class="admin-view-pane" hidden>
+      <!-- Super Admin Lock Alert for Team Admins -->
+      <div id="team-lockout-notice" class="lockout-card" hidden>
+        <div class="lockout-icon">🔒</div>
         <div>
-          <h2>Citizen Opinion Explorer & Policy Pipeline</h2>
-          <p class="card-subtitle">Review, categorize, star, and draft party policies from citizen submissions</p>
-        </div>
-        <div class="explorer-tools">
-          <input type="text" id="opinion-search" placeholder="🔍 Search text, city, role, or keywords…" aria-label="Search opinions">
-          <select id="pillar-filter" aria-label="Filter by Pillar">
-            <option value="">All Pillars</option>
-          </select>
-          <select id="category-filter" aria-label="Filter by Category">
-            <option value="">All Categories</option>
-            <option value="Policy Idea">Policy Idea</option>
-            <option value="Constructive Suggestion">Constructive Suggestion</option>
-            <option value="Concern / Critique">Concern / Critique</option>
-            <option value="Appreciation">Appreciation</option>
-          </select>
-          <select id="status-filter" aria-label="Filter by Status">
-            <option value="">All Statuses</option>
-            <option value="new">New</option>
-            <option value="starred">Starred (Manifesto)</option>
-            <option value="pipeline">Policy Pipeline</option>
-            <option value="reviewed">Reviewed</option>
-          </select>
+          <h3>Restricted to Super Admin (Platform Owner)</h3>
+          <p>You are currently acting in <strong>Team Admin Mode</strong>. Delegated team members manage content moderation, elector verification, and grievance triage. Team recruitment, role delegation, and account suspension are reserved for the Super Admin.</p>
+          <button type="button" class="btn-unlock-super" id="btn-switch-to-super-from-team">Switch Acting Mode to 👑 Super Admin</button>
         </div>
       </div>
 
-      <div class="opinions-table-wrap">
-        <table class="opinions-table">
-          <thead>
-            <tr>
-              <th>ID & Date</th>
-              <th>Citizen & Location</th>
-              <th>Pillar & Category</th>
-              <th>Opinion / Proposal</th>
-              <th>Rating</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="opinions-tbody">
-            <!-- Dynamically populated -->
-          </tbody>
-        </table>
+      <div id="team-management-content">
+        <div class="desk-header-hero">
+          <div class="hero-text">
+            <span class="statutory-tag">👥 OUTSOURCED SITE OPERATIONS &amp; STAFF MANAGEMENT</span>
+            <h2>दल संचालन एवं साइट प्रबंधन टीम</h2>
+            <p>Onboard, assign departments, configure granular permissions, or revoke access for your outsourced site management team.</p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn-hero-action primary" id="btn-open-invite-modal">
+              <span>+ Onboard New Site Manager</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Team Roster Grid -->
+        <div class="team-cards-grid" id="team-cards-container">
+          <!-- Dynamically populated -->
+        </div>
       </div>
-      <div id="table-empty" class="table-empty" hidden>No opinions match the selected filters.</div>
-    </section>
+    </div>
+
+    <!-- ===================================================================
+         TAB 6: SECURITY AUDIT TRAIL & VAULT LOGS (👑 SUPER ADMIN EXCLUSIVE)
+         =================================================================== -->
+    <div id="view-audit" class="admin-view-pane" hidden>
+      <!-- Super Admin Lock Alert for Team Admins -->
+      <div id="audit-lockout-notice" class="lockout-card" hidden>
+        <div class="lockout-icon">🔒</div>
+        <div>
+          <h3>Restricted to Super Admin (Platform Owner)</h3>
+          <p>The immutable security audit trail tracks all operational actions performed across the platform by outsourced managers. Only the Super Admin possesses compliance access.</p>
+          <button type="button" class="btn-unlock-super" id="btn-switch-to-super-from-audit">Switch Acting Mode to 👑 Super Admin</button>
+        </div>
+      </div>
+
+      <div id="audit-logs-content">
+        <div class="desk-header-hero">
+          <div class="hero-text">
+            <span class="statutory-tag">🔒 IMMUTABLE SECURITY &amp; COMPLIANCE AUDIT TRAIL</span>
+            <h2>सुरक्षा एवं अनुपालन ऑडिट पंजी (DPDP Act 2023)</h2>
+            <p>Chronological, tamper-evident log of all actions taken by outsourced administrators and legal officers across the Adhunik Bharat platform.</p>
+          </div>
+        </div>
+
+        <div class="admin-card-section">
+          <div class="opinions-table-wrap">
+            <table class="opinions-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Staff Member &amp; Role</th>
+                  <th>Action Type</th>
+                  <th>Target Entity</th>
+                  <th>Audit Details</th>
+                  <th>IP / Session Origin</th>
+                </tr>
+              </thead>
+              <tbody id="audit-logs-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </main>
+
+  <!-- ===================================================================
+       MODAL: INVITE / ONBOARD NEW SITE MANAGER
+       =================================================================== -->
+  <dialog id="modal-invite-staff" class="admin-modal">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3>+ Onboard New Outsourced Site Manager</h3>
+        <button type="button" class="admin-modal-close" id="btn-close-invite-modal">×</button>
+      </div>
+      <form id="form-invite-staff" class="admin-modal-body">
+        <div class="modal-field">
+          <label>Full Legal Name:</label>
+          <input type="text" id="invite-name" placeholder="e.g. Adv. Priya Sharma" required>
+        </div>
+        <div class="modal-field">
+          <label>Email Address (JanVaani SSO):</label>
+          <input type="email" id="invite-email" placeholder="e.g. priya.sharma@janvaani.in" required>
+        </div>
+        <div class="modal-field-row">
+          <div class="modal-field">
+            <label>Department / Desk:</label>
+            <select id="invite-dept" class="admin-input-sm">
+              <option value="Community &amp; Civic Engagement Desk">Community &amp; Civic Engagement Desk</option>
+              <option value="Legal &amp; Statutory Compliance Cell">Legal &amp; Statutory Compliance Cell</option>
+              <option value="Citizen Redress &amp; Anti-Corruption Cell">Citizen Redress &amp; Anti-Corruption Cell</option>
+              <option value="Public Infrastructure &amp; Agritech Audit Desk">Public Infrastructure &amp; Agritech Audit Desk</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label>Assigned Role:</label>
+            <select id="invite-role" class="admin-input-sm">
+              <option value="admin">Team Admin (Outsourced Site Manager)</option>
+              <option value="super_admin">Super Admin (Core Leadership / Co-Owner)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>Permissions Delegated:</label>
+          <div class="perms-checklist">
+            <label><input type="checkbox" id="perm-content" checked> Moderate Civic Townsquare &amp; Opinions</label>
+            <label><input type="checkbox" id="perm-eci" checked> Verify ECI 100 Founding Electors Documents</label>
+            <label><input type="checkbox" id="perm-grievance" checked> Triage Citizen Grievances &amp; SPCA Petitions</label>
+            <label><input type="checkbox" id="perm-escrow"> Audit Contractor Infra Escrows &amp; Kisan Mandi</label>
+          </div>
+        </div>
+        <div class="modal-actions-footer">
+          <button type="button" class="button-sm secondary" id="btn-cancel-invite">Cancel</button>
+          <button type="submit" class="button-sm primary">Grant Access &amp; Send Credentials ⚡</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================
+       MODAL: CASE STAGE ADVANCE / TRIAGE
+       =================================================================== -->
+  <dialog id="modal-triage-case" class="admin-modal">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3>Advance Statutory Case Pipeline</h3>
+        <button type="button" class="admin-modal-close" id="btn-close-triage-modal">×</button>
+      </div>
+      <form id="form-triage-case" class="admin-modal-body">
+        <input type="hidden" id="triage-case-id">
+        <div class="modal-field">
+          <label>Case ID &amp; Category:</label>
+          <div id="triage-case-title" class="triage-case-preview"></div>
+        </div>
+        <div class="modal-field">
+          <label>New Statutory Stage:</label>
+          <select id="triage-new-stage" class="admin-input-sm" required>
+            <option value="REVIEWED">REVIEWED (Legal Checksum &amp; Redaction Complete)</option>
+            <option value="PREPARED">PREPARED (Formal Statutory Memorandum Drafted)</option>
+            <option value="SUBMITTED">SUBMITTED (Dispatched to SPCA / Lokayukta / Vigilance)</option>
+            <option value="ACKNOWLEDGED">ACKNOWLEDGED (Official Diary Receipt Issued)</option>
+            <option value="RESPONSE_RECEIVED">RESPONSE_RECEIVED (Preliminary Inquiry Ordered)</option>
+            <option value="OUTCOME_CHECKED">OUTCOME_CHECKED (Penal Sanction / Transfer Enacted)</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label>Official Diary / Case Reference No:</label>
+          <input type="text" id="triage-official-ref" placeholder="e.g. SPCA/MAH/2026/G-8419 or LOK/UP/2026/K-7182">
+        </div>
+        <div class="modal-field">
+          <label>Action Note / Verification Entry (Recorded in Immutable Audit Trail):</label>
+          <textarea id="triage-note" rows="3" placeholder="Detail action taken, authority officer name, and dispatch speed post receipt…" required></textarea>
+        </div>
+        <div class="modal-actions-footer">
+          <button type="button" class="button-sm secondary" id="btn-cancel-triage">Cancel</button>
+          <button type="submit" class="button-sm primary">Confirm &amp; Record Audit Trail ⚖️</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================
+       MODAL: ECI AFFIDAVIT SPECIMEN PREVIEW
+       =================================================================== -->
+  <dialog id="modal-affidavit-preview" class="admin-modal">
+    <div class="admin-modal-box wide-box">
+      <div class="admin-modal-header">
+        <h3>📜 ECI Section 29A Statutory Affidavit (Stamp Paper Preview)</h3>
+        <button type="button" class="admin-modal-close" id="btn-close-aff-modal">×</button>
+      </div>
+      <div class="admin-modal-body">
+        <div class="aff-preview-toolbar">
+          <span class="stamp-specimen-notice">✓ Formatted for State Non-Judicial Stamp Paper</span>
+          <button type="button" class="button-sm primary" id="btn-print-admin-aff">🖨️ Print Stamp Paper Affidavit</button>
+        </div>
+        <pre class="affidavit-specimen-plate" id="admin-affidavit-text"></pre>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="admin-footer">
     <div class="admin-footer-inner">
-      <span>Adhunik Bharat Party — Civic Opinion & Policy Analytics Suite</span>
-      <span>Compliant with Indian DPDP Act Principles</span>
+      <span>Adhunik Bharat Party — Central Governance &amp; Outsourced Site Management Suite</span>
+      <span>Compliant with Indian DPDP Act Principles &amp; Section 29A RPA 1951</span>
       <a href="/" class="text-link">← Return to Website Home</a>
     </div>
   </footer>

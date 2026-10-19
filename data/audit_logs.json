@@ -1,0 +1,202 @@
+[
+  {
+    "id": "AUD-1792373646376-919",
+    "timestamp": "2026-10-19T01:34:06.376Z",
+    "actor": "Dr. Sunita Deshmukh",
+    "role": "admin",
+    "action": "ACCOUNTABILITY_STATE_ADVANCED",
+    "target": "CASE-2026-0846 (OFFICIAL_NOTICE_SENT ➔ OFFICIAL_NOTICE_SENT)",
+    "details": "Formal statutory notice served on ACP West Zone; 15-day compliance window initiated under Section 22(1) Maharashtra Police Act.",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373646375-20",
+    "timestamp": "2026-10-19T01:34:06.375Z",
+    "actor": "Adv. Rohit Kulkarni",
+    "role": "admin",
+    "action": "ECI_DOCUMENT_VERIFIED",
+    "target": "Arvind Sen (ECI_MBR_001)",
+    "details": "Document 'undefined' marked VERIFIED",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373646374-191",
+    "timestamp": "2026-10-19T01:34:06.374Z",
+    "actor": "Arvind Sen (Super Admin)",
+    "role": "super_admin",
+    "action": "TEAM_MEMBER_UPDATED",
+    "target": "Meera Ramanathan (ADM-6373)",
+    "details": "Status: SUSPENDED, Role: admin",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373646373-240",
+    "timestamp": "2026-10-19T01:34:06.373Z",
+    "actor": "Arvind Sen (Super Admin)",
+    "role": "super_admin",
+    "action": "TEAM_MEMBER_INVITED",
+    "target": "Meera Ramanathan (ADM-6373)",
+    "details": "Role: admin, Dept: Citizen Redress & Anti-Corruption Cell",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373633380-280",
+    "timestamp": "2026-10-19T01:33:53.380Z",
+    "actor": "Dr. Sunita Deshmukh",
+    "role": "admin",
+    "action": "ACCOUNTABILITY_STATE_ADVANCED",
+    "target": "CASE-2026-0846 (SUBMITTED ➔ OFFICIAL_NOTICE_SENT)",
+    "details": "Formal statutory notice served on ACP West Zone; 15-day compliance window initiated under Section 22(1) Maharashtra Police Act.",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373633379-112",
+    "timestamp": "2026-10-19T01:33:53.379Z",
+    "actor": "Adv. Rohit Kulkarni",
+    "role": "admin",
+    "action": "ECI_DOCUMENT_VERIFIED",
+    "target": "Arvind Sen (ECI_MBR_001)",
+    "details": "Document 'undefined' marked VERIFIED",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373633376-36",
+    "timestamp": "2026-10-19T01:33:53.376Z",
+    "actor": "Arvind Sen (Super Admin)",
+    "role": "super_admin",
+    "action": "TEAM_MEMBER_UPDATED",
+    "target": "Meera Ramanathan (ADM-3375)",
+    "details": "Status: SUSPENDED, Role: admin",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373633376-746",
+    "timestamp": "2026-10-19T01:33:53.376Z",
+    "actor": "Arvind Sen (Super Admin)",
+    "role": "super_admin",
+    "action": "TEAM_MEMBER_INVITED",
+    "target": "Meera Ramanathan (ADM-3375)",
+    "details": "Role: admin, Dept: Citizen Redress & Anti-Corruption Cell",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373547342-581",
+    "timestamp": "2026-10-19T01:32:27.342Z",
+    "actor": "Arvind Sen (Super Admin)",
+    "role": "super_admin",
+    "action": "TEAM_MEMBER_UPDATED",
+    "target": "Meera Ramanathan (ADM-7341)",
+    "details": "Status: SUSPENDED, Role: admin",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373547341-861",
+    "timestamp": "2026-10-19T01:32:27.341Z",
+    "actor": "Arvind Sen (Super Admin)",
+    "role": "super_admin",
+    "action": "TEAM_MEMBER_INVITED",
+    "target": "Meera Ramanathan (ADM-7341)",
+    "details": "Role: admin, Dept: Citizen Redress & Anti-Corruption Cell",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373489289-424",
+    "timestamp": "2026-10-19T01:31:29.289Z",
+    "actor": "Arvind Sen (Super Admin)",
+    "role": "super_admin",
+    "action": "TEAM_MEMBER_UPDATED",
+    "target": "Meera Ramanathan (ADM-9288)",
+    "details": "Status: SUSPENDED, Role: admin",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373489288-453",
+    "timestamp": "2026-10-19T01:31:29.288Z",
+    "actor": "Arvind Sen (Super Admin)",
+    "role": "super_admin",
+    "action": "TEAM_MEMBER_INVITED",
+    "target": "Meera Ramanathan (ADM-9288)",
+    "details": "Role: admin, Dept: Citizen Redress & Anti-Corruption Cell",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373428531-749",
+    "timestamp": "2026-10-19T01:30:28.531Z",
+    "actor": "Arvind Sen (Super Admin)",
+    "role": "super_admin",
+    "action": "TEAM_MEMBER_INVITED",
+    "target": "Meera Ramanathan (ADM-8531)",
+    "details": "Role: admin, Dept: Citizen Redress & Anti-Corruption Cell",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373017273-331",
+    "timestamp": "2026-10-19T01:23:37.273Z",
+    "actor": "Dr. Sunita Deshmukh",
+    "role": "admin",
+    "action": "ACCOUNTABILITY_STATE_ADVANCED",
+    "target": "CASE-2026-0846 (PREPARED ➔ SUBMITTED)",
+    "details": "Formal representation submitted to Commissioner of Police (Vigilance) via speed post.",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-1792373010927-247",
+    "timestamp": "2026-10-19T01:23:30.927Z",
+    "actor": "Adv. Rohit Kulkarni",
+    "role": "admin",
+    "action": "ECI_DOCUMENT_VERIFIED",
+    "target": "Deepa Roy (ECI_MBR_015)",
+    "details": "Document 'notarizedAffidavit' marked VERIFIED",
+    "ip": "127.0.0.1 (Local Session)"
+  },
+  {
+    "id": "AUD-2026-1019-01",
+    "timestamp": "2026-10-19T01:32:14Z",
+    "actor": "Adv. Rohit Kulkarni (rohit.legal@janvaani.in)",
+    "role": "admin",
+    "action": "ECI_ELECTOR_VERIFIED",
+    "target": "ECI_MBR_005 (Prof. Alok Nath Mukherjee)",
+    "details": "Verified 6/6 documents: ERO Certified Electoral Roll extract, Notarized Affidavit (WB/5012/2014), EPIC & PAN self-attested copies.",
+    "ip": "103.21.124.89 (Pune, India)"
+  },
+  {
+    "id": "AUD-2026-1018-02",
+    "timestamp": "2026-10-18T19:42:50Z",
+    "actor": "Dr. Sunita Deshmukh (sunita.grievance@janvaani.in)",
+    "role": "admin",
+    "action": "CASE_STAGE_TRANSITION",
+    "target": "CASE-2026-0842 (Swargate Night Check Extortion)",
+    "details": "Transitioned state from ACKNOWLEDGED to RESPONSE_RECEIVED. Added SPCA enquiry order note SPCA/MAH/2026/G-8419.",
+    "ip": "115.112.44.18 (Pune, India)"
+  },
+  {
+    "id": "AUD-2026-1018-03",
+    "timestamp": "2026-10-18T16:15:22Z",
+    "actor": "Pooja Sundaram (pooja.ops@janvaani.in)",
+    "role": "admin",
+    "action": "OPINION_STARRED_MANIFESTO",
+    "target": "ABP-2026-1002 (Dr. Sunita Deshmukh)",
+    "details": "Promoted opinion on practical MSME apprenticeship framework to Policy Pipeline & Manifesto Draft.",
+    "ip": "103.44.18.22 (Bengaluru, India)"
+  },
+  {
+    "id": "AUD-2026-1018-04",
+    "timestamp": "2026-10-18T14:05:00Z",
+    "actor": "Arvind Sen (arvind.sen@janvaani.in)",
+    "role": "super_admin",
+    "action": "SUPERADMIN_TEAM_ROLE_UPDATE",
+    "target": "Mahesh V. Patil (mahesh.infra@janvaani.in)",
+    "details": "Granted Infra Defect SLA audit permissions and assigned Ward 14 to 24 audit zone.",
+    "ip": "49.207.194.10 (New Delhi, India)"
+  },
+  {
+    "id": "AUD-2026-1018-05",
+    "timestamp": "2026-10-18T11:20:00Z",
+    "actor": "Arvind Sen (arvind.sen@janvaani.in)",
+    "role": "super_admin",
+    "action": "STATUTORY_ECI_MANIFEST_EXPORT",
+    "target": "Election Commission of India (PPRTMS Portal)",
+    "details": "Exported preliminary cryptographic manifest for 15 founding electors with Section 29A affidavits.",
+    "ip": "49.207.194.10 (New Delhi, India)"
+  }
+]
